@@ -12,7 +12,7 @@ Repo này để cả team xem nhanh code hiện tại, phần sửa giữa các 
 
 - **Xem code hiện tại:** bấm chữ `Code` ở bảng dưới (file nằm trong `notebooks/policy/` và `notebooks/value/`).
 - **Xem bản mới sửa gì so với bản cũ:** bấm chữ `Diff` để đọc gọn trong lúc chờ Kaggle chạy 60 phút.
-- **Xem lý do sửa và bài học gửi thầy:** đọc trong thư mục `reports/` (đã có [Baseline → MAPPO v1](reports/policy_baseline_to_v1.md); từ `v3` trở đi bản nào cũng có report riêng).
+- **Xem lý do sửa và bài học gửi thầy:** chia làm 2 thư mục `reports/policy/` và `reports/value/` (đã có [Baseline → MAPPO v1](reports/policy/baseline_to_v1.md); từ `v3` trở đi bản nào cũng viết phần phân tích lỗi trước khi chạy rồi mới so sánh kết quả).
 - **Quy tắc chung khi chạy bản mới:** trước khi bấm `Save & Run All`, đặt đúng tên notebook `a-policy-based-v{k}` hoặc `a-value-based-v{k}` (đừng để tên mặc định kiểu `notebookff4c6cad9b`); không đẩy `.pt`, `.zip`, `.gif` lên GitHub (cứ giữ ở Kaggle Output rồi gắn link); và từ `v3` trở đi **mỗi bản chỉ sửa đúng 1 thứ** (chi tiết xem [WORKFLOW.md](WORKFLOW.md)).
 
 ## Bảng theo dõi các bản
@@ -21,7 +21,7 @@ Repo này để cả team xem nhanh code hiện tại, phần sửa giữa các 
 
 | Bản | Trạng thái | Sửa gì | Kết quả vs Base (`E→E` / `H→H` / `E→H`) | Xem & Kaggle |
 | :--- | :---: | :--- | :--- | :--- |
-| **policy-v1** | Đã xong | Khung MAPPO CNN cơ bản, train với `random`, `dead=-1.0` | `0.0%` / `14.0%` / `0.0%` | [Code](notebooks/policy/A_policy_based_v1.ipynb) · [Diff gốc→v1](diffs/policy_baseline_to_v1.diff.md) · [Report](reports/policy_baseline_to_v1.md) · [Log](runs/policy_v1/run.log) · [Curves](runs/policy_v1/mappo_v1_training_curves.png) · `a-policy-based-ver1-1` *(dán link)* |
+| **policy-v1** | Đã xong | Khung MAPPO CNN cơ bản, train với `random`, `dead=-1.0` | `0.0%` / `14.0%` / `0.0%` | [Code](notebooks/policy/A_policy_based_v1.ipynb) · [Diff gốc→v1](diffs/policy_baseline_to_v1.diff.md) · [Report](reports/policy/baseline_to_v1.md) · [Log](runs/policy_v1/run.log) · [Curves](runs/policy_v1/mappo_v1_training_curves.png) · `a-policy-based-ver1-1` *(dán link)* |
 | **policy-v2** | Đã xong | Gộp `ResConv` + khóa nút trượt + reward (`dead=-3.5, atk=+0.3, step=-0.001`) + Self-Play PFSP | `0.0%` / **`88.0%`** *(K/D 1.30)* / `2.0%` | [Code](notebooks/policy/A_policy_based_v2.ipynb) · [Diff v1→v2](diffs/policy_v1_to_v2.diff.md) · [Log](runs/policy_v2/run.log) · [Curves](runs/policy_v2/mappo_v2_training_curves.png) · `a-policy-based-ver2` *(dán link)* |
 | **policy-v3** | Sắp làm | *(Chỉ sửa 1 thứ sau khi phân tích xong `policy-v2`)* | *(chưa chạy)* | `a-policy-based-v3` |
 
