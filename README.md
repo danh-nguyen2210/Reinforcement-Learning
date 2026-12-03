@@ -4,9 +4,9 @@ Repo này để cả team xem nhanh code hiện tại, phần sửa giữa các 
 
 ## Hiện tại đang ở đâu & cần làm gì?
 
-- **Nhánh Policy-Based (MAPPO):** đã xong **`policy-v1`**, và vừa làm lại **`policy-v2` sạch từ nền `v1`** (chỉ thêm đúng 1 thứ khớp report `v1`: Self-Play + PFSP-Lite; giữ nguyên mạng nhẹ & thưởng `v1`). Việc tiếp theo: tải `A_policy_based_v2.ipynb` lên Kaggle chạy với tên **`a-policy-based-v2`** rồi điền Phần B cho `reports/policy/v1_to_v2.md`.
+- **Nhánh Policy-Based (MAPPO):** đã xong **`policy-v1`**, và đã đẩy **`policy-v2` sạch từ nền `v1`** (chỉ thêm đúng 1 thứ khớp report `v1`: Self-Play + PFSP-Lite; giữ nguyên mạng nhẹ & thưởng `v1`) lên Kaggle chạy tự động trên GPU T4. Việc tiếp theo: đợi ~55 phút chạy xong rồi kéo kết quả về điền Phần B cho [reports/policy/v1_to_v2.md](reports/policy/v1_to_v2.md).
 - **Nhánh Value-Based (VDN → QMIX):** đang dừng ở **`value-v2`** — thắng `base_policy` **94.0%** ở `H→H` (`K/D 2.67`), `E→E` **70.0%**, `E→H` **50.0%**. Việc tiếp theo cho **`v3`**: tìm nguyên nhân kéo `easy` và `easy → hard` xuống rồi sửa đúng 1 thứ.
-- **Đang chạy trên Kaggle:** `a-policy-based-v2` chuẩn bị chạy *(sau khi bấm chạy thì dán link Kaggle vào bảng bên dưới)*.
+- **Đang chạy trên Kaggle:** `policy-v2` đang chạy GPU T4 tại [minhviettran/a-policy-based-v2](https://www.kaggle.com/code/minhviettran/a-policy-based-v2). Trong lúc chờ có thể đọc trước [Diff v1→v2](diffs/policy_v1_to_v2.diff.md) và [Report Phần A](reports/policy/v1_to_v2.md).
 
 ## Vào repo này thì dùng sao?
 
@@ -22,7 +22,7 @@ Repo này để cả team xem nhanh code hiện tại, phần sửa giữa các 
 | Bản | Trạng thái | Sửa gì | Kết quả vs Base (`E→E` / `H→H` / `E→H`) | Xem & Kaggle |
 | :--- | :---: | :--- | :--- | :--- |
 | **policy-v1** | Đã xong | Khung MAPPO CNN cơ bản, train với `random`, `dead=-1.0` | `0.0%` / `14.0%` / `0.0%` | [Code](notebooks/policy/A_policy_based_v1.ipynb) · [Diff gốc→v1](diffs/policy_baseline_to_v1.diff.md) · [Report](reports/policy/baseline_to_v1.md) · [Log](runs/policy_v1/run.log) · [Curves](runs/policy_v1/mappo_v1_training_curves.png) · `a-policy-based-ver1-1` *(dán link)* |
-| **policy-v2** | Chờ chạy Kaggle | Chỉ đổi đối thủ sang Self-Play PFSP-Lite *(giữ nguyên mạng & thưởng v1)* | *(chưa chạy)* | [Code](notebooks/policy/A_policy_based_v2.ipynb) · [Diff v1→v2](diffs/policy_v1_to_v2.diff.md) · [Report Phần A](reports/policy/v1_to_v2.md) · `a-policy-based-v2` *(dán link)* |
+| **policy-v2** | Đang chạy Kaggle | Chỉ đổi đối thủ sang Self-Play PFSP-Lite *(giữ nguyên mạng & thưởng v1)* | *(đang chạy...)* | [Code](notebooks/policy/A_policy_based_v2.ipynb) · [Diff v1→v2](diffs/policy_v1_to_v2.diff.md) · [Report Phần A](reports/policy/v1_to_v2.md) · [Kaggle T4](https://www.kaggle.com/code/minhviettran/a-policy-based-v2) |
 | **policy-v3** | Sắp làm | *(Chỉ sửa 1 thứ sau khi có kết quả `policy-v2`)* | *(chưa chạy)* | `a-policy-based-v3` |
 
 ### Value-Based (`VDN → QMIX`)

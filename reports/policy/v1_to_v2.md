@@ -10,8 +10,8 @@
 - **Nhánh:** `Policy-Based (MAPPO)`
 - **Phiên bản:** `MAPPO v1` (`mappo_v1`) → `MAPPO v2` (`mappo_v2`)
 - **1 Đòn bẩy duy nhất ở `v2`:** **Trục (B) Đối thủ huấn luyện** — chuyển từ `100% RandomPolicy` sang **Self-Play kết hợp kho bản sao quá khứ (`PFSP-Lite`)** *(giữ nguyên 100% kiến trúc mạng, hàm thưởng và siêu tham số PPO của `v1`)*.
-- **Kaggle Notebook `v2`:** [A_policy_based_v2.ipynb](../../notebooks/policy/A_policy_based_v2.ipynb) *(khi chạy đặt đúng tên `a-policy-based-v2`)*
-- **Trạng thái:** `Chờ chạy Kaggle`
+- **Kaggle Notebook `v2`:** [A_policy_based_v2.ipynb](../../notebooks/policy/A_policy_based_v2.ipynb) · [minhviettran/a-policy-based-v2](https://www.kaggle.com/code/minhviettran/a-policy-based-v2) *(GPU T4)*
+- **Trạng thái:** `Đang chạy Kaggle`
 
 ## 2. Hiện trạng của `MAPPO v1` *(từ độ đo sẵn có — không thêm metric mới)*
 
