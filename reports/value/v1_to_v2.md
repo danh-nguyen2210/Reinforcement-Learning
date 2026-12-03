@@ -11,7 +11,7 @@
 - **Phiên bản:** `VDN v1` (`vdn_v1`) → `VDN v2` (`vdn_v2`)
 - **1 Đòn bẩy duy nhất ở `v2`:** **Trục (D) Tối ưu hóa / Phân bổ công trạng** — bật **hàm mất mát phụ trợ cá nhân `aux_iql_coef = 0.2`** ($\mathcal{L} = \mathcal{L}_{\text{VDN}} + 0.2\,\mathcal{L}_{\text{IQL}}$) trên nền `VDN v1` *(giữ nguyên 100% kiến trúc `AgentQ`, phép trộn `vdn_mix`, đầu ra `QToLogits(25.0)`, đối thủ `100% RandomPolicy`, tham số thưởng `dead=-1.0`, `n_step=1` và mọi siêu tham số khác của `v1`)*.
 - **Kaggle Notebook `v2`:** [A_value_based_v2.ipynb](../../notebooks/value/A_value_based_v2.ipynb) · [minhviettran/a-value-based-v2](https://www.kaggle.com/code/minhviettran/a-value-based-v2) *(GPU T4)*
-- **Trạng thái:** `Đang chạy Kaggle`
+- **Trạng thái:** `KEEP` *(đã chạy xong và làm nền cho `v3`)*
 
 ## 2. Hiện trạng của `VDN v1` *(từ độ đo sẵn có — không thêm metric mới)*
 
@@ -73,23 +73,68 @@
 
 # PHẦN B — SAU KHI CHẠY XONG `VDN v2`: So sánh với `VDN v1` & Bài học
 
-*(Đang chờ chạy `a-value-based-v2` trên Kaggle. Sau khi có kết quả mới lưu log nhẹ vào `runs/value_v2/` và điền Phần B.)*
+*(Đã kéo toàn bộ kết quả thực tế từ [minhviettran/a-value-based-v2](https://www.kaggle.com/code/minhviettran/a-value-based-v2) vào [runs/value_v2/](../../runs/value_v2/).)*
 
 ## 5. So sánh thực tế `VDN v2` vs `VDN v1`
 
+### 5.1. Hiệu suất huấn luyện trong ngân sách ~55 phút (`3301.8s` vs `3302.4s`)
+
+| Chỉ số huấn luyện | `VDN v1` (VDN thuần) | `VDN v2` (chỉ thêm `aux_iql_coef = 0.2`) | Chênh lệch |
+| :--- | :--- | :--- | :---: |
+| `Easy` (`15` phút) | `130,608 steps` (`145 sps`, `358` ván) | `119,528 steps` (`133 sps`, **`482` ván**) | **`+34.6%` số ván** |
+| `Hard` (`40` phút) | `328,000 steps` (`137 sps`, `666` ván) | `315,216 steps` (`131 sps`, **`1,088` ván**) | **`+63.4%` số ván** |
+| Số lần sập `win20 < 1.0` sau hội tụ | `0/111` (`Easy`), `0/307` (`Hard`) | **`0/106` (`Easy`), `0/300` (`Hard`)** | Giữ ổn định `100%` |
+| Nhịp giao tranh với `Random` | Kẹt `474–500` lượt, `death` `2.3–4.8%` | `Easy` chạm `death < 1%` từ phút `2.43` (cuối `0.1%`); `Hard` từ phút `5.13` (cuối `0.5%`) | Dọn nhanh `Random`, lộ bão hòa mới |
+
+*(Ghi chú về biểu đồ loss: giá trị loss ở `v2` nằm mức `~0.01–0.05` kèm vài gai `0.19–0.35`, cao hơn `v1` đơn thuần vì thang đo tự nhiên của `0.2 * L_IQL` trên thưởng cá nhân `+5.0` không còn bị chia cho `81`, hoàn toàn không làm sập chính sách `win20 = 1.0`.)*
+
+### 5.2. Đánh giá chính thức Subtask A (`EVAL_SEED = 2026_12_16`, 240 ván) & Quy đổi $S_B$
+
 | Bài kiểm tra | Đối thủ | `VDN v1` *(Win / Kill / Death / K/D / Len / $S_B$)* | `VDN v2` *(Win / Kill / Death / K/D / Len / $S_B$)* | Chênh lệch |
 | :--- | :--- | :---: | :---: | :---: |
-| `easy_to_easy` | `random` | `100.0% / 94.6% / 1.7% / 54.75 / 500.0 / 0.993` | | |
-| `easy_to_easy` | `base_policy` | `0.0% / 0.4% / 99.3% / 0.00 / 319.1 / 0.001` | | |
-| `hard_to_hard` | `random` | `100.0% / 97.5% / 3.9% / 24.99 / 491.7 / 0.994` | | |
-| `hard_to_hard` | `base_policy` | `0.0% / 0.8% / 83.1% / 0.01 / 409.3 / 0.018` | | |
-| `easy_to_hard` | `random` | `100.0% / 78.8% / 3.9% / 20.08 / 500.0 / 0.975` | | |
-| `easy_to_hard` | `base_policy` | `0.0% (2% draw) / 1.3% / 89.8% / 0.01 / 275.0 / 0.019` | | |
+| `easy_to_easy` | `random` | `100.0% / 94.6% / 1.7% / 54.75 / 500.0 / 0.993` | **`100.0% / 99.8% / 0.3% / 323.20 / 339.1 / 0.999`** | Chết giảm `5.7×`, K/D `5.9×` |
+| `easy_to_easy` | `base_policy` | `0.0% / 0.4% / 99.3% / 0.00 / 319.1 / 0.001` | **`0.0% / 18.7% / 100.0% / 0.19 / 35.5 / 0.019`** | **Kill tăng `43×`** |
+| `hard_to_hard` | `random` | `100.0% / 97.5% / 3.9% / 24.99 / 491.7 / 0.994` | **`100.0% / 100.0% / 0.6% / 161.96 / 142.8 / 0.999`** | **Nhanh `3.4×`, chết giảm `6.5×`** |
+| `hard_to_hard` | `base_policy` | `0.0% / 0.8% / 83.1% / 0.01 / 409.3 / 0.018` | **`0.0% / 3.8% / 99.5% / 0.04 / 182.0 / 0.004`** | Kill tăng `4.9×` *(lộ nghịch lý `E→H`)* |
+| `easy_to_hard` | `random` | `100.0% / 78.8% / 3.9% / 20.08 / 500.0 / 0.975` | **`100.0% / 99.7% / 0.3% / 336.50 / 259.5 / 0.999`** | **Kill `+20.9%`, chết giảm `13×`** |
+| `easy_to_hard` | `base_policy` | `0.0% (2% draw) / 1.3% / 89.8% / 0.01 / 275.0 / 0.019` | **`0.0% / 20.4% / 97.1% / 0.21 / 169.5 / 0.023`** | **Kill tăng `16×`** |
 
-## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP` / `REVERT`)
-- **Kết quả so với dự đoán Phần A:** *(Chưa có — điền sau khi Kaggle chạy xong)*
-- **Chốt:** *(Chưa có — `KEEP` hoặc `REVERT`)*
+![Đường cong huấn luyện VDN v2](../../runs/value_v2/vdn_v2_training_curves.png)
 
-## 7. Vấn đề mới lộ ra ở `VDN v2` & Bài học gửi thầy
-- **Nút thắt tiếp theo ($P_2^*$) lộ ra từ `v2` *(đầu vào cho `v2 → v3`)*:** *(Điền sau khi đọc log & `results_A.json` của `v2`)*
-- **Bài học cốt lõi cho báo cáo IEEE:** *(Điền sau khi có kết quả thực tế)*
+### 5.3. Replay GIF trực quan (`EVAL_SEED = 2026_12_16`, xem đủ 6 trận trong `runs/value_v2/`)
+
+| `easy_to_easy` vs `base_policy` (`14–81`, lượt `37`) | `hard_to_hard` vs `base_policy` (`3–81`, lượt `74`) | `easy_to_hard` vs `base_policy` (`23–81`, lượt `89`) |
+| :---: | :---: | :---: |
+| ![E2E vs Base](../../runs/value_v2/vdn_v2_replay_easy_to_easy_vs_base.gif) | ![H2H vs Base](../../runs/value_v2/vdn_v2_replay_hard_to_hard_vs_base.gif) | ![E2H vs Base](../../runs/value_v2/vdn_v2_replay_easy_to_hard_vs_base.gif) |
+
+- Xem đủ cả 6 file GIF trong [runs/value_v2/](../../runs/value_v2/): [E→E vs Random](../../runs/value_v2/vdn_v2_replay_easy_to_easy_vs_random.gif) · [H→H vs Random](../../runs/value_v2/vdn_v2_replay_hard_to_hard_vs_random.gif) · [E→H vs Random](../../runs/value_v2/vdn_v2_replay_easy_to_hard_vs_random.gif).
+
+## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP`)
+
+- **Kết quả so với dự đoán Phần A:**
+  1. *Tốc độ giữ `≥ 110 steps/s`:* Đạt **`133 steps/s`** (`Easy`) và **`131 steps/s`** (`Hard`) — gần như không tốn thêm chi phí GPU.
+  2. *Xóa hội chứng bám tường & rút ngắn trận `Random`:* Thời lượng `hard_to_hard` vs `Random` giảm `3.4×` (`491.7 → 142.8 < 200` lượt), `kill` trước `Random` đạt **`99.7% – 100.0%`** trên cả 3 bài; quan sát replay GIF xác nhận cảnh ~27 lính hàng sau quay lưng bám tường trái (`x=0`) của `v1` đã biến mất hoàn toàn.
+  3. *Bật mạnh khả năng hạ `base_policy`:* `kill` tăng **`43×`** ở `E→E` (`0.4% → 18.7%`) và **`16×`** ở `E→H` (`1.3% → 20.4%`, đạt ngưỡng `≥ 20%` đã dự đoán); trên `H→H` cũng tăng `4.9×` (`0.8% → 3.8%`) dù vẫn chưa thắng nổi `base_policy` vì nguyên nhân mới bên dưới.
+- **Chốt:** **`KEEP`** — `VDN v2` chứng minh đúng giả thuyết neo công trạng $P_1^*$ và đưa nhánh Value-Based lên ngang mốc **bão hòa `Random` giống `MAPPO v1`** để bước tiếp sang `v3`.
+
+## 7. Vấn đề mới lộ ra ở `VDN v2` ($P_2^*$) & Bài học gửi thầy
+
+Dù đã xóa sạch hội chứng bám tường của `v1`, `VDN v2` vẫn thua `0%` trước `base_policy` và bộc lộ nghịch lý rất rõ giữa `Easy` và `Hard`:
+
+- **Chuỗi DFS 1 mạch từ số liệu & replay `VDN v2`:**
+  1. **Số đo bất thường + nghịch lý `H→H` (`3.8%`) thua xa `E→H` (`20.4%`):**
+     - Trong lúc train với `Random`, `Easy` chạm `win=1.00, death<1%` từ phút **`2.43`** (`84.9%` số mốc có `death < 1%`, cuối train `0.1%`); `Hard` chạm `death < 1%` ở phút **`5.13`** (cuối train `0.5%`).
+     - Gặp `base_policy`, `vdn_v2_easy` mang sang map `Hard` hạ được `20.4%`, trong khi `vdn_v2_hard` học trực tiếp trên `Hard` (`40` phút, `1,088` ván) lại chỉ hạ nổi **`3.8%`** (`5.4×` kém hơn!).
+  2. **$\rightarrow$ Hành vi thực tế trên bàn cờ (quan sát trực tiếp replay GIF của `VDN v2`):**
+     - Ở `E→E` và `E→H` vs `Base`: cả `81` quân đều chủ động lao lên giao tranh, nhưng đánh rời rạc theo thói quen quét `Random` rồi bị tuyến đặc `base_policy` dồn hỏa lực quét sạch trong `35.5` lượt (**y hệt `MAPPO v1`**).
+     - Ở `H→H` vs `Random` và `Base`: **chỉ ~40 lính hàng đầu** tiến lên đã dọn sạch `81` quân `Random` (`100%` kill, `0.6%` death), còn **~40 lính hàng sau** (đứng ngoài tầm nhìn `13×13` của địch và không có mốc bản đồ cố định như `Easy`) **đứng im nguyên đội hình bàn cờ tại vị trí xuất phát**; gặp `base_policy`, `40` quân đầu chết trước rồi địch tràn qua quét sạch từng hàng quân đứng yên ở phía sau → chỉ hạ nổi `3.8%`.
+  3. **$\rightarrow$ Cơ chế toán / RL gốc gây ra ($P_2^*$ — Sụp đổ phân phối trạng thái giao tranh do đối thủ `100% RandomPolicy` quá yếu):**
+     Cả hai hiện tượng (tiền tuyến lao bừa + hậu tuyến `Hard` đứng im ở spawn) đều do phân phối trạng thái thăm dò $d^{\pi, \pi_{\text{opp}}}(s)$ bị suy biến khi $\pi_{\text{opp}} = \text{RandomPolicy}$ (`death < 0.6%`):
+     - Tiền tuyến không bao giờ gặp hỏa lực phản công tập trung nên không có gradient học giữ đội hình hay lùi hồi máu.
+     - Trên `Hard`, `40` quân hàng sau chưa kịp gặp địch thì tiền tuyến đã diệt xong `Random`, với `step_reward = 0.0` nên đứng yên ở ô xuất phát cho $r_{i,t} = 0$, không hề có áp lực giao tranh kéo chúng tiến lên tiếp viện.
+  4. **Kiểm tra loại trừ *(Vì sao mở `Self-Play` trước `QMIX` và `dead_penalty`?)*:** Nếu vẫn giữ đối thủ `Random` (`death ≈ 0.1%–0.5%`) mà tăng `dead_penalty = -4.0` hay nâng lên `QMIX`, phạt chết hầu như không bao giờ kích hoạt còn `QMIX` cũng không có trạng thái giao tranh thực để học phối hợp. Bắt buộc phải mở khóa nút đối thủ bằng **Self-Play PFSP-Lite** ở `VDN v3` trước — đồng thời tạo phép đối chứng 1-1 với bước `MAPPO v1 → v2`.
+
+### Ba bài học cốt lõi cho báo cáo IEEE & Vấn đáp
+1. **Neo công trạng cá nhân (`0.2 * L_IQL`) triệt tiêu hội chứng *Lazy Agent* mà không cần sửa kiến trúc hay thưởng:** Chỉ `+13 / -6` dòng code tận dụng buffer sẵn có đã xóa sạch cảnh ~27 quân bám tường trái, cắt thời lượng `H→H` vs `Random` từ `491.7 → 142.8` lượt và nhân `16×–43×` sát thương trên `Easy`.
+2. **Cả `MAPPO v1` lẫn `VDN v2` đều đụng chung trần bão hòa của `Random` training:** Dù dùng Policy-Based hay Value-Based, một khi đối thủ `Random` khiến `death` tụt về `< 1%` sau `2–5` phút đầu, gradient học dồn hỏa lực và tiếp viện hậu tuyến đều bị triệt tiêu — kéo tỷ lệ thắng `base_policy` kẹt dưới `15%`.
+3. **Quan sát replay GIF vạch đúng lý do `Hard` thua `Easy` trên `Random`:** `Easy` có bố cục Zone cố định giúp lính hàng sau học bước đi ra khỏi vùng xuất phát, còn `Hard` thay đổi ngẫu nhiên khiến hậu tuyến đứng im khi tiền tuyến đã thắng `Random` quá dễ — lỗi này chỉ biến mất khi có đối thủ biết đẩy ngược về phía spawn (`Self-Play`).
