@@ -11,7 +11,7 @@
 - **Phiên bản:** `MAPPO v1` (`mappo_v1`) → `MAPPO v2` (`mappo_v2`)
 - **1 Đòn bẩy duy nhất ở `v2`:** **Trục (B) Đối thủ huấn luyện** — chuyển từ `100% RandomPolicy` sang **Self-Play kết hợp kho bản sao quá khứ (`PFSP-Lite`)** *(giữ nguyên 100% kiến trúc mạng, hàm thưởng và siêu tham số PPO của `v1`)*.
 - **Kaggle Notebook `v2`:** [A_policy_based_v2.ipynb](../../notebooks/policy/A_policy_based_v2.ipynb) · [minhviettran/a-policy-based-v2](https://www.kaggle.com/code/minhviettran/a-policy-based-v2) *(GPU T4)*
-- **Trạng thái:** `Đang chạy Kaggle`
+- **Trạng thái:** `Đã xong (KEEP)`
 
 ## 2. Hiện trạng của `MAPPO v1` *(từ độ đo sẵn có — không thêm metric mới)*
 
@@ -65,23 +65,60 @@
 
 # PHẦN B — SAU KHI CHẠY XONG `MAPPO v2`: So sánh với `MAPPO v1` & Bài học
 
-*(Đang chờ chạy `a-policy-based-v2` trên Kaggle. Sau khi có kết quả mới lưu log nhẹ vào `runs/policy_v2/` và điền Phần B.)*
+*(Đã kéo toàn bộ kết quả thực tế từ [minhviettran/a-policy-based-v2](https://www.kaggle.com/code/minhviettran/a-policy-based-v2) vào [runs/policy_v2/](../../runs/policy_v2/).)*
 
 ## 5. So sánh thực tế `MAPPO v2` vs `MAPPO v1`
 
+### 5.1. Hiệu suất huấn luyện trong ngân sách ~55 phút (`3301.7s` vs `3305.6s`)
+
+| Chỉ số huấn luyện | `MAPPO v1` (`100% Random`) | `MAPPO v2` (chỉ thêm `Self-Play PFSP-Lite`) | Chênh lệch |
+| :--- | :--- | :--- | :---: |
+| `Easy` (`15` phút) | `127,232 steps` (`142 steps/s`, `1,987` ván) | **`162,304 steps`** (`181 steps/s`, `586` ván) | **+27.6% steps** *(nhanh hơn)* |
+| `Hard` (`40` phút) | `336,384 steps` (`140 steps/s`, `8,537` ván) | **`430,336 steps`** (`179 steps/s`, `2,013` ván) | **+27.9% steps** *(nhanh hơn)* |
+| Tổng dữ liệu (`Easy + Hard`) | `463,616 steps` | **`592,640 steps`** | Không bị nghẽn |
+| Nhịp giao tranh khi train | `death` tụt về `0.00% – 0.06%` sau phút `2.5` | `death` duy trì vùng giao tranh **`44% – 89%`** | Thoát bão hòa hoàn toàn |
+
+### 5.2. Đánh giá chính thức Subtask A (`EVAL_SEED = 2026_12_16`, 240 ván) & Quy đổi $S_B$
+
 | Bài kiểm tra | Đối thủ | `MAPPO v1` *(Win / Kill / Death / K/D / Len / $S_B$)* | `MAPPO v2` *(Win / Kill / Death / K/D / Len / $S_B$)* | Chênh lệch |
 | :--- | :--- | :---: | :---: | :---: |
-| `easy_to_easy` | `random` | `100.0% / 100.0% / 0.1% / 810.00 / 34.2 / 1.000` | | |
-| `easy_to_easy` | `base_policy` | `0.0% / 34.1% / 100.0% / 0.34 / 39.5 / 0.034` | | |
-| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.1% / 1350.00 / 33.2 / 1.000` | | |
-| `hard_to_hard` | `base_policy` | `14.0% / 76.4% / 98.0% / 0.78 / 104.9 / 0.198` | | |
-| `easy_to_hard` | `random` | `100.0% / 100.0% / 0.1% / 1012.25 / 82.7 / 1.000` | | |
-| `easy_to_hard` | `base_policy` | `0.0% / 33.5% / 99.8% / 0.34 / 129.6 / 0.034` | | |
+| `easy_to_easy` | `random` | `100.0% / 100.0% / 0.1% / 810.00 / 34.2 / 1.000` | `100.0% / 100.0% / 0.1% / 1620.00 / 90.8 / 1.000` | Giữ `100%` |
+| `easy_to_easy` | `base_policy` | `0.0% / 34.1% / 100.0% / 0.34 / 39.5 / 0.034` | **`100.0% / 99.8% / 33.5% / 2.98 / 173.6 / 0.966`** | **+100.0% Win, +0.932 $S_B$** |
+| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.1% / 1350.00 / 33.2 / 1.000` | `100.0% / 100.0% / 0.0% / 4050.00 / 58.3 / 1.000` | Giữ `100%` |
+| `hard_to_hard` | `base_policy` | `14.0% (2% draw) / 76.4% / 98.0% / 0.78 / 104.9 / 0.198` | **`100.0% / 94.0% / 48.8% / 1.92 / 391.1 / 0.945`** | **+86.0% Win, +0.747 $S_B$** |
+| `easy_to_hard` | `random` | `100.0% / 100.0% / 0.1% / 1012.25 / 82.7 / 1.000` | `100.0% / 100.0% / 0.1% / 1012.50 / 100.8 / 1.000` | Giữ `100%` |
+| `easy_to_hard` | `base_policy` | `0.0% / 33.5% / 99.8% / 0.34 / 129.6 / 0.034` | **`94.0% (2% draw) / 98.6% / 38.0% / 2.60 / 177.4 / 0.921`** | **+94.0% Win, +0.887 $S_B$** |
 
-## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP` / `REVERT`)
-- **Kết quả so với dự đoán Phần A:** *(Chưa có — điền sau khi Kaggle chạy xong)*
-- **Chốt:** *(Chưa có — `KEEP` hoặc `REVERT`)*
+![Đường cong huấn luyện MAPPO v2](../../runs/policy_v2/mappo_v2_training_curves.png)
 
-## 7. Vấn đề mới lộ ra ở `MAPPO v2` & Bài học gửi thầy
-- **Nút thắt tiếp theo ($P_2^*$) lộ ra từ `v2` *(đầu vào cho `v2 → v3`)*:** *(Điền sau khi đọc log & `results_A.json` của `v2`)*
-- **Bài học rút ra cho báo cáo IEEE:** *(Điền sau khi có kết quả thực tế)*
+### 5.3. Replay GIF trực quan (`EVAL_SEED = 2026_12_16`, xem đủ 6 trận trong `runs/policy_v2/`)
+
+| `easy_to_easy` vs `base_policy` (`67–0`) | `hard_to_hard` vs `base_policy` (`42–0`) | `easy_to_hard` vs `base_policy` (`53–0`) |
+| :---: | :---: | :---: |
+| ![E2E vs Base](../../runs/policy_v2/mappo_v2_replay_easy_to_easy_vs_base.gif) | ![H2H vs Base](../../runs/policy_v2/mappo_v2_replay_hard_to_hard_vs_base.gif) | ![E2H vs Base](../../runs/policy_v2/mappo_v2_replay_easy_to_hard_vs_base.gif) |
+
+- Xem đủ cả 6 file GIF trong [runs/policy_v2/](../../runs/policy_v2/): [E→E vs Random](../../runs/policy_v2/mappo_v2_replay_easy_to_easy_vs_random.gif) · [H→H vs Random](../../runs/policy_v2/mappo_v2_replay_hard_to_hard_vs_random.gif) · [E→H vs Random](../../runs/policy_v2/mappo_v2_replay_easy_to_hard_vs_random.gif).
+
+## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP`)
+
+- **Kết quả so với toàn bộ tiêu chí Phần A:**
+  1. *Tốc độ giữ `≥ 80 steps/s`:* Đạt **`181 steps/s`** (`Easy`) và **`179 steps/s`** (`Hard`) — thậm chí nhanh hơn `v1` nhờ GPU giảm tỷ lệ chờ khởi tạo ván khi độ dài trận tăng từ `32` lên `~250–350` lượt.
+  2. *Vượt ngưỡng thực chiến:* `hard_to_hard` vs `base_policy` bật thẳng từ `14.0% → 100.0%` (`K/D: 0.78 → 1.92`, $S_B: 0.198 → 0.945`); `easy_to_easy` từ `0.0% → 100.0%` (`K/D 2.98`, $S_B = 0.966$); `easy_to_hard` từ `0.0% → 94.0%` (`K/D 2.60`, $S_B = 0.921`), trong khi vẫn giữ `100.0%` thắng trước `Random`.
+  3. *Không dính bẫy đứng nhìn nhau hòa:* Không trận nào vs `base_policy` hòa trên `E→E`/`H→H` (chỉ `2.0%` ở `E→H`).
+- **Chốt:** **`KEEP`** — `MAPPO v2` xác nhận trọn vẹn lý thuyết $P_1^*$ và trở thành nền mới cho các thử nghiệm đối đầu Subtask B & bước `v3` sau này.
+
+## 7. Vấn đề mới lộ ra ở `MAPPO v2` ($P_2^*$) & Bài học gửi thầy
+
+Dù đã thắng **`100% / 100% / 94%`** trước `base_policy`, việc mổ xẻ đúng độ đo sẵn có của `v2` cho thấy vẫn còn 2 dấu hiệu rất đáng chú ý (là ứng viên nút thắt $P_2^*$ cho `v3` sau khi xem GIF và test thêm với đối thủ lạ ở Subtask B):
+
+- **Chuỗi DFS từ số liệu `v2`:**
+  1. **Nghịch lý giữa bản đồ `Easy` (`15p`) và bản đồ `Hard` (`40p`):** Bản `mappo_v2_easy` mang sang đánh trên map `Hard` (`easy_to_hard`) lại đánh gọn và ít chết hơn hẳn bản `mappo_v2_hard` học trực tiếp trên `Hard`: `death = 38.0%`, `K/D = 2.60`, `len = 177.4` so với `death = 48.8%`, `K/D = 1.92`, `len = 391.1`. Nhìn vào nhật ký `mappo_v2_hard_history.jsonl`, bản `Hard` đạt đỉnh sắc nét rất sớm quanh phút `8.8` (`25%` thời gian: `win=0.90`, `death=44.3%`, `len=155.4`, `ent=0.927`), nhưng sau phút `18` càng về cuối **`entropy` lại phình ngược lên `0.927 → 1.527`**, `death` tăng lên `78.0%`, và `win` cuối tụt xuống `0.40`.
+  2. **$\rightarrow$ Hành vi & cơ chế gốc có thể gây ra ($P_2^*$):**
+     - *Tổn thất quân số vẫn cao (`33.5% – 48.8%`):* Dưới phạt chết gốc `dead_penalty = -1.0` so với thưởng giết `+5.0` (lệch `5:1`), lính vẫn sẵn sàng lao vào đổi mạng liều lĩnh, kéo điểm $S_B$ dừng ở `0.921–0.966` (thay vì `0.98–0.99`) và dễ hụt quân nếu gặp đối thủ mạnh hơn `base_policy` ở Subtask B.
+     - *Chu kỳ xoay vòng & trôi phân phối cuối giờ trên `Hard` (`ent: 0.93 → 1.53`):* Khi tự đấu kéo dài 40 phút (`2,013` ván) trên bản đồ thay đổi ngẫu nhiên với `LR` chưa tắt hẳn (`lr_end_frac=0.15`) và `entropy_coef=0.01` giữ nguyên, việc không có chọn lọc/làm nguội cuối pha khiến chính sách `Hard` bị dao động theo các đối thủ quá khứ ở 15 phút cuối thay vì khóa lại chiến thuật tốt nhất.
+- **Bước kiểm chứng tiếp theo *(chưa vội code `v3`)*:** Trước khi chốt đúng **1 đòn bẩy** cho `v3`, nhóm sẽ xem kỹ các replay GIF vừa xuất và đem `mappo_v2` đánh kiểm tra với đối thủ bên ngoài (như `heuristic_policy.pt`) để xem `MAPPO v2` thực sự yếu ở điểm nào trước đối thủ chưa từng gặp.
+
+### Ba bài học cốt lõi cho báo cáo IEEE & Vấn đáp
+1. **Chứng minh thực nghiệm tuyệt đối cho vai trò của phân phối đối thủ ($P_1^*$):** Chỉ sửa đúng 1 trục (thay `100% Random` bằng Self-Play PFSP-Lite, `+73 / -7` dòng code, giữ nguyên 100% kiến trúc nhẹ và thưởng `v1`) đã đưa điểm `MAPPO` nhảy từ `0% / 14% / 0%` lên **`100% / 100% / 94%`** ($S_B$: `0.034/0.198 → 0.921–0.966`).
+2. **Kiến trúc nhẹ + 1 thay đổi sạch thắng áp đảo việc nhồi phức tạp:** Cùng là bài toán nâng cấp từ `v1`, bản `v2` sạch giữ mạng nhỏ (`180 steps/s`, `592k steps`) ăn đứt hoàn toàn bản gộp nhiều thứ trước đó về cả `E→E` (`100%` vs `0%`), `H→H` (`100%` vs `88%`), `E→H` (`94%` vs `2%`) và còn giúp giải thích rạch ròi công lao của từng yếu tố khi vấn đáp.
+3. **Train càng lâu trong Self-Play không mặc nhiên cho checkpoint cuối mạnh hơn:** Trên `Hard`, `ent` tăng ngược từ `0.927 → 1.527` ở nửa sau khiến `hard_to_hard` đánh chậm (`len = 391`) và chết nhiều (`48.8%`) hơn chính mô hình `easy_to_hard` (`len = 177`, `38.0%`) — gợi mở hướng cải thiện rất rõ cho vòng sau.

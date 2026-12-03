@@ -4,6 +4,7 @@
 *.zip
 *.tar.gz
 *.gif
+!runs/**/*.gif
 
 # Python & Jupyter caches / OS junk
 __pycache__/
