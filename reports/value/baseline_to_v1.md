@@ -130,7 +130,6 @@ Tại sao chạy cùng đối thủ `Random`, cùng CNN và cùng phần thưở
 - **Đề xuất hướng mở tiếp theo cho `value-v2` sạch (1 đòn bẩy duy nhất nhắm thẳng $P_1^*$):** Trục **(D) Tối ưu hóa / Phân bổ công trạng** — bật **loss phụ trợ cá nhân (`aux_iql_coef = 0.2`)** ngay trên nền `VDN v1`:
   $$\mathcal{L} = \mathcal{L}_{\text{VDN}} + \lambda_{\text{aux}}\,\mathcal{L}_{\text{IQL}}, \qquad \lambda_{\text{aux}} = 0.2$$
   *(tức "Van #2" trong [PLAN.md](../../PLAN.md): tận dụng thẳng đầu ra $Q_\theta(o_{i,t}, a_{i,t})$ đã tính sẵn, không thêm forward pass, giữ nguyên 100% `AgentQ`, `vdn_mix`, `RandomPolicy`, thưởng `v1`).* Khi từng $Q_i$ vừa khớp tổng $Q_{\text{tot}}$ vừa chịu neo hồi quy trực tiếp về $r_{i,t} + \gamma\,Q_{\bar{\theta}}(o'_{i,t}, a^*_i)$, lính bám tường không còn được hưởng ké thưởng của tiền tuyến mà buộc phải tiến lên tham chiến và dứt điểm địch trước khi sang `v3` (Self-Play PFSP) và `v4` (`QMIX`).
-  *(Ghi chú: trong repo hiện có sẵn bản `qmix_v2` được chạy trước khi khóa [WORKFLOW.md](../../WORKFLOW.md) nên đã gộp 6 thay đổi cùng lúc; team cần thống nhất chốt dứt điểm `value-v2` sạch 1 đòn bẩy từ nền `VDN v1`.)*
 
 ### Ba bài học cốt lõi cho báo cáo IEEE & Vấn đáp
 1. **Replay buffer quá nhỏ (`512` bước) là nguyên nhân trực tiếp gây sập chính sách off-policy:** Chuyển sang `Uint8RingBuffer` `40,000` bước (`< 4.5 GB` RAM) + Polyak + lọc bước cắt `500` xóa sạch `100%` lần sập `win` (`0/418` vs `188/418` ở baseline).
