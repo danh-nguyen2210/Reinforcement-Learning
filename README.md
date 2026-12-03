@@ -5,14 +5,14 @@ Repo này để cả team xem nhanh code hiện tại, phần sửa giữa các 
 ## Hiện tại đang ở đâu & cần làm gì?
 
 - **Nhánh Policy-Based (MAPPO):** đã xong **`policy-v1`**, và đã đẩy **`policy-v2` sạch từ nền `v1`** (chỉ thêm đúng 1 thứ khớp report `v1`: Self-Play + PFSP-Lite; giữ nguyên mạng nhẹ & thưởng `v1`) lên Kaggle chạy tự động trên GPU T4. Việc tiếp theo: đợi ~55 phút chạy xong rồi kéo kết quả về điền Phần B cho [reports/policy/v1_to_v2.md](reports/policy/v1_to_v2.md).
-- **Nhánh Value-Based (VDN → QMIX):** đang dừng ở **`value-v2`** — thắng `base_policy` **94.0%** ở `H→H` (`K/D 2.67`), `E→E` **70.0%**, `E→H` **50.0%**. Việc tiếp theo cho **`v3`**: tìm nguyên nhân kéo `easy` và `easy → hard` xuống rồi sửa đúng 1 thứ.
+- **Nhánh Value-Based (VDN → QMIX):** đã hoàn tất diff & báo cáo 2 pha [Baseline → VDN v1](reports/value/baseline_to_v1.md) (chốt `KEEP` nền hạ tầng, chỉ ra lỗi gốc "lính lười / pha loãng 1/81" ở `v1`); việc tiếp theo là chốt 1 đòn bẩy duy nhất cho bản **`value-v2` sạch từ nền `v1`** *(lưu ý bản `qmix_v2` cũ ở bảng dưới chạy trước khi khóa `WORKFLOW.md` nên gộp nhiều thứ)*.
 - **Đang chạy trên Kaggle:** `policy-v2` đang chạy GPU T4 tại [minhviettran/a-policy-based-v2](https://www.kaggle.com/code/minhviettran/a-policy-based-v2). Trong lúc chờ có thể đọc trước [Diff v1→v2](diffs/policy_v1_to_v2.diff.md) và [Report Phần A](reports/policy/v1_to_v2.md).
 
 ## Vào repo này thì dùng sao?
 
 - **Xem code hiện tại:** bấm chữ `Code` ở bảng dưới (file nằm trong `notebooks/policy/` và `notebooks/value/`).
 - **Xem bản mới sửa gì so với bản cũ:** bấm chữ `Diff` để đọc gọn trong lúc chờ Kaggle chạy 60 phút.
-- **Xem lý do sửa và bài học gửi thầy:** chia làm 2 thư mục `reports/policy/` và `reports/value/` (đã có [Baseline → MAPPO v1](reports/policy/baseline_to_v1.md) và Phần A của [MAPPO v1 → v2](reports/policy/v1_to_v2.md); từ nay bản nào cũng viết phần phân tích lỗi trước khi chạy rồi mới so sánh kết quả).
+- **Xem lý do sửa và bài học gửi thầy:** chia làm 2 thư mục `reports/policy/` và `reports/value/` (đã có [Baseline → MAPPO v1](reports/policy/baseline_to_v1.md), Phần A của [MAPPO v1 → v2](reports/policy/v1_to_v2.md), và [Baseline → VDN v1](reports/value/baseline_to_v1.md); từ nay bản nào cũng viết phần phân tích lỗi trước khi chạy rồi mới so sánh kết quả).
 - **Quy tắc chung khi chạy bản mới:** trước khi bấm `Save & Run All`, đặt đúng tên notebook `a-policy-based-v{k}` hoặc `a-value-based-v{k}` (đừng để tên mặc định kiểu `notebookff4c6cad9b`); không đẩy `.pt`, `.zip`, `.gif` lên GitHub (cứ giữ ở Kaggle Output rồi gắn link); và **mỗi bản chỉ sửa đúng 1 thứ** (chi tiết xem [WORKFLOW.md](WORKFLOW.md)).
 
 ## Bảng theo dõi các bản
@@ -29,7 +29,7 @@ Repo này để cả team xem nhanh code hiện tại, phần sửa giữa các 
 
 | Bản | Trạng thái | Sửa gì | Kết quả vs Base (`E→E` / `H→H` / `E→H`) | Xem & Kaggle |
 | :--- | :---: | :--- | :--- | :--- |
-| **value-v1** | Đã xong | Khung VDN CNN cơ bản, train với `random`, `n_step=1`, `dead=-1.0` | `0.0%` / `0.0%` / `0.0%` | [Code](notebooks/value/A_value_based_v1.ipynb) · [Log](runs/value_v1/run.log) · [Curves](runs/value_v1/vdn_v1_training_curves.png) · `a-value-based-ver1` *(dán link)* |
+| **value-v1** | Đã xong | Khung VDN CNN cơ bản, train với `random`, `n_step=1`, `dead=-1.0` | `0.0%` / `0.0%` / `0.0%` | [Code](notebooks/value/A_value_based_v1.ipynb) · [Diff gốc→v1](diffs/value_baseline_to_v1.diff.md) · [Report](reports/value/baseline_to_v1.md) · [Log](runs/value_v1/run.log) · [Curves](runs/value_v1/vdn_v1_training_curves.png) · `a-value-based-ver1` *(dán link)* |
 | **value-v2** | Đã xong | Gộp `QMIX` + `ResConv` + khóa nút trượt + `n_step=3` + reward (`dead=-3.5, atk=+0.3, step=-0.001`) + Self-Play PFSP | `70.0%` / **`94.0%`** *(K/D 2.67)* / `50.0%` | [Code](notebooks/value/A_value_based_v2.ipynb) · [Diff v1→v2](diffs/value_v1_to_v2.diff.md) · [Log](runs/value_v2/run.log) · [Curves](runs/value_v2/qmix_v2_training_curves.png) · `notebookff4c6cad9b` *(đổi tên & dán link)* |
 | **value-v3** | Sắp làm | *(Chỉ sửa 1 thứ sau khi phân tích xong `value-v2`)* | *(chưa chạy)* | `a-value-based-v3` |
 
