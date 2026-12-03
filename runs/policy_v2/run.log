@@ -1,0 +1,83 @@
+6.8s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+6.8s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+6.8s 3 0.00s - to python to disable frozen modules.
+6.8s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.4s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.4s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.4s 7 0.00s - to python to disable frozen modules.
+7.4s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+15.0s 9 Installing from: /tmp/battle_zones_source
+41.4s 10 battle_zones 1.0.0 | torch 2.11.0+cu130 | device cuda Tesla T4
+47.4s 11 random vs random [easy] win  40.0% | draw   0.0% | loss  60.0% | kill   1.0% | death   1.0% | K/D 1.00 | len 500
+53.0s 12 random vs random [hard] win  60.0% | draw   0.0% | loss  40.0% | kill   2.7% | death   2.5% | K/D 1.10 | len 500
+53.4s 13 Staff base policy (eval-only): /kaggle/input/models/kimanh2002/base-policy/pytorch/state3/1/base_policy_hard.pt
+164.2s 14 [MAPPO-v2 easy] it=10 steps=2560 eps=4 win20=1.00 draw20=0.00 len=500 k/d=80.9%/0.6% miss=0.00% pool=0 ent=2.438 sps=25
+241.4s 15 [MAPPO-v2 easy] it=20 steps=5120 eps=8 win20=1.00 draw20=0.00 len=463 k/d=90.1%/0.8% miss=0.00% pool=1 ent=2.415 sps=60
+307.6s 16 [MAPPO-v2 easy] it=30 steps=7680 eps=14 win20=0.86 draw20=0.00 len=479 k/d=87.9%/33.2% miss=0.00% pool=2 ent=2.413 sps=26
+386.5s 17 [MAPPO-v2 easy] it=40 steps=10240 eps=20 win20=0.75 draw20=0.00 len=485 k/d=87.5%/44.1% miss=0.00% pool=3 ent=2.327 sps=32
+441.2s 18 [MAPPO-v2 easy] it=50 steps=12800 eps=24 win20=0.65 draw20=0.00 len=485 k/d=88.9%/61.7% miss=0.00% pool=4 ent=2.426 sps=47
+499.0s 19 [MAPPO-v2 easy] it=60 steps=15360 eps=29 win20=0.65 draw20=0.00 len=500 k/d=85.6%/75.2% miss=0.00% pool=4 ent=2.377 sps=46
+549.7s 20 [MAPPO-v2 easy] it=70 steps=17920 eps=35 win20=0.65 draw20=0.00 len=482 k/d=83.6%/70.9% miss=0.00% pool=5 ent=2.266 sps=39
+613.0s 21 [MAPPO-v2 easy] it=80 steps=20480 eps=41 win20=0.70 draw20=0.00 len=482 k/d=84.8%/71.9% miss=0.00% pool=6 ent=2.233 sps=60
+682.3s 22 [MAPPO-v2 easy] it=90 steps=23040 eps=45 win20=0.70 draw20=0.00 len=482 k/d=84.3%/70.6% miss=0.00% pool=6 ent=2.313 sps=32
+733.6s 23 [MAPPO-v2 easy] it=100 steps=25600 eps=50 win20=0.70 draw20=0.00 len=482 k/d=87.7%/71.5% miss=0.00% pool=7 ent=2.345 sps=60
+800.3s 24 [MAPPO-v2 easy] it=110 steps=28160 eps=57 win20=0.60 draw20=0.00 len=488 k/d=87.0%/76.6% miss=0.00% pool=8 ent=2.029 sps=28
+857.4s 25 [MAPPO-v2 easy] it=120 steps=30720 eps=61 win20=0.55 draw20=0.00 len=488 k/d=87.2%/81.5% miss=0.00% pool=8 ent=2.159 sps=54
+932.0s 26 [MAPPO-v2 easy] it=130 steps=33280 eps=69 win20=0.45 draw20=0.00 len=432 k/d=84.0%/83.9% miss=0.00% pool=8 ent=2.085 sps=33
+952.5s 27 MAPPO-v2 easy elapsed 893.3 sec / steps 34048 (38 steps/s) | total_miss_rate=0.000%
+1052.9s 28 [MAPPO-v2 hard] it=10 steps=2560 eps=4 win20=1.00 draw20=0.00 len=500 k/d=70.4%/2.8% miss=0.00% pool=0 ent=2.461 sps=25
+1154.1s 29 [MAPPO-v2 hard] it=20 steps=5120 eps=8 win20=1.00 draw20=0.00 len=498 k/d=83.3%/1.4% miss=0.00% pool=0 ent=2.398 sps=26
+1255.4s 30 [MAPPO-v2 hard] it=30 steps=7680 eps=19 win20=1.00 draw20=0.00 len=372 k/d=92.1%/0.6% miss=0.00% pool=1 ent=1.740 sps=25
+1328.9s 31 [MAPPO-v2 hard] it=40 steps=10240 eps=25 win20=0.95 draw20=0.00 len=335 k/d=96.9%/4.0% miss=0.00% pool=1 ent=2.111 sps=50
+1380.8s 32 [MAPPO-v2 hard] it=50 steps=12800 eps=30 win20=0.90 draw20=0.00 len=345 k/d=93.5%/23.5% miss=0.00% pool=1 ent=2.002 sps=60
+1432.5s 33 [MAPPO-v2 hard] it=60 steps=15360 eps=36 win20=0.65 draw20=0.00 len=424 k/d=84.8%/48.0% miss=0.00% pool=1 ent=2.154 sps=34
+1495.8s 34 [MAPPO-v2 hard] it=70 steps=17920 eps=42 win20=0.50 draw20=0.00 len=479 k/d=79.8%/72.7% miss=0.00% pool=2 ent=2.228 sps=42
+1559.4s 35 [MAPPO-v2 hard] it=80 steps=20480 eps=46 win20=0.50 draw20=0.00 len=479 k/d=79.4%/76.8% miss=0.00% pool=2 ent=2.414 sps=43
+1616.1s 36 [MAPPO-v2 hard] it=90 steps=23040 eps=51 win20=0.50 draw20=0.00 len=474 k/d=81.2%/70.1% miss=0.00% pool=2 ent=2.384 sps=70
+1679.1s 37 [MAPPO-v2 hard] it=100 steps=25600 eps=57 win20=0.65 draw20=0.00 len=474 k/d=85.2%/69.3% miss=0.00% pool=2 ent=2.230 sps=31
+1760.7s 38 [MAPPO-v2 hard] it=110 steps=28160 eps=62 win20=0.70 draw20=0.00 len=495 k/d=86.3%/69.3% miss=0.00% pool=3 ent=2.111 sps=48
+1828.4s 39 [MAPPO-v2 hard] it=120 steps=30720 eps=68 win20=0.75 draw20=0.00 len=476 k/d=88.1%/68.0% miss=0.00% pool=3 ent=2.258 sps=37
+1897.0s 40 [MAPPO-v2 hard] it=130 steps=33280 eps=74 win20=0.75 draw20=0.00 len=445 k/d=89.3%/65.1% miss=0.00% pool=3 ent=2.080 sps=35
+1952.5s 41 [MAPPO-v2 hard] it=140 steps=35840 eps=79 win20=0.80 draw20=0.00 len=431 k/d=90.9%/63.5% miss=0.00% pool=4 ent=2.271 sps=61
+2019.9s 42 [MAPPO-v2 hard] it=150 steps=38400 eps=87 win20=0.80 draw20=0.10 len=429 k/d=93.8%/59.8% miss=0.00% pool=4 ent=1.772 sps=33
+2077.6s 43 [MAPPO-v2 hard] it=160 steps=40960 eps=92 win20=0.80 draw20=0.10 len=446 k/d=93.3%/61.0% miss=0.00% pool=4 ent=2.203 sps=43
+2141.7s 44 [MAPPO-v2 hard] it=170 steps=43520 eps=97 win20=0.85 draw20=0.10 len=447 k/d=93.8%/56.8% miss=0.00% pool=5 ent=2.217 sps=47
+2207.9s 45 [MAPPO-v2 hard] it=180 steps=46080 eps=102 win20=0.80 draw20=0.10 len=458 k/d=91.7%/58.4% miss=0.00% pool=5 ent=2.085 sps=43
+2295.6s 46 [MAPPO-v2 hard] it=190 steps=48640 eps=107 win20=0.85 draw20=0.00 len=467 k/d=90.2%/58.6% miss=0.00% pool=5 ent=2.096 sps=34
+2373.6s 47 [MAPPO-v2 hard] it=200 steps=51200 eps=113 win20=0.65 draw20=0.00 len=465 k/d=88.4%/72.3% miss=0.00% pool=6 ent=2.013 sps=28
+2455.6s 48 [MAPPO-v2 hard] it=210 steps=53760 eps=118 win20=0.60 draw20=0.05 len=474 k/d=89.9%/74.4% miss=0.00% pool=6 ent=2.006 sps=26
+2555.0s 49 [MAPPO-v2 hard] it=220 steps=56320 eps=125 win20=0.65 draw20=0.05 len=458 k/d=88.5%/71.7% miss=0.00% pool=6 ent=1.842 sps=26
+2654.2s 50 [MAPPO-v2 hard] it=230 steps=58880 eps=130 win20=0.70 draw20=0.05 len=440 k/d=90.5%/71.1% miss=0.00% pool=7 ent=1.861 sps=20
+2763.6s 51 [MAPPO-v2 hard] it=240 steps=61440 eps=137 win20=0.65 draw20=0.05 len=452 k/d=83.5%/65.4% miss=0.00% pool=7 ent=1.761 sps=25
+2866.5s 52 [MAPPO-v2 hard] it=250 steps=64000 eps=141 win20=0.60 draw20=0.00 len=452 k/d=80.9%/66.0% miss=0.00% pool=8 ent=1.970 sps=27
+2944.0s 53 [MAPPO-v2 hard] it=260 steps=66560 eps=146 win20=0.55 draw20=0.00 len=468 k/d=81.7%/63.8% miss=0.00% pool=8 ent=2.013 sps=43
+3049.4s 54 [MAPPO-v2 hard] it=270 steps=69120 eps=153 win20=0.65 draw20=0.00 len=466 k/d=82.0%/62.0% miss=0.00% pool=8 ent=1.954 sps=27
+3161.5s 55 [MAPPO-v2 hard] it=280 steps=71680 eps=158 win20=0.75 draw20=0.00 len=452 k/d=82.9%/59.0% miss=0.00% pool=8 ent=1.889 sps=22
+3256.1s 56 [MAPPO-v2 hard] it=290 steps=74240 eps=164 win20=0.80 draw20=0.00 len=462 k/d=78.5%/61.7% miss=0.00% pool=8 ent=2.024 sps=37
+3342.1s 57 MAPPO-v2 hard elapsed 2389.3 sec / steps 76544 (32 steps/s) | total_miss_rate=0.000%
+3342.1s 58 Total training seconds:  3288.0
+3343.1s 59 PASS TorchScript + load_policy interface easy batches=(1, 17, 81)
+3343.2s 60 PASS TorchScript + load_policy interface hard batches=(1, 17, 81)
+3343.2s 61 PASS 8-direction + mirrored-Blue Action Masking real env hit probe!
+3376.5s 62 easy_to_easy random [easy] win 100.0% | draw   0.0% | loss   0.0% | kill  92.5% | death   0.0% | K/D 1498.00 | len 500
+3414.6s 63 easy_to_easy base_policy [easy] win   0.0% | draw   0.0% | loss 100.0% | kill  63.6% | death  84.6% | K/D 0.75 | len 500
+3498.1s 64 hard_to_hard random [hard] win 100.0% | draw   0.0% | loss   0.0% | kill  89.3% | death   0.0% | K/D 3617.00 | len 500
+3579.5s 65 hard_to_hard base_policy [hard] win  88.0% | draw   0.0% | loss  12.0% | kill  92.0% | death  70.5% | K/D 1.30 | len 430
+3662.4s 66 easy_to_hard random [hard] win 100.0% | draw   0.0% | loss   0.0% | kill  92.3% | death   0.0% | K/D 3739.00 | len 500
+3757.5s 67 easy_to_hard base_policy [hard] win   2.0% | draw   2.0% | loss  96.0% | kill  64.2% | death  84.1% | K/D 0.76 | len 500
+3757.5s 68 Saved /kaggle/working/results_A.json
+3758.6s 69 [mappo_v2] final hard stats | steps=76544 eps=169 win=0.75 kill=77.2% death=54.7% len=462
+3761.1s 70 [mappo_v2] replay hard vs Random | red_alive=81, blue_alive=9, red_kills=72, red_deaths=0, blue_kills=0, blue_deaths=72, n_red=81, n_blue=81, frames=500, winner=red
+3762.6s 71 Saved replay GIF: /kaggle/working/mappo_v2_replay_hard_vs_random.gif
+3765.4s 72 [mappo_v2] replay hard vs Base | red_alive=7, blue_alive=1, red_kills=80, red_deaths=74, blue_kills=74, blue_deaths=80, n_red=81, n_blue=81, frames=500, winner=red
+3766.8s 73 Saved replay GIF: /kaggle/working/mappo_v2_replay_hard_vs_base.gif
+3772.7s 74 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+3772.7s 75 cells[i][c] = re.sub('\\\\\|', '|', cell)
+3772.9s 76 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+3772.9s 77 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+3773.6s 78 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+3773.7s 79 [NbConvertApp] Writing 930624 bytes to __notebook__.ipynb
+3776.2s 80 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+3777.0s 81 [NbConvertApp] Support files will be in __results___files/
+3777.0s 82 [NbConvertApp] Making directory __results___files
+3777.0s 83 [NbConvertApp] Writing 603407 bytes to __results__.html

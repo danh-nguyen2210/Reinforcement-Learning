@@ -1,0 +1,21 @@
+# Heavy binaries, checkpoints, archives, animations (Kaggle Version outputs keep these)
+*.pt
+*.pth
+*.zip
+*.tar.gz
+*.gif
+
+# Python & Jupyter caches / OS junk
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Root-level raw downloads & legacy notebooks (keep organized copies in notebooks/ and runs/ tracked)
+/*.log
+/download*.txt
+/A_*_ver*.ipynb
+/starter_kit*.ipynb
+/*-baseline*.ipynb
+/description.pdf

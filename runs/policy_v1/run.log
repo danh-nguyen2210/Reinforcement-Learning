@@ -1,0 +1,228 @@
+7.5s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.5s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.5s 3 0.00s - to python to disable frozen modules.
+7.5s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.0s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.0s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.0s 7 0.00s - to python to disable frozen modules.
+8.0s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+14.8s 9 Installing from: /tmp/battle_zones_source
+40.2s 10 battle_zones 1.0.0 | torch 2.11.0+cu130 | device cuda Tesla T4
+46.2s 11 random vs random [easy] win  40.0% | draw   0.0% | loss  60.0% | kill   1.0% | death   1.0% | K/D 1.00 | len 500
+51.7s 12 random vs random [hard] win  60.0% | draw   0.0% | loss  40.0% | kill   2.7% | death   2.5% | K/D 1.10 | len 500
+52.0s 13 Staff base policy (eval-only): /kaggle/input/models/kimanh2002/base-policy/pytorch/state3/1/base_policy_hard.pt
+80.6s 14 [MAPPO-v1 easy] it=10 steps=2560 eps=4 win20=0.00 kill20=0.9% death20=4.0% vloss=2.0638 ent=2.835 sps=142
+97.9s 15 [MAPPO-v1 easy] it=20 steps=5120 eps=8 win20=0.00 kill20=6.6% death20=9.6% vloss=2.0067 ent=2.728 sps=161
+114.2s 16 [MAPPO-v1 easy] it=30 steps=7680 eps=12 win20=0.33 kill20=22.2% death20=12.2% vloss=0.0241 ent=2.550 sps=163
+131.4s 17 [MAPPO-v1 easy] it=40 steps=10240 eps=23 win20=0.75 kill20=65.4% death20=12.2% vloss=0.2253 ent=2.467 sps=154
+148.7s 18 [MAPPO-v1 easy] it=50 steps=12800 eps=41 win20=1.00 kill20=99.9% death20=3.5% vloss=0.4898 ent=1.997 sps=154
+166.1s 19 [MAPPO-v1 easy] it=60 steps=15360 eps=57 win20=1.00 kill20=99.9% death20=2.8% vloss=0.3234 ent=2.151 sps=148
+183.7s 20 [MAPPO-v1 easy] it=70 steps=17920 eps=85 win20=1.00 kill20=99.9% death20=1.8% vloss=0.6449 ent=1.319 sps=137
+201.2s 21 [MAPPO-v1 easy] it=80 steps=20480 eps=111 win20=1.00 kill20=99.9% death20=1.2% vloss=0.0877 ent=2.106 sps=149
+219.4s 22 [MAPPO-v1 easy] it=90 steps=23040 eps=154 win20=1.00 kill20=100.0% death20=0.8% vloss=0.6963 ent=0.998 sps=136
+238.2s 23 [MAPPO-v1 easy] it=100 steps=25600 eps=206 win20=1.00 kill20=100.0% death20=1.1% vloss=0.4202 ent=1.205 sps=135
+256.9s 24 [MAPPO-v1 easy] it=110 steps=28160 eps=267 win20=1.00 kill20=100.0% death20=0.2% vloss=0.4134 ent=0.896 sps=137
+275.3s 25 [MAPPO-v1 easy] it=120 steps=30720 eps=321 win20=1.00 kill20=100.0% death20=0.0% vloss=0.2087 ent=1.595 sps=144
+293.6s 26 [MAPPO-v1 easy] it=130 steps=33280 eps=372 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2614 ent=1.044 sps=137
+312.0s 27 [MAPPO-v1 easy] it=140 steps=35840 eps=420 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1969 ent=1.664 sps=142
+330.3s 28 [MAPPO-v1 easy] it=150 steps=38400 eps=471 win20=1.00 kill20=99.9% death20=0.1% vloss=0.2899 ent=0.985 sps=137
+348.5s 29 [MAPPO-v1 easy] it=160 steps=40960 eps=522 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1232 ent=1.714 sps=147
+366.8s 30 [MAPPO-v1 easy] it=170 steps=43520 eps=574 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2550 ent=1.003 sps=141
+384.7s 31 [MAPPO-v1 easy] it=180 steps=46080 eps=613 win20=1.00 kill20=100.0% death20=0.2% vloss=0.0790 ent=1.953 sps=148
+402.9s 32 [MAPPO-v1 easy] it=190 steps=48640 eps=664 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1818 ent=1.404 sps=138
+420.8s 33 [MAPPO-v1 easy] it=200 steps=51200 eps=702 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2412 ent=1.322 sps=141
+439.0s 34 [MAPPO-v1 easy] it=210 steps=53760 eps=751 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2495 ent=1.182 sps=138
+456.9s 35 [MAPPO-v1 easy] it=220 steps=56320 eps=792 win20=1.00 kill20=99.9% death20=0.1% vloss=0.2350 ent=1.171 sps=139
+475.0s 36 [MAPPO-v1 easy] it=230 steps=58880 eps=836 win20=1.00 kill20=100.0% death20=0.2% vloss=0.1384 ent=1.405 sps=145
+493.3s 37 [MAPPO-v1 easy] it=240 steps=61440 eps=892 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2669 ent=1.050 sps=138
+511.3s 38 [MAPPO-v1 easy] it=250 steps=64000 eps=939 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2415 ent=1.108 sps=139
+529.3s 39 [MAPPO-v1 easy] it=260 steps=66560 eps=985 win20=1.00 kill20=100.0% death20=0.0% vloss=0.1330 ent=1.544 sps=147
+547.3s 40 [MAPPO-v1 easy] it=270 steps=69120 eps=1033 win20=1.00 kill20=100.0% death20=0.1% vloss=0.0778 ent=1.865 sps=149
+565.4s 41 [MAPPO-v1 easy] it=280 steps=71680 eps=1083 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1677 ent=1.227 sps=143
+583.1s 42 [MAPPO-v1 easy] it=290 steps=74240 eps=1116 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1420 ent=1.598 sps=141
+600.9s 43 [MAPPO-v1 easy] it=300 steps=76800 eps=1155 win20=1.00 kill20=100.0% death20=0.2% vloss=0.1900 ent=1.254 sps=139
+618.9s 44 [MAPPO-v1 easy] it=310 steps=79360 eps=1190 win20=1.00 kill20=100.0% death20=0.2% vloss=0.0613 ent=1.967 sps=147
+636.7s 45 [MAPPO-v1 easy] it=320 steps=81920 eps=1228 win20=1.00 kill20=99.9% death20=0.1% vloss=0.2426 ent=0.622 sps=137
+654.5s 46 [MAPPO-v1 easy] it=330 steps=84480 eps=1261 win20=1.00 kill20=100.0% death20=0.1% vloss=0.0606 ent=1.924 sps=149
+672.7s 47 [MAPPO-v1 easy] it=340 steps=87040 eps=1313 win20=1.00 kill20=100.0% death20=0.4% vloss=0.2260 ent=0.868 sps=137
+690.6s 48 [MAPPO-v1 easy] it=350 steps=89600 eps=1350 win20=1.00 kill20=100.0% death20=0.1% vloss=0.0581 ent=2.192 sps=151
+708.7s 49 [MAPPO-v1 easy] it=360 steps=92160 eps=1387 win20=1.00 kill20=100.0% death20=0.4% vloss=0.0940 ent=1.670 sps=144
+726.5s 50 [MAPPO-v1 easy] it=370 steps=94720 eps=1421 win20=1.00 kill20=100.0% death20=0.2% vloss=0.1299 ent=1.484 sps=144
+744.2s 51 [MAPPO-v1 easy] it=380 steps=97280 eps=1450 win20=1.00 kill20=100.0% death20=0.2% vloss=0.1572 ent=1.711 sps=148
+762.2s 52 [MAPPO-v1 easy] it=390 steps=99840 eps=1492 win20=1.00 kill20=100.0% death20=0.2% vloss=0.0985 ent=1.731 sps=142
+780.7s 53 [MAPPO-v1 easy] it=400 steps=102400 eps=1550 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2926 ent=0.898 sps=138
+798.9s 54 [MAPPO-v1 easy] it=410 steps=104960 eps=1598 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2851 ent=0.709 sps=138
+817.1s 55 [MAPPO-v1 easy] it=420 steps=107520 eps=1650 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2300 ent=0.906 sps=140
+835.1s 56 [MAPPO-v1 easy] it=430 steps=110080 eps=1693 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1614 ent=1.392 sps=143
+853.1s 57 [MAPPO-v1 easy] it=440 steps=112640 eps=1735 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2943 ent=0.742 sps=136
+871.3s 58 [MAPPO-v1 easy] it=450 steps=115200 eps=1785 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2359 ent=1.060 sps=139
+889.2s 59 [MAPPO-v1 easy] it=460 steps=117760 eps=1822 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1052 ent=1.850 sps=148
+907.4s 60 [MAPPO-v1 easy] it=470 steps=120320 eps=1872 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2759 ent=0.892 sps=137
+925.4s 61 [MAPPO-v1 easy] it=480 steps=122880 eps=1912 win20=1.00 kill20=100.0% death20=0.2% vloss=0.1158 ent=1.577 sps=144
+943.3s 62 [MAPPO-v1 easy] it=490 steps=125440 eps=1952 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1501 ent=1.529 sps=145
+956.1s 63 MAPPO-v1 easy elapsed 898.5 sec / steps 127232 (142 steps/s)
+975.9s 64 [MAPPO-v1 hard] it=10 steps=2560 eps=4 win20=0.00 kill20=0.9% death20=4.3% vloss=0.2446 ent=2.765 sps=132
+994.0s 65 [MAPPO-v1 hard] it=20 steps=5120 eps=8 win20=0.00 kill20=2.8% death20=13.7% vloss=1.7807 ent=2.692 sps=148
+1011.4s 66 [MAPPO-v1 hard] it=30 steps=7680 eps=12 win20=0.25 kill20=10.7% death20=14.7% vloss=0.7039 ent=2.549 sps=165
+1028.1s 67 [MAPPO-v1 hard] it=40 steps=10240 eps=20 win20=0.55 kill20=40.1% death20=13.1% vloss=1.0205 ent=2.387 sps=132
+1045.0s 68 [MAPPO-v1 hard] it=50 steps=12800 eps=26 win20=0.85 kill20=69.5% death20=11.9% vloss=0.0172 ent=2.427 sps=162
+1063.0s 69 [MAPPO-v1 hard] it=60 steps=15360 eps=49 win20=1.00 kill20=99.9% death20=2.9% vloss=0.7815 ent=1.283 sps=135
+1080.5s 70 [MAPPO-v1 hard] it=70 steps=17920 eps=67 win20=1.00 kill20=99.9% death20=2.0% vloss=0.4341 ent=1.629 sps=149
+1098.2s 71 [MAPPO-v1 hard] it=80 steps=20480 eps=87 win20=1.00 kill20=99.9% death20=0.7% vloss=0.1185 ent=2.206 sps=147
+1115.8s 72 [MAPPO-v1 hard] it=90 steps=23040 eps=109 win20=1.00 kill20=99.8% death20=0.7% vloss=0.5499 ent=1.285 sps=139
+1133.8s 73 [MAPPO-v1 hard] it=100 steps=25600 eps=138 win20=1.00 kill20=99.9% death20=0.2% vloss=0.0727 ent=2.023 sps=147
+1151.7s 74 [MAPPO-v1 hard] it=110 steps=28160 eps=169 win20=1.00 kill20=99.9% death20=0.3% vloss=0.4502 ent=1.157 sps=140
+1169.6s 75 [MAPPO-v1 hard] it=120 steps=30720 eps=204 win20=1.00 kill20=100.0% death20=0.1% vloss=0.3055 ent=1.261 sps=141
+1187.7s 76 [MAPPO-v1 hard] it=130 steps=33280 eps=245 win20=1.00 kill20=100.0% death20=0.3% vloss=0.1974 ent=1.548 sps=141
+1205.6s 77 [MAPPO-v1 hard] it=140 steps=35840 eps=279 win20=1.00 kill20=99.9% death20=0.1% vloss=0.1864 ent=1.690 sps=144
+1223.8s 78 [MAPPO-v1 hard] it=150 steps=38400 eps=323 win20=1.00 kill20=100.0% death20=0.1% vloss=0.4492 ent=0.661 sps=136
+1242.4s 79 [MAPPO-v1 hard] it=160 steps=40960 eps=376 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2283 ent=1.433 sps=139
+1260.8s 80 [MAPPO-v1 hard] it=170 steps=43520 eps=430 win20=1.00 kill20=100.0% death20=0.0% vloss=0.4228 ent=0.679 sps=134
+1279.5s 81 [MAPPO-v1 hard] it=180 steps=46080 eps=492 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2154 ent=1.293 sps=141
+1297.9s 82 [MAPPO-v1 hard] it=190 steps=48640 eps=547 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2878 ent=1.152 sps=141
+1316.1s 83 [MAPPO-v1 hard] it=200 steps=51200 eps=596 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2660 ent=0.854 sps=140
+1334.8s 84 [MAPPO-v1 hard] it=210 steps=53760 eps=659 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2411 ent=0.993 sps=138
+1353.5s 85 [MAPPO-v1 hard] it=220 steps=56320 eps=729 win20=1.00 kill20=100.0% death20=0.2% vloss=0.3455 ent=0.497 sps=135
+1372.1s 86 [MAPPO-v1 hard] it=230 steps=58880 eps=786 win20=1.00 kill20=100.0% death20=0.0% vloss=0.2657 ent=0.968 sps=139
+1390.7s 87 [MAPPO-v1 hard] it=240 steps=61440 eps=848 win20=1.00 kill20=100.0% death20=0.1% vloss=0.3151 ent=0.654 sps=138
+1409.2s 88 [MAPPO-v1 hard] it=250 steps=64000 eps=914 win20=1.00 kill20=100.0% death20=0.0% vloss=0.2789 ent=0.857 sps=140
+1427.6s 89 [MAPPO-v1 hard] it=260 steps=66560 eps=967 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1317 ent=1.380 sps=142
+1445.9s 90 [MAPPO-v1 hard] it=270 steps=69120 eps=1017 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1728 ent=0.977 sps=138
+1464.5s 91 [MAPPO-v1 hard] it=280 steps=71680 eps=1083 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2564 ent=0.911 sps=139
+1483.0s 92 [MAPPO-v1 hard] it=290 steps=74240 eps=1147 win20=1.00 kill20=100.0% death20=0.2% vloss=0.1152 ent=1.506 sps=141
+1501.5s 93 [MAPPO-v1 hard] it=300 steps=76800 eps=1206 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2873 ent=0.594 sps=137
+1520.1s 94 [MAPPO-v1 hard] it=310 steps=79360 eps=1274 win20=1.00 kill20=100.0% death20=0.0% vloss=0.1783 ent=0.789 sps=138
+1538.8s 95 [MAPPO-v1 hard] it=320 steps=81920 eps=1348 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2436 ent=0.671 sps=135
+1557.4s 96 [MAPPO-v1 hard] it=330 steps=84480 eps=1417 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2922 ent=0.462 sps=137
+1576.0s 97 [MAPPO-v1 hard] it=340 steps=87040 eps=1490 win20=1.00 kill20=100.0% death20=0.1% vloss=0.3009 ent=0.556 sps=138
+1594.2s 98 [MAPPO-v1 hard] it=350 steps=89600 eps=1548 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2913 ent=1.039 sps=143
+1612.8s 99 [MAPPO-v1 hard] it=360 steps=92160 eps=1622 win20=1.00 kill20=100.0% death20=0.2% vloss=0.3296 ent=0.406 sps=135
+1631.4s 100 [MAPPO-v1 hard] it=370 steps=94720 eps=1695 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2517 ent=0.890 sps=140
+1649.9s 101 [MAPPO-v1 hard] it=380 steps=97280 eps=1767 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2368 ent=0.867 sps=140
+1668.1s 102 [MAPPO-v1 hard] it=390 steps=99840 eps=1826 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2191 ent=0.470 sps=138
+1686.7s 103 [MAPPO-v1 hard] it=400 steps=102400 eps=1898 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2378 ent=0.511 sps=138
+1705.2s 104 [MAPPO-v1 hard] it=410 steps=104960 eps=1970 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2186 ent=0.648 sps=139
+1723.7s 105 [MAPPO-v1 hard] it=420 steps=107520 eps=2038 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2223 ent=0.507 sps=136
+1742.1s 106 [MAPPO-v1 hard] it=430 steps=110080 eps=2103 win20=1.00 kill20=100.0% death20=0.0% vloss=0.2247 ent=0.548 sps=135
+1760.2s 107 [MAPPO-v1 hard] it=440 steps=112640 eps=2158 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2233 ent=0.999 sps=142
+1778.6s 108 [MAPPO-v1 hard] it=450 steps=115200 eps=2229 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2257 ent=0.613 sps=139
+1797.1s 109 [MAPPO-v1 hard] it=460 steps=117760 eps=2298 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2067 ent=0.701 sps=138
+1815.7s 110 [MAPPO-v1 hard] it=470 steps=120320 eps=2368 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2916 ent=0.577 sps=138
+1834.3s 111 [MAPPO-v1 hard] it=480 steps=122880 eps=2441 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2762 ent=0.404 sps=139
+1853.0s 112 [MAPPO-v1 hard] it=490 steps=125440 eps=2512 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2248 ent=0.475 sps=134
+1871.5s 113 [MAPPO-v1 hard] it=500 steps=128000 eps=2581 win20=1.00 kill20=100.0% death20=0.3% vloss=0.2831 ent=0.567 sps=140
+1889.7s 114 [MAPPO-v1 hard] it=510 steps=130560 eps=2641 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1505 ent=0.949 sps=141
+1908.0s 115 [MAPPO-v1 hard] it=520 steps=133120 eps=2708 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2302 ent=0.891 sps=142
+1926.2s 116 [MAPPO-v1 hard] it=530 steps=135680 eps=2775 win20=1.00 kill20=100.0% death20=0.3% vloss=0.2430 ent=0.639 sps=143
+1944.5s 117 [MAPPO-v1 hard] it=540 steps=138240 eps=2843 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2873 ent=0.561 sps=139
+1962.9s 118 [MAPPO-v1 hard] it=550 steps=140800 eps=2912 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2689 ent=0.385 sps=135
+1981.1s 119 [MAPPO-v1 hard] it=560 steps=143360 eps=2981 win20=1.00 kill20=100.0% death20=0.5% vloss=0.2411 ent=0.634 sps=139
+1999.6s 120 [MAPPO-v1 hard] it=570 steps=145920 eps=3057 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2033 ent=0.391 sps=138
+2017.9s 121 [MAPPO-v1 hard] it=580 steps=148480 eps=3127 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2594 ent=0.396 sps=139
+2036.1s 122 [MAPPO-v1 hard] it=590 steps=151040 eps=3201 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2454 ent=0.580 sps=141
+2054.5s 123 [MAPPO-v1 hard] it=600 steps=153600 eps=3278 win20=1.00 kill20=100.0% death20=0.0% vloss=0.2767 ent=0.368 sps=139
+2072.8s 124 [MAPPO-v1 hard] it=610 steps=156160 eps=3353 win20=1.00 kill20=100.0% death20=0.4% vloss=0.1882 ent=0.540 sps=136
+2091.1s 125 [MAPPO-v1 hard] it=620 steps=158720 eps=3426 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2464 ent=0.628 sps=142
+2109.1s 126 [MAPPO-v1 hard] it=630 steps=161280 eps=3484 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1828 ent=0.483 sps=141
+2127.3s 127 [MAPPO-v1 hard] it=640 steps=163840 eps=3556 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2101 ent=0.767 sps=143
+2145.6s 128 [MAPPO-v1 hard] it=650 steps=166400 eps=3630 win20=1.00 kill20=100.0% death20=0.1% vloss=0.3084 ent=0.428 sps=137
+2164.1s 129 [MAPPO-v1 hard] it=660 steps=168960 eps=3706 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2165 ent=0.646 sps=139
+2182.6s 130 [MAPPO-v1 hard] it=670 steps=171520 eps=3781 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2745 ent=0.399 sps=136
+2200.9s 131 [MAPPO-v1 hard] it=680 steps=174080 eps=3856 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2676 ent=0.456 sps=142
+2219.2s 132 [MAPPO-v1 hard] it=690 steps=176640 eps=3930 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2759 ent=0.508 sps=140
+2237.5s 133 [MAPPO-v1 hard] it=700 steps=179200 eps=4006 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2092 ent=0.471 sps=142
+2255.8s 134 [MAPPO-v1 hard] it=710 steps=181760 eps=4079 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1907 ent=0.967 sps=144
+2273.9s 135 [MAPPO-v1 hard] it=720 steps=184320 eps=4144 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2867 ent=0.469 sps=142
+2291.9s 136 [MAPPO-v1 hard] it=730 steps=186880 eps=4206 win20=1.00 kill20=99.9% death20=0.4% vloss=0.2355 ent=0.505 sps=141
+2310.2s 137 [MAPPO-v1 hard] it=740 steps=189440 eps=4279 win20=1.00 kill20=100.0% death20=0.2% vloss=0.1966 ent=0.530 sps=141
+2328.3s 138 [MAPPO-v1 hard] it=750 steps=192000 eps=4346 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1580 ent=0.930 sps=142
+2346.7s 139 [MAPPO-v1 hard] it=760 steps=194560 eps=4425 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2459 ent=0.443 sps=142
+2364.7s 140 [MAPPO-v1 hard] it=770 steps=197120 eps=4485 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1647 ent=1.051 sps=146
+2383.0s 141 [MAPPO-v1 hard] it=780 steps=199680 eps=4560 win20=1.00 kill20=100.0% death20=0.1% vloss=0.3446 ent=0.446 sps=136
+2401.2s 142 [MAPPO-v1 hard] it=790 steps=202240 eps=4637 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2674 ent=0.660 sps=141
+2419.5s 143 [MAPPO-v1 hard] it=800 steps=204800 eps=4714 win20=1.00 kill20=100.0% death20=0.0% vloss=0.2775 ent=0.458 sps=140
+2437.7s 144 [MAPPO-v1 hard] it=810 steps=207360 eps=4786 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1317 ent=1.068 sps=143
+2455.9s 145 [MAPPO-v1 hard] it=820 steps=209920 eps=4856 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2567 ent=0.476 sps=140
+2474.4s 146 [MAPPO-v1 hard] it=830 steps=212480 eps=4934 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2430 ent=0.490 sps=139
+2492.7s 147 [MAPPO-v1 hard] it=840 steps=215040 eps=5009 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2268 ent=0.807 sps=139
+2511.1s 148 [MAPPO-v1 hard] it=850 steps=217600 eps=5089 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2476 ent=0.438 sps=139
+2529.4s 149 [MAPPO-v1 hard] it=860 steps=220160 eps=5165 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2551 ent=0.458 sps=139
+2547.8s 150 [MAPPO-v1 hard] it=870 steps=222720 eps=5242 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2588 ent=0.621 sps=143
+2565.7s 151 [MAPPO-v1 hard] it=880 steps=225280 eps=5305 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2642 ent=0.543 sps=142
+2583.7s 152 [MAPPO-v1 hard] it=890 steps=227840 eps=5373 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2565 ent=0.372 sps=140
+2601.9s 153 [MAPPO-v1 hard] it=900 steps=230400 eps=5448 win20=1.00 kill20=100.0% death20=0.0% vloss=0.2780 ent=0.407 sps=140
+2620.1s 154 [MAPPO-v1 hard] it=910 steps=232960 eps=5526 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2249 ent=0.497 sps=142
+2638.3s 155 [MAPPO-v1 hard] it=920 steps=235520 eps=5600 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2772 ent=0.338 sps=140
+2656.4s 156 [MAPPO-v1 hard] it=930 steps=238080 eps=5679 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2649 ent=0.284 sps=141
+2674.3s 157 [MAPPO-v1 hard] it=940 steps=240640 eps=5740 win20=1.00 kill20=100.0% death20=0.2% vloss=0.1109 ent=1.362 sps=144
+2692.1s 158 [MAPPO-v1 hard] it=950 steps=243200 eps=5801 win20=1.00 kill20=100.0% death20=0.0% vloss=0.2827 ent=0.387 sps=140
+2710.1s 159 [MAPPO-v1 hard] it=960 steps=245760 eps=5872 win20=1.00 kill20=100.0% death20=0.2% vloss=0.1332 ent=1.472 sps=147
+2728.3s 160 [MAPPO-v1 hard] it=970 steps=248320 eps=5946 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2052 ent=0.619 sps=141
+2746.3s 161 [MAPPO-v1 hard] it=980 steps=250880 eps=6015 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1539 ent=1.027 sps=146
+2764.3s 162 [MAPPO-v1 hard] it=990 steps=253440 eps=6083 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2684 ent=0.578 sps=144
+2782.7s 163 [MAPPO-v1 hard] it=1000 steps=256000 eps=6160 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1594 ent=0.772 sps=138
+2800.7s 164 [MAPPO-v1 hard] it=1010 steps=258560 eps=6230 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2198 ent=0.487 sps=141
+2818.7s 165 [MAPPO-v1 hard] it=1020 steps=261120 eps=6302 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2458 ent=0.473 sps=141
+2837.1s 166 [MAPPO-v1 hard] it=1030 steps=263680 eps=6381 win20=1.00 kill20=100.0% death20=0.2% vloss=0.3216 ent=0.274 sps=138
+2855.1s 167 [MAPPO-v1 hard] it=1040 steps=266240 eps=6448 win20=1.00 kill20=100.0% death20=0.3% vloss=0.2598 ent=0.335 sps=141
+2873.4s 168 [MAPPO-v1 hard] it=1050 steps=268800 eps=6527 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2649 ent=0.472 sps=140
+2891.7s 169 [MAPPO-v1 hard] it=1060 steps=271360 eps=6606 win20=1.00 kill20=100.0% death20=0.2% vloss=0.3055 ent=0.485 sps=143
+2909.7s 170 [MAPPO-v1 hard] it=1070 steps=273920 eps=6670 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1579 ent=1.082 sps=146
+2927.8s 171 [MAPPO-v1 hard] it=1080 steps=276480 eps=6744 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2926 ent=0.396 sps=139
+2946.0s 172 [MAPPO-v1 hard] it=1090 steps=279040 eps=6819 win20=1.00 kill20=100.0% death20=0.4% vloss=0.2485 ent=0.511 sps=142
+2964.2s 173 [MAPPO-v1 hard] it=1100 steps=281600 eps=6894 win20=1.00 kill20=100.0% death20=0.2% vloss=0.1923 ent=0.286 sps=141
+2982.3s 174 [MAPPO-v1 hard] it=1110 steps=284160 eps=6970 win20=1.00 kill20=100.0% death20=0.3% vloss=0.3370 ent=0.325 sps=142
+3000.6s 175 [MAPPO-v1 hard] it=1120 steps=286720 eps=7050 win20=1.00 kill20=100.0% death20=0.0% vloss=0.2985 ent=0.450 sps=140
+3018.9s 176 [MAPPO-v1 hard] it=1130 steps=289280 eps=7128 win20=1.00 kill20=100.0% death20=0.0% vloss=0.1955 ent=0.463 sps=139
+3037.0s 177 [MAPPO-v1 hard] it=1140 steps=291840 eps=7196 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1967 ent=0.594 sps=142
+3055.1s 178 [MAPPO-v1 hard] it=1150 steps=294400 eps=7272 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2345 ent=0.413 sps=140
+3073.4s 179 [MAPPO-v1 hard] it=1160 steps=296960 eps=7349 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2508 ent=0.415 sps=139
+3091.8s 180 [MAPPO-v1 hard] it=1170 steps=299520 eps=7426 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2825 ent=0.464 sps=136
+3110.1s 181 [MAPPO-v1 hard] it=1180 steps=302080 eps=7506 win20=1.00 kill20=100.0% death20=0.0% vloss=0.2709 ent=0.399 sps=141
+3128.3s 182 [MAPPO-v1 hard] it=1190 steps=304640 eps=7580 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2076 ent=1.006 sps=144
+3146.5s 183 [MAPPO-v1 hard] it=1200 steps=307200 eps=7655 win20=1.00 kill20=100.0% death20=0.4% vloss=0.2028 ent=0.601 sps=141
+3164.7s 184 [MAPPO-v1 hard] it=1210 steps=309760 eps=7731 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2814 ent=0.340 sps=141
+3183.0s 185 [MAPPO-v1 hard] it=1220 steps=312320 eps=7809 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2065 ent=0.752 sps=140
+3201.3s 186 [MAPPO-v1 hard] it=1230 steps=314880 eps=7888 win20=1.00 kill20=100.0% death20=0.4% vloss=0.2883 ent=0.293 sps=141
+3219.4s 187 [MAPPO-v1 hard] it=1240 steps=317440 eps=7960 win20=1.00 kill20=100.0% death20=0.1% vloss=0.1994 ent=0.820 sps=145
+3237.5s 188 [MAPPO-v1 hard] it=1250 steps=320000 eps=8031 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2697 ent=0.389 sps=140
+3255.7s 189 [MAPPO-v1 hard] it=1260 steps=322560 eps=8110 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2785 ent=0.313 sps=144
+3273.9s 190 [MAPPO-v1 hard] it=1270 steps=325120 eps=8186 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2797 ent=0.542 sps=143
+3292.1s 191 [MAPPO-v1 hard] it=1280 steps=327680 eps=8265 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2322 ent=0.348 sps=140
+3310.5s 192 [MAPPO-v1 hard] it=1290 steps=330240 eps=8343 win20=1.00 kill20=100.0% death20=0.2% vloss=0.2667 ent=0.514 sps=139
+3328.7s 193 [MAPPO-v1 hard] it=1300 steps=332800 eps=8424 win20=1.00 kill20=100.0% death20=0.1% vloss=0.2828 ent=0.360 sps=139
+3347.0s 194 [MAPPO-v1 hard] it=1310 steps=335360 eps=8504 win20=1.00 kill20=100.0% death20=0.0% vloss=0.2256 ent=0.379 sps=141
+3354.2s 195 MAPPO-v1 hard elapsed 2397.8 sec / steps 336384 (140 steps/s)
+3354.2s 196 Total training seconds:  3301.7
+3354.3s 197 PASS TorchScript + load_policy interface easy batches=(1, 17, 81)
+3354.3s 198 PASS TorchScript + load_policy interface hard batches=(1, 17, 81)
+3356.6s 199 easy_to_easy random [easy] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death   0.1% | K/D 810.00 | len 34
+3359.6s 200 easy_to_easy base_policy [easy] win   0.0% | draw   0.0% | loss 100.0% | kill  34.1% | death 100.0% | K/D 0.34 | len 40
+3364.6s 201 hard_to_hard random [hard] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death   0.1% | K/D 1350.00 | len 33
+3380.2s 202 hard_to_hard base_policy [hard] win  14.0% | draw   2.0% | loss  84.0% | kill  76.4% | death  98.0% | K/D 0.78 | len 105
+3390.9s 203 easy_to_hard random [hard] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death   0.1% | K/D 1012.25 | len 83
+3412.7s 204 easy_to_hard base_policy [hard] win   0.0% | draw   0.0% | loss 100.0% | kill  33.5% | death  99.8% | K/D 0.34 | len 130
+3412.7s 205 Saved /kaggle/working/results_A.json
+3413.7s 206 [mappo_v1] final hard stats | steps=336384 eps=8537 win=1.00 kill=100.0% death=0.1% len=32
+3413.7s 207 [mappo_v1] replay easy_to_easy (easy) vs Random | red_alive=81, blue_alive=0, red_kills=81, red_deaths=0, blue_kills=0, blue_deaths=81, n_red=81, n_blue=81, frames=35, winner=red
+3413.8s 208 Saved replay GIF: /kaggle/working/mappo_v1_replay_easy_to_easy_vs_random.gif
+3414.0s 209 [mappo_v1] replay easy_to_easy (easy) vs Base | red_alive=0, blue_alive=54, red_kills=27, red_deaths=81, blue_kills=81, blue_deaths=27, n_red=81, n_blue=81, frames=31, winner=blue
+3414.1s 210 Saved replay GIF: /kaggle/working/mappo_v1_replay_easy_to_easy_vs_base.gif
+3414.3s 211 [mappo_v1] replay hard_to_hard (hard) vs Random | red_alive=80, blue_alive=0, red_kills=81, red_deaths=1, blue_kills=1, blue_deaths=81, n_red=81, n_blue=81, frames=32, winner=red
+3414.4s 212 Saved replay GIF: /kaggle/working/mappo_v1_replay_hard_to_hard_vs_random.gif
+3416.6s 213 [mappo_v1] replay hard_to_hard (hard) vs Base | red_alive=9, blue_alive=2, red_kills=79, red_deaths=72, blue_kills=72, blue_deaths=79, n_red=81, n_blue=81, frames=500, winner=red
+3418.0s 214 Saved replay GIF: /kaggle/working/mappo_v1_replay_hard_to_hard_vs_base.gif
+3419.1s 215 [mappo_v1] replay easy_to_hard (hard) vs Random | red_alive=81, blue_alive=0, red_kills=81, red_deaths=0, blue_kills=0, blue_deaths=81, n_red=81, n_blue=81, frames=255, winner=red
+3419.7s 216 Saved replay GIF: /kaggle/working/mappo_v1_replay_easy_to_hard_vs_random.gif
+3420.0s 217 [mappo_v1] replay easy_to_hard (hard) vs Base | red_alive=0, blue_alive=50, red_kills=31, red_deaths=81, blue_kills=81, blue_deaths=31, n_red=81, n_blue=81, frames=35, winner=blue
+3420.0s 218 Saved replay GIF: /kaggle/working/mappo_v1_replay_easy_to_hard_vs_base.gif
+3425.5s 219 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+3425.5s 220 cells[i][c] = re.sub('\\\\\|', '|', cell)
+3425.6s 221 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+3425.6s 222 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+3426.4s 223 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+3426.5s 224 [NbConvertApp] Writing 993973 bytes to __notebook__.ipynb
+3429.0s 225 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+3429.7s 226 [NbConvertApp] Support files will be in __results___files/
+3429.7s 227 [NbConvertApp] Making directory __results___files
+3429.7s 228 [NbConvertApp] Writing 529055 bytes to __results__.html
