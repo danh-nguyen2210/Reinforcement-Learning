@@ -1,0 +1,241 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Installing from: /tmp/battle_zones_source
+battle_zones 1.0.0 | torch 2.11.0+cu130 | device cuda Tesla T4
+random vs random [easy] win  40.0% | draw   0.0% | loss  60.0% | kill   1.0% | death   1.0% | K/D 1.00 | len 500
+random vs random [hard] win  60.0% | draw   0.0% | loss  40.0% | kill   2.7% | death   2.5% | K/D 1.10 | len 500
+Staff base policy (eval-only): /kaggle/input/models/kimanh2002/base-policy/pytorch/state3/1/base_policy_hard.pt
+[MAPPO-v5 easy] it=10 steps=2560 eps=4 win20=1.00 kill20=73.1% death20=3.1% pool=0 vloss=1.0030 ent=2.324 sps=143
+[MAPPO-v5 easy] it=20 steps=5120 eps=12 win20=1.00 kill20=90.8% death20=1.2% pool=0 vloss=2.5773 ent=2.004 sps=140
+[MAPPO-v5 easy] it=30 steps=7680 eps=24 win20=1.00 kill20=99.9% death20=0.2% pool=1 vloss=0.0007 ent=2.356 sps=246
+[MAPPO-v5 easy] it=40 steps=10240 eps=28 win20=0.85 kill20=96.8% death20=17.2% pool=1 vloss=0.0471 ent=2.481 sps=297
+[MAPPO-v5 easy] it=50 steps=12800 eps=36 win20=0.55 kill20=87.1% death20=48.9% pool=1 vloss=1.1024 ent=1.921 sps=205
+[MAPPO-v5 easy] it=60 steps=15360 eps=41 win20=0.35 kill20=84.0% death20=72.5% pool=1 vloss=0.4644 ent=2.096 sps=170
+[MAPPO-v5 easy] it=70 steps=17920 eps=45 win20=0.30 kill20=79.1% death20=82.7% pool=1 vloss=0.0254 ent=2.347 sps=221
+[MAPPO-v5 easy] it=80 steps=20480 eps=53 win20=0.60 kill20=84.3% death20=75.4% pool=1 vloss=0.2121 ent=1.918 sps=162
+[MAPPO-v5 easy] it=90 steps=23040 eps=57 win20=0.70 kill20=87.9% death20=74.9% pool=2 vloss=0.0593 ent=1.806 sps=183
+[MAPPO-v5 easy] it=100 steps=25600 eps=65 win20=0.70 kill20=81.4% death20=61.4% pool=2 vloss=0.0385 ent=1.684 sps=128
+[MAPPO-v5 easy] it=110 steps=28160 eps=69 win20=0.65 kill20=71.3% death20=53.4% pool=2 vloss=0.0196 ent=1.828 sps=165
+[MAPPO-v5 easy] it=120 steps=30720 eps=73 win20=0.65 kill20=70.1% death20=56.2% pool=2 vloss=0.0354 ent=2.167 sps=317
+[MAPPO-v5 easy] it=130 steps=33280 eps=83 win20=0.55 kill20=74.3% death20=71.5% pool=2 vloss=0.2986 ent=1.772 sps=158
+[MAPPO-v5 easy] it=140 steps=35840 eps=95 win20=0.60 kill20=90.7% death20=72.4% pool=3 vloss=0.3382 ent=1.533 sps=144
+[MAPPO-v5 easy] it=150 steps=38400 eps=104 win20=0.60 kill20=89.2% death20=64.7% pool=3 vloss=0.3552 ent=1.483 sps=156
+[MAPPO-v5 easy] it=160 steps=40960 eps=112 win20=0.70 kill20=89.1% death20=70.4% pool=3 vloss=0.4582 ent=1.372 sps=126
+[MAPPO-v5 easy] it=170 steps=43520 eps=125 win20=0.70 kill20=85.1% death20=66.5% pool=3 vloss=0.2669 ent=1.560 sps=145
+[MAPPO-v5 easy] it=180 steps=46080 eps=142 win20=0.65 kill20=82.3% death20=59.4% pool=3 vloss=0.2715 ent=1.486 sps=148
+[MAPPO-v5 easy] it=190 steps=48640 eps=157 win20=0.75 kill20=83.3% death20=56.3% pool=4 vloss=0.3344 ent=1.441 sps=130
+[MAPPO-v5 easy] it=200 steps=51200 eps=171 win20=0.55 kill20=73.8% death20=67.5% pool=4 vloss=0.1141 ent=1.542 sps=127
+[MAPPO-v5 easy] it=210 steps=53760 eps=185 win20=0.70 kill20=85.6% death20=62.8% pool=4 vloss=0.4777 ent=1.235 sps=162
+[MAPPO-v5 easy] it=220 steps=56320 eps=197 win20=0.65 kill20=86.2% death20=65.2% pool=4 vloss=0.6066 ent=1.374 sps=171
+[MAPPO-v5 easy] it=230 steps=58880 eps=209 win20=0.55 kill20=81.4% death20=64.7% pool=4 vloss=0.3081 ent=1.687 sps=194
+[MAPPO-v5 easy] it=240 steps=61440 eps=219 win20=0.60 kill20=85.5% death20=57.5% pool=5 vloss=0.1222 ent=1.427 sps=160
+[MAPPO-v5 easy] it=250 steps=64000 eps=227 win20=0.45 kill20=79.7% death20=71.6% pool=5 vloss=0.1548 ent=1.391 sps=150
+[MAPPO-v5 easy] it=260 steps=66560 eps=234 win20=0.50 kill20=81.8% death20=76.9% pool=5 vloss=0.5277 ent=1.409 sps=195
+[MAPPO-v5 easy] it=270 steps=69120 eps=246 win20=0.50 kill20=79.6% death20=76.6% pool=5 vloss=0.1456 ent=1.352 sps=153
+[MAPPO-v5 easy] it=280 steps=71680 eps=255 win20=0.45 kill20=81.6% death20=70.7% pool=5 vloss=0.4357 ent=1.184 sps=144
+[MAPPO-v5 easy] it=290 steps=74240 eps=263 win20=0.55 kill20=83.6% death20=67.7% pool=6 vloss=0.0935 ent=1.461 sps=154
+[MAPPO-v5 easy] it=300 steps=76800 eps=270 win20=0.60 kill20=82.0% death20=68.7% pool=6 vloss=0.2220 ent=1.273 sps=141
+[MAPPO-v5 easy] it=310 steps=79360 eps=278 win20=0.65 kill20=76.0% death20=59.2% pool=6 vloss=0.0611 ent=1.558 sps=139
+[MAPPO-v5 easy] it=320 steps=81920 eps=285 win20=0.55 kill20=66.7% death20=47.5% pool=6 vloss=0.0377 ent=1.578 sps=143
+[MAPPO-v5 easy] it=330 steps=84480 eps=290 win20=0.50 kill20=63.5% death20=43.5% pool=7 vloss=0.4231 ent=1.285 sps=155
+[MAPPO-v5 easy] it=340 steps=87040 eps=298 win20=0.50 kill20=70.9% death20=51.7% pool=7 vloss=0.4437 ent=1.325 sps=157
+[MAPPO-v5 easy] it=350 steps=89600 eps=316 win20=0.70 kill20=91.5% death20=48.9% pool=7 vloss=0.3162 ent=1.232 sps=125
+[MAPPO-v5 easy] it=360 steps=92160 eps=323 win20=0.80 kill20=95.4% death20=51.0% pool=7 vloss=0.5088 ent=1.262 sps=175
+[MAPPO-v5 easy] it=370 steps=94720 eps=341 win20=0.80 kill20=93.3% death20=57.1% pool=7 vloss=0.3268 ent=1.242 sps=131
+[MAPPO-v5 easy] it=380 steps=97280 eps=354 win20=0.75 kill20=87.2% death20=57.7% pool=8 vloss=0.4022 ent=1.235 sps=148
+[MAPPO-v5 easy] it=390 steps=99840 eps=367 win20=0.75 kill20=85.1% death20=49.0% pool=8 vloss=0.7409 ent=1.023 sps=131
+[MAPPO-v5 easy] it=400 steps=102400 eps=379 win20=0.75 kill20=81.1% death20=48.7% pool=8 vloss=0.3311 ent=1.384 sps=157
+[MAPPO-v5 easy] it=410 steps=104960 eps=388 win20=0.75 kill20=84.9% death20=61.9% pool=8 vloss=0.0236 ent=1.645 sps=138
+[MAPPO-v5 easy] it=420 steps=107520 eps=401 win20=0.80 kill20=90.2% death20=53.1% pool=8 vloss=0.0173 ent=1.618 sps=126
+[MAPPO-v5 easy] it=430 steps=110080 eps=415 win20=0.60 kill20=79.8% death20=62.0% pool=8 vloss=0.5511 ent=1.112 sps=143
+[MAPPO-v5 easy] it=440 steps=112640 eps=430 win20=0.65 kill20=83.5% death20=58.2% pool=8 vloss=0.5640 ent=1.494 sps=138
+[MAPPO-v5 easy] it=450 steps=115200 eps=446 win20=0.65 kill20=81.2% death20=61.7% pool=8 vloss=0.4298 ent=1.528 sps=160
+[MAPPO-v5 easy] it=460 steps=117760 eps=465 win20=0.45 kill20=73.5% death20=73.9% pool=8 vloss=0.3635 ent=1.374 sps=167
+[MAPPO-v5 easy] it=470 steps=120320 eps=477 win20=0.45 kill20=72.8% death20=85.4% pool=8 vloss=0.3154 ent=1.610 sps=219
+[MAPPO-v5 easy] it=480 steps=122880 eps=482 win20=0.45 kill20=73.9% death20=84.9% pool=8 vloss=0.2093 ent=1.719 sps=214
+[MAPPO-v5 easy] it=490 steps=125440 eps=493 win20=0.40 kill20=75.4% death20=81.4% pool=8 vloss=0.1738 ent=1.713 sps=166
+[MAPPO-v5 easy] it=500 steps=128000 eps=500 win20=0.35 kill20=68.1% death20=77.3% pool=8 vloss=0.1795 ent=1.540 sps=179
+[MAPPO-v5 easy] it=510 steps=130560 eps=508 win20=0.25 kill20=62.8% death20=84.1% pool=8 vloss=0.2685 ent=1.476 sps=188
+[MAPPO-v5 easy] it=520 steps=133120 eps=514 win20=0.20 kill20=59.4% death20=82.0% pool=8 vloss=0.1748 ent=1.502 sps=166
+[MAPPO-v5 easy] it=530 steps=135680 eps=522 win20=0.15 kill20=59.8% death20=87.3% pool=8 vloss=0.0763 ent=1.846 sps=215
+[MAPPO-v5 easy] it=540 steps=138240 eps=529 win20=0.30 kill20=66.7% death20=77.2% pool=8 vloss=0.3332 ent=1.465 sps=144
+[MAPPO-v5 easy] it=550 steps=140800 eps=538 win20=0.40 kill20=66.6% death20=67.6% pool=8 vloss=0.3185 ent=1.495 sps=138
+MAPPO-v5 easy elapsed 899.0 sec / steps 141312 (157 steps/s)
+[MAPPO-v5 hard] it=10 steps=2560 eps=4 win20=1.00 kill20=66.7% death20=1.9% pool=0 vloss=0.2654 ent=2.448 sps=134
+[MAPPO-v5 hard] it=20 steps=5120 eps=8 win20=1.00 kill20=81.0% death20=1.5% pool=0 vloss=0.0031 ent=2.370 sps=150
+[MAPPO-v5 hard] it=30 steps=7680 eps=19 win20=1.00 kill20=91.7% death20=0.6% pool=0 vloss=0.0325 ent=2.336 sps=150
+[MAPPO-v5 hard] it=40 steps=10240 eps=24 win20=1.00 kill20=98.5% death20=0.3% pool=1 vloss=0.0002 ent=2.403 sps=227
+[MAPPO-v5 hard] it=50 steps=12800 eps=29 win20=0.85 kill20=95.1% death20=17.5% pool=1 vloss=0.7186 ent=2.023 sps=238
+[MAPPO-v5 hard] it=60 steps=15360 eps=36 win20=0.60 kill20=85.7% death20=45.9% pool=1 vloss=0.4770 ent=2.136 sps=232
+[MAPPO-v5 hard] it=70 steps=17920 eps=40 win20=0.40 kill20=82.8% death20=64.3% pool=1 vloss=0.0005 ent=2.333 sps=332
+[MAPPO-v5 hard] it=80 steps=20480 eps=45 win20=0.25 kill20=79.9% death20=77.8% pool=1 vloss=0.0019 ent=2.400 sps=273
+[MAPPO-v5 hard] it=90 steps=23040 eps=52 win20=0.20 kill20=79.9% death20=76.0% pool=1 vloss=0.0857 ent=2.369 sps=229
+[MAPPO-v5 hard] it=100 steps=25600 eps=57 win20=0.25 kill20=81.1% death20=78.1% pool=1 vloss=0.5397 ent=2.120 sps=241
+[MAPPO-v5 hard] it=110 steps=28160 eps=62 win20=0.40 kill20=81.2% death20=76.6% pool=1 vloss=0.0004 ent=2.306 sps=323
+[MAPPO-v5 hard] it=120 steps=30720 eps=67 win20=0.50 kill20=84.1% death20=78.3% pool=1 vloss=0.0197 ent=2.299 sps=206
+[MAPPO-v5 hard] it=130 steps=33280 eps=72 win20=0.65 kill20=84.0% death20=82.4% pool=1 vloss=0.4751 ent=1.764 sps=169
+[MAPPO-v5 hard] it=140 steps=35840 eps=79 win20=0.75 kill20=86.0% death20=67.5% pool=1 vloss=0.3116 ent=1.105 sps=143
+[MAPPO-v5 hard] it=150 steps=38400 eps=84 win20=0.75 kill20=79.1% death20=57.4% pool=1 vloss=0.2921 ent=1.575 sps=148
+[MAPPO-v5 hard] it=160 steps=40960 eps=95 win20=0.75 kill20=77.0% death20=47.1% pool=1 vloss=0.0639 ent=1.804 sps=156
+[MAPPO-v5 hard] it=170 steps=43520 eps=104 win20=0.85 kill20=80.2% death20=40.3% pool=1 vloss=0.0160 ent=1.557 sps=136
+[MAPPO-v5 hard] it=180 steps=46080 eps=109 win20=0.85 kill20=71.4% death20=40.7% pool=1 vloss=0.0640 ent=1.446 sps=159
+[MAPPO-v5 hard] it=190 steps=48640 eps=117 win20=0.70 kill20=62.5% death20=41.9% pool=1 vloss=0.4443 ent=1.479 sps=136
+[MAPPO-v5 hard] it=200 steps=51200 eps=122 win20=0.65 kill20=53.5% death20=36.7% pool=2 vloss=0.0166 ent=1.540 sps=124
+[MAPPO-v5 hard] it=210 steps=53760 eps=127 win20=0.60 kill20=52.2% death20=32.7% pool=2 vloss=0.1269 ent=1.578 sps=152
+[MAPPO-v5 hard] it=220 steps=56320 eps=134 win20=0.60 kill20=52.8% death20=34.3% pool=2 vloss=0.2024 ent=1.667 sps=173
+[MAPPO-v5 hard] it=230 steps=58880 eps=142 win20=0.65 kill20=48.9% death20=27.8% pool=2 vloss=0.0532 ent=1.774 sps=130
+[MAPPO-v5 hard] it=240 steps=61440 eps=147 win20=0.55 kill20=53.3% death20=36.1% pool=2 vloss=0.0585 ent=1.819 sps=123
+[MAPPO-v5 hard] it=250 steps=64000 eps=151 win20=0.55 kill20=48.8% death20=34.8% pool=2 vloss=0.3273 ent=1.642 sps=126
+[MAPPO-v5 hard] it=260 steps=66560 eps=158 win20=0.55 kill20=49.0% death20=31.0% pool=2 vloss=0.0085 ent=1.715 sps=133
+[MAPPO-v5 hard] it=270 steps=69120 eps=164 win20=0.55 kill20=44.6% death20=31.3% pool=2 vloss=0.2768 ent=1.659 sps=134
+[MAPPO-v5 hard] it=280 steps=71680 eps=172 win20=0.70 kill20=54.8% death20=32.5% pool=2 vloss=0.4311 ent=1.778 sps=130
+[MAPPO-v5 hard] it=290 steps=74240 eps=179 win20=0.70 kill20=61.5% death20=34.2% pool=2 vloss=0.1425 ent=1.742 sps=121
+[MAPPO-v5 hard] it=300 steps=76800 eps=186 win20=0.75 kill20=66.7% death20=40.3% pool=2 vloss=0.1854 ent=1.870 sps=119
+[MAPPO-v5 hard] it=310 steps=79360 eps=192 win20=0.70 kill20=52.3% death20=33.9% pool=3 vloss=0.0083 ent=1.858 sps=126
+[MAPPO-v5 hard] it=320 steps=81920 eps=197 win20=0.60 kill20=42.1% death20=31.1% pool=3 vloss=0.0293 ent=1.838 sps=153
+[MAPPO-v5 hard] it=330 steps=84480 eps=202 win20=0.55 kill20=42.7% death20=29.2% pool=3 vloss=0.0149 ent=1.924 sps=124
+[MAPPO-v5 hard] it=340 steps=87040 eps=209 win20=0.55 kill20=41.4% death20=26.0% pool=3 vloss=0.0081 ent=1.903 sps=128
+[MAPPO-v5 hard] it=350 steps=89600 eps=218 win20=0.75 kill20=50.6% death20=20.2% pool=3 vloss=0.0068 ent=1.997 sps=116
+[MAPPO-v5 hard] it=360 steps=92160 eps=223 win20=0.80 kill20=48.4% death20=17.3% pool=3 vloss=0.0277 ent=1.986 sps=113
+[MAPPO-v5 hard] it=370 steps=94720 eps=228 win20=0.75 kill20=37.7% death20=13.2% pool=3 vloss=0.0245 ent=2.013 sps=121
+[MAPPO-v5 hard] it=380 steps=97280 eps=234 win20=0.75 kill20=34.0% death20=13.3% pool=3 vloss=0.0002 ent=1.941 sps=120
+[MAPPO-v5 hard] it=390 steps=99840 eps=239 win20=0.55 kill20=18.3% death20=9.7% pool=3 vloss=0.3004 ent=1.958 sps=121
+[MAPPO-v5 hard] it=400 steps=102400 eps=246 win20=0.50 kill20=23.8% death20=13.3% pool=3 vloss=0.1592 ent=1.961 sps=116
+[MAPPO-v5 hard] it=410 steps=104960 eps=253 win20=0.60 kill20=34.0% death20=19.2% pool=4 vloss=0.0003 ent=2.012 sps=126
+[MAPPO-v5 hard] it=420 steps=107520 eps=262 win20=0.75 kill20=49.9% death20=15.9% pool=4 vloss=0.0498 ent=2.003 sps=113
+[MAPPO-v5 hard] it=430 steps=110080 eps=267 win20=0.75 kill20=42.1% death20=10.9% pool=4 vloss=0.0116 ent=2.064 sps=118
+[MAPPO-v5 hard] it=440 steps=112640 eps=273 win20=0.70 kill20=34.1% death20=5.9% pool=4 vloss=0.0141 ent=1.998 sps=121
+[MAPPO-v5 hard] it=450 steps=115200 eps=279 win20=0.80 kill20=25.2% death20=6.0% pool=4 vloss=0.0478 ent=2.123 sps=113
+[MAPPO-v5 hard] it=460 steps=117760 eps=284 win20=0.75 kill20=18.9% death20=5.6% pool=4 vloss=0.0155 ent=2.096 sps=121
+[MAPPO-v5 hard] it=470 steps=120320 eps=289 win20=0.65 kill20=20.9% death20=7.8% pool=4 vloss=0.0268 ent=2.077 sps=134
+[MAPPO-v5 hard] it=480 steps=122880 eps=295 win20=0.60 kill20=24.8% death20=10.4% pool=4 vloss=0.3804 ent=1.856 sps=120
+[MAPPO-v5 hard] it=490 steps=125440 eps=301 win20=0.60 kill20=36.7% death20=21.5% pool=4 vloss=0.0013 ent=2.034 sps=128
+[MAPPO-v5 hard] it=500 steps=128000 eps=308 win20=0.75 kill20=44.0% death20=23.0% pool=4 vloss=0.8717 ent=1.873 sps=124
+[MAPPO-v5 hard] it=510 steps=130560 eps=316 win20=0.80 kill20=50.7% death20=25.2% pool=5 vloss=0.5483 ent=1.930 sps=140
+[MAPPO-v5 hard] it=520 steps=133120 eps=322 win20=0.80 kill20=49.5% death20=23.1% pool=5 vloss=0.0005 ent=2.186 sps=120
+[MAPPO-v5 hard] it=530 steps=135680 eps=326 win20=0.75 kill20=39.1% death20=18.4% pool=5 vloss=0.0090 ent=2.183 sps=124
+[MAPPO-v5 hard] it=540 steps=138240 eps=332 win20=0.65 kill20=36.4% death20=17.7% pool=5 vloss=0.2707 ent=2.046 sps=119
+[MAPPO-v5 hard] it=550 steps=140800 eps=338 win20=0.50 kill20=28.2% death20=20.2% pool=5 vloss=0.1711 ent=2.152 sps=121
+[MAPPO-v5 hard] it=560 steps=143360 eps=345 win20=0.45 kill20=33.9% death20=23.0% pool=5 vloss=0.3282 ent=2.075 sps=125
+[MAPPO-v5 hard] it=570 steps=145920 eps=350 win20=0.50 kill20=37.4% death20=25.0% pool=5 vloss=0.0019 ent=2.083 sps=124
+[MAPPO-v5 hard] it=580 steps=148480 eps=357 win20=0.55 kill20=31.3% death20=16.9% pool=5 vloss=0.2575 ent=1.975 sps=143
+[MAPPO-v5 hard] it=590 steps=151040 eps=363 win20=0.55 kill20=38.0% death20=22.6% pool=5 vloss=0.6873 ent=1.801 sps=135
+[MAPPO-v5 hard] it=600 steps=153600 eps=371 win20=0.65 kill20=53.3% death20=21.7% pool=5 vloss=0.0151 ent=2.158 sps=127
+[MAPPO-v5 hard] it=610 steps=156160 eps=376 win20=0.60 kill20=51.0% death20=17.0% pool=5 vloss=0.1126 ent=2.126 sps=132
+[MAPPO-v5 hard] it=620 steps=158720 eps=385 win20=0.65 kill20=40.4% death20=8.8% pool=6 vloss=1.6844 ent=1.727 sps=124
+[MAPPO-v5 hard] it=630 steps=161280 eps=390 win20=0.45 kill20=30.4% death20=9.8% pool=6 vloss=0.0212 ent=2.114 sps=113
+[MAPPO-v5 hard] it=640 steps=163840 eps=396 win20=0.60 kill20=30.4% death20=9.3% pool=6 vloss=0.8604 ent=2.015 sps=114
+[MAPPO-v5 hard] it=650 steps=166400 eps=403 win20=0.60 kill20=35.1% death20=6.9% pool=6 vloss=0.2134 ent=2.012 sps=118
+[MAPPO-v5 hard] it=660 steps=168960 eps=409 win20=0.60 kill20=40.1% death20=17.7% pool=6 vloss=0.3307 ent=2.112 sps=125
+[MAPPO-v5 hard] it=670 steps=171520 eps=415 win20=0.50 kill20=41.2% death20=24.1% pool=6 vloss=0.0005 ent=2.165 sps=131
+[MAPPO-v5 hard] it=680 steps=174080 eps=424 win20=0.55 kill20=55.2% death20=38.6% pool=6 vloss=1.2969 ent=1.644 sps=130
+[MAPPO-v5 hard] it=690 steps=176640 eps=430 win20=0.65 kill20=61.4% death20=39.3% pool=6 vloss=0.0429 ent=2.010 sps=196
+[MAPPO-v5 hard] it=700 steps=179200 eps=436 win20=0.60 kill20=63.6% death20=47.7% pool=6 vloss=0.0191 ent=2.141 sps=127
+[MAPPO-v5 hard] it=710 steps=181760 eps=442 win20=0.55 kill20=51.7% death20=39.0% pool=6 vloss=0.1928 ent=2.004 sps=123
+[MAPPO-v5 hard] it=720 steps=184320 eps=448 win20=0.45 kill20=36.8% death20=36.2% pool=6 vloss=1.3940 ent=1.471 sps=194
+[MAPPO-v5 hard] it=730 steps=186880 eps=456 win20=0.65 kill20=53.5% death20=41.6% pool=7 vloss=0.2327 ent=1.986 sps=132
+[MAPPO-v5 hard] it=740 steps=189440 eps=463 win20=0.65 kill20=65.9% death20=54.3% pool=7 vloss=0.6429 ent=1.858 sps=147
+[MAPPO-v5 hard] it=750 steps=192000 eps=470 win20=0.60 kill20=65.6% death20=58.9% pool=7 vloss=1.1449 ent=1.453 sps=152
+[MAPPO-v5 hard] it=760 steps=194560 eps=477 win20=0.60 kill20=68.0% death20=62.1% pool=7 vloss=1.0142 ent=1.587 sps=208
+[MAPPO-v5 hard] it=770 steps=197120 eps=486 win20=0.80 kill20=87.8% death20=68.1% pool=7 vloss=1.4550 ent=1.570 sps=160
+[MAPPO-v5 hard] it=780 steps=199680 eps=495 win20=0.65 kill20=83.1% death20=58.7% pool=7 vloss=0.2509 ent=1.890 sps=133
+[MAPPO-v5 hard] it=790 steps=202240 eps=500 win20=0.60 kill20=78.8% death20=55.9% pool=7 vloss=0.1191 ent=1.956 sps=160
+[MAPPO-v5 hard] it=800 steps=204800 eps=507 win20=0.45 kill20=68.5% death20=55.7% pool=7 vloss=0.0283 ent=2.064 sps=129
+[MAPPO-v5 hard] it=810 steps=207360 eps=511 win20=0.35 kill20=51.5% death20=43.3% pool=7 vloss=0.2143 ent=1.978 sps=131
+[MAPPO-v5 hard] it=820 steps=209920 eps=519 win20=0.30 kill20=55.2% death20=50.0% pool=7 vloss=0.0410 ent=1.932 sps=160
+[MAPPO-v5 hard] it=830 steps=212480 eps=524 win20=0.45 kill20=58.9% death20=49.2% pool=7 vloss=0.4457 ent=2.028 sps=143
+[MAPPO-v5 hard] it=840 steps=215040 eps=531 win20=0.60 kill20=66.4% death20=50.2% pool=7 vloss=1.1142 ent=1.251 sps=184
+[MAPPO-v5 hard] it=850 steps=217600 eps=539 win20=0.80 kill20=76.1% death20=43.6% pool=7 vloss=0.5590 ent=1.664 sps=160
+[MAPPO-v5 hard] it=860 steps=220160 eps=545 win20=0.75 kill20=75.8% death20=50.1% pool=8 vloss=0.3656 ent=1.821 sps=139
+[MAPPO-v5 hard] it=870 steps=222720 eps=551 win20=0.80 kill20=82.8% death20=61.0% pool=8 vloss=0.5417 ent=1.710 sps=160
+[MAPPO-v5 hard] it=880 steps=225280 eps=557 win20=0.65 kill20=76.9% death20=68.2% pool=8 vloss=0.7544 ent=1.521 sps=206
+[MAPPO-v5 hard] it=890 steps=227840 eps=566 win20=0.55 kill20=83.0% death20=70.2% pool=8 vloss=0.6227 ent=1.725 sps=161
+[MAPPO-v5 hard] it=900 steps=230400 eps=573 win20=0.55 kill20=88.9% death20=78.3% pool=8 vloss=1.2699 ent=1.199 sps=183
+[MAPPO-v5 hard] it=910 steps=232960 eps=578 win20=0.50 kill20=88.1% death20=78.1% pool=8 vloss=0.0063 ent=2.054 sps=173
+[MAPPO-v5 hard] it=920 steps=235520 eps=585 win20=0.40 kill20=80.3% death20=85.6% pool=8 vloss=0.3167 ent=1.829 sps=148
+[MAPPO-v5 hard] it=930 steps=238080 eps=590 win20=0.35 kill20=71.2% death20=79.9% pool=8 vloss=0.1813 ent=1.899 sps=147
+[MAPPO-v5 hard] it=940 steps=240640 eps=596 win20=0.40 kill20=58.7% death20=69.8% pool=8 vloss=0.4893 ent=1.702 sps=141
+[MAPPO-v5 hard] it=950 steps=243200 eps=602 win20=0.40 kill20=62.3% death20=72.5% pool=8 vloss=0.5190 ent=1.722 sps=171
+[MAPPO-v5 hard] it=960 steps=245760 eps=607 win20=0.50 kill20=70.3% death20=72.0% pool=8 vloss=0.0039 ent=1.983 sps=192
+[MAPPO-v5 hard] it=970 steps=248320 eps=615 win20=0.50 kill20=81.5% death20=76.4% pool=8 vloss=1.0978 ent=1.203 sps=226
+[MAPPO-v5 hard] it=980 steps=250880 eps=626 win20=0.40 kill20=75.7% death20=80.5% pool=8 vloss=0.1833 ent=1.810 sps=155
+[MAPPO-v5 hard] it=990 steps=253440 eps=634 win20=0.45 kill20=77.3% death20=77.3% pool=8 vloss=0.0889 ent=1.811 sps=156
+[MAPPO-v5 hard] it=1000 steps=256000 eps=649 win20=0.70 kill20=81.2% death20=70.5% pool=8 vloss=0.1704 ent=1.753 sps=148
+[MAPPO-v5 hard] it=1010 steps=258560 eps=656 win20=0.50 kill20=82.2% death20=77.8% pool=8 vloss=0.1697 ent=1.741 sps=150
+[MAPPO-v5 hard] it=1020 steps=261120 eps=666 win20=0.45 kill20=80.6% death20=76.8% pool=8 vloss=0.1506 ent=1.777 sps=133
+[MAPPO-v5 hard] it=1030 steps=263680 eps=675 win20=0.55 kill20=77.2% death20=59.3% pool=8 vloss=0.0348 ent=1.897 sps=146
+[MAPPO-v5 hard] it=1040 steps=266240 eps=680 win20=0.40 kill20=72.2% death20=63.6% pool=8 vloss=0.5607 ent=1.517 sps=208
+[MAPPO-v5 hard] it=1050 steps=268800 eps=687 win20=0.40 kill20=70.9% death20=64.4% pool=8 vloss=1.0140 ent=1.042 sps=229
+[MAPPO-v5 hard] it=1060 steps=271360 eps=696 win20=0.35 kill20=81.4% death20=82.6% pool=8 vloss=0.8243 ent=0.957 sps=238
+[MAPPO-v5 hard] it=1070 steps=273920 eps=702 win20=0.35 kill20=85.4% death20=86.2% pool=8 vloss=0.4706 ent=1.266 sps=226
+[MAPPO-v5 hard] it=1080 steps=276480 eps=710 win20=0.30 kill20=85.4% death20=89.2% pool=8 vloss=0.2137 ent=1.895 sps=198
+[MAPPO-v5 hard] it=1090 steps=279040 eps=717 win20=0.25 kill20=85.7% death20=94.6% pool=8 vloss=0.1087 ent=1.857 sps=220
+[MAPPO-v5 hard] it=1100 steps=281600 eps=724 win20=0.30 kill20=85.9% death20=94.4% pool=8 vloss=0.0173 ent=2.067 sps=172
+[MAPPO-v5 hard] it=1110 steps=284160 eps=730 win20=0.35 kill20=81.9% death20=89.0% pool=8 vloss=0.0636 ent=1.982 sps=139
+[MAPPO-v5 hard] it=1120 steps=286720 eps=736 win20=0.40 kill20=67.8% death20=72.3% pool=8 vloss=0.1182 ent=1.855 sps=126
+[MAPPO-v5 hard] it=1130 steps=289280 eps=743 win20=0.40 kill20=57.5% death20=62.8% pool=8 vloss=0.0780 ent=1.936 sps=141
+[MAPPO-v5 hard] it=1140 steps=291840 eps=749 win20=0.30 kill20=56.7% death20=65.3% pool=8 vloss=0.5146 ent=1.553 sps=157
+[MAPPO-v5 hard] it=1150 steps=294400 eps=757 win20=0.55 kill20=72.1% death20=70.0% pool=8 vloss=0.1285 ent=1.853 sps=132
+[MAPPO-v5 hard] it=1160 steps=296960 eps=765 win20=0.65 kill20=82.1% death20=66.5% pool=8 vloss=0.8003 ent=1.496 sps=223
+[MAPPO-v5 hard] it=1170 steps=299520 eps=775 win20=0.55 kill20=87.5% death20=67.4% pool=8 vloss=0.6622 ent=1.351 sps=144
+[MAPPO-v5 hard] it=1180 steps=302080 eps=780 win20=0.55 kill20=88.0% death20=68.3% pool=8 vloss=0.1937 ent=1.757 sps=150
+[MAPPO-v5 hard] it=1190 steps=304640 eps=788 win20=0.55 kill20=87.6% death20=77.3% pool=8 vloss=0.3593 ent=1.800 sps=165
+[MAPPO-v5 hard] it=1200 steps=307200 eps=794 win20=0.45 kill20=84.9% death20=86.8% pool=8 vloss=0.1666 ent=1.847 sps=184
+[MAPPO-v5 hard] it=1210 steps=309760 eps=798 win20=0.50 kill20=85.6% death20=87.5% pool=8 vloss=0.7642 ent=1.471 sps=222
+[MAPPO-v5 hard] it=1220 steps=312320 eps=806 win20=0.55 kill20=85.9% death20=82.2% pool=8 vloss=0.0825 ent=2.006 sps=124
+[MAPPO-v5 hard] it=1230 steps=314880 eps=812 win20=0.45 kill20=76.4% death20=77.0% pool=8 vloss=0.0070 ent=2.096 sps=129
+[MAPPO-v5 hard] it=1240 steps=317440 eps=819 win20=0.30 kill20=65.6% death20=70.6% pool=8 vloss=0.0256 ent=2.111 sps=166
+[MAPPO-v5 hard] it=1250 steps=320000 eps=827 win20=0.10 kill20=61.3% death20=74.4% pool=8 vloss=0.6861 ent=1.612 sps=163
+[MAPPO-v5 hard] it=1260 steps=322560 eps=838 win20=0.25 kill20=75.1% death20=76.3% pool=8 vloss=0.0029 ent=2.036 sps=135
+[MAPPO-v5 hard] it=1270 steps=325120 eps=842 win20=0.30 kill20=70.7% death20=70.2% pool=8 vloss=0.0952 ent=1.906 sps=165
+[MAPPO-v5 hard] it=1280 steps=327680 eps=849 win20=0.40 kill20=72.1% death20=67.5% pool=8 vloss=0.0777 ent=2.027 sps=229
+[MAPPO-v5 hard] it=1290 steps=330240 eps=859 win20=0.65 kill20=81.0% death20=63.8% pool=8 vloss=0.5322 ent=1.406 sps=163
+[MAPPO-v5 hard] it=1300 steps=332800 eps=866 win20=0.65 kill20=92.6% death20=74.8% pool=8 vloss=0.2389 ent=1.707 sps=250
+[MAPPO-v5 hard] it=1310 steps=335360 eps=872 win20=0.65 kill20=93.5% death20=74.3% pool=8 vloss=0.2232 ent=1.783 sps=214
+[MAPPO-v5 hard] it=1320 steps=337920 eps=878 win20=0.45 kill20=90.4% death20=84.9% pool=8 vloss=0.3923 ent=1.723 sps=182
+[MAPPO-v5 hard] it=1330 steps=340480 eps=884 win20=0.45 kill20=85.6% death20=85.2% pool=8 vloss=0.3948 ent=1.709 sps=160
+[MAPPO-v5 hard] it=1340 steps=343040 eps=890 win20=0.30 kill20=82.1% death20=88.0% pool=8 vloss=0.0058 ent=2.119 sps=129
+[MAPPO-v5 hard] it=1350 steps=345600 eps=895 win20=0.30 kill20=67.4% death20=68.6% pool=8 vloss=0.0009 ent=2.145 sps=124
+[MAPPO-v5 hard] it=1360 steps=348160 eps=901 win20=0.35 kill20=53.8% death20=48.3% pool=8 vloss=0.4816 ent=1.546 sps=206
+[MAPPO-v5 hard] it=1370 steps=350720 eps=909 win20=0.55 kill20=62.2% death20=46.2% pool=8 vloss=0.7017 ent=1.372 sps=245
+[MAPPO-v5 hard] it=1380 steps=353280 eps=917 win20=0.60 kill20=87.0% death20=70.4% pool=8 vloss=0.1348 ent=1.818 sps=188
+MAPPO-v5 hard elapsed 2399.4 sec / steps 353536 (147 steps/s)
+Total training seconds:  3303.6
+PASS TorchScript + load_policy interface easy batches=(1, 17, 81)
+PASS TorchScript + load_policy interface hard batches=(1, 17, 81)
+easy_to_easy random [easy] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death   0.0% | K/D 1620.00 | len 50
+easy_to_easy base_policy [easy] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death  44.8% | K/D 2.23 | len 123
+hard_to_hard random [hard] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death   0.0% | K/D 4050.00 | len 81
+hard_to_hard base_policy [hard] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death  51.8% | K/D 1.93 | len 106
+easy_to_hard random [hard] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death   0.0% | K/D 4050.00 | len 51
+easy_to_hard base_policy [hard] win 100.0% | draw   0.0% | loss   0.0% | kill  99.7% | death  40.5% | K/D 2.46 | len 158
+Saved /kaggle/working/results_A.json
+[mappo_v5] final hard stats | steps=353536 eps=917 win=0.60 kill=87.0% death=70.4% len=375
+[mappo_v5] replay easy_to_easy (easy) vs Random | red_alive=81, blue_alive=0, red_kills=81, red_deaths=0, blue_kills=0, blue_deaths=81, n_red=81, n_blue=81, frames=52, winner=red
+Saved replay GIF: /kaggle/working/mappo_v5_replay_easy_to_easy_vs_random.gif
+[mappo_v5] replay easy_to_easy (easy) vs Base | red_alive=47, blue_alive=0, red_kills=81, red_deaths=34, blue_kills=34, blue_deaths=81, n_red=81, n_blue=81, frames=121, winner=red
+Saved replay GIF: /kaggle/working/mappo_v5_replay_easy_to_easy_vs_base.gif
+[mappo_v5] replay hard_to_hard (hard) vs Random | red_alive=81, blue_alive=0, red_kills=81, red_deaths=0, blue_kills=0, blue_deaths=81, n_red=81, n_blue=81, frames=80, winner=red
+Saved replay GIF: /kaggle/working/mappo_v5_replay_hard_to_hard_vs_random.gif
+[mappo_v5] replay hard_to_hard (hard) vs Base | red_alive=41, blue_alive=0, red_kills=81, red_deaths=40, blue_kills=40, blue_deaths=81, n_red=81, n_blue=81, frames=97, winner=red
+Saved replay GIF: /kaggle/working/mappo_v5_replay_hard_to_hard_vs_base.gif
+[mappo_v5] replay easy_to_hard (hard) vs Random | red_alive=81, blue_alive=0, red_kills=81, red_deaths=0, blue_kills=0, blue_deaths=81, n_red=81, n_blue=81, frames=51, winner=red
+Saved replay GIF: /kaggle/working/mappo_v5_replay_easy_to_hard_vs_random.gif
+[mappo_v5] replay easy_to_hard (hard) vs Base | red_alive=45, blue_alive=0, red_kills=81, red_deaths=36, blue_kills=36, blue_deaths=81, n_red=81, n_blue=81, frames=140, winner=red
+Saved replay GIF: /kaggle/working/mappo_v5_replay_easy_to_hard_vs_base.gif
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 1017286 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Support files will be in __results___files/
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Writing 561941 bytes to __results__.html
