@@ -11,7 +11,7 @@
 - **Phiên bản:** `VDN v2` (`vdn_v2`) → `VDN v3` (`vdn_v3`)
 - **1 Đòn bẩy duy nhất ở `v3`:** **Trục (B) Đối thủ huấn luyện** — chuyển từ `100% RandomPolicy` sang **Self-Play kết hợp kho bản sao quá khứ (`PFSP-Lite`)** *(giữ nguyên 100% kiến trúc `AgentQ`, phép trộn `vdn_mix`, loss phụ trợ `aux_iql_coef = 0.2`, tham số thưởng `dead=-1.0`, `n_step=1` và mọi siêu tham số của `v2`)*.
 - **Kaggle Notebook `v3`:** [A_value_based_v3.ipynb](../../notebooks/value/A_value_based_v3.ipynb) · [minhviettran/a-value-based-v3](https://www.kaggle.com/code/minhviettran/a-value-based-v3) *(GPU T4)*
-- **Trạng thái:** `Đang chạy Kaggle`
+- **Trạng thái:** `KEEP` *(đã chạy xong và làm nền cho `v4`)*
 
 ## 2. Hiện trạng của `VDN v2` *(từ độ đo sẵn có — không thêm metric mới)*
 
@@ -68,23 +68,70 @@
 
 # PHẦN B — SAU KHI CHẠY XONG `VDN v3`: So sánh với `VDN v2` & Bài học
 
-*(Đang chờ chạy `a-value-based-v3` trên Kaggle. Sau khi có kết quả mới lưu log nhẹ vào `runs/value_v3/` và điền Phần B.)*
+*(Đã kéo toàn bộ kết quả thực tế từ [minhviettran/a-value-based-v3](https://www.kaggle.com/code/minhviettran/a-value-based-v3) vào [runs/value_v3/](../../runs/value_v3/).)*
 
 ## 5. So sánh thực tế `VDN v3` vs `VDN v2`
 
+### 5.1. Hiệu suất huấn luyện trong ngân sách ~55 phút (`3302.4s` vs `3302.1s`)
+
+| Chỉ số huấn luyện | `VDN v2` (`100% RandomPolicy`) | `VDN v3` (chỉ bật `Self-Play PFSP-Lite`) | Chênh lệch |
+| :--- | :--- | :--- | :---: |
+| `Easy` (`15` phút) | `119,528 steps` (`133 sps`, `482` ván, `14,626` upd) | **`125,232 steps` (`139 sps`, `450` ván, `15,376` upd)** | **`+4.8%` số bước**, giữ tốc độ cao |
+| `Hard` (`40` phút) | `315,216 steps` (`131 sps`, `1,088` ván, `39,126` upd) | **`304,144 steps` (`127 sps`, `1,022` ván, `37,752` upd)** | Chênh `-3.5%` bước dù chạy mạng đối thủ |
+| Cổng mở Self-Play (`pool=1`) | Không có (`death < 1%` từ phút `2.4–5.1`) | `Easy`: phút **`1.77`** (`step 14k`, `win20=1.00, kill20=97.8%`); `Hard`: phút **`3.00`** (`step 24k`, `win20=1.00, kill20=95.9%`) | Thoát bão hòa `Random` đúng lúc |
+| Áp lực giao tranh & độ ổn định cuối train | `death20 = 0.1% – 0.5%` (mất áp lực phản công) | Giữ `death20 = 46.4% – 96.9%` (`Easy`) & `38.6% – 95.2%` (`Hard`); tuy nhiên khi `eps=0.05`, `win20` dao động `0.80 → 0.50` (`Easy`) và `0.80 ↔ 0.30 → 0.60` (`Hard`) | Có áp lực thực chiến, lộ dao động Q cục bộ |
+
+### 5.2. Đánh giá chính thức Subtask A (`EVAL_SEED = 2026_12_16`, 240 ván) & Quy đổi $S_B$
+
 | Bài kiểm tra | Đối thủ | `VDN v2` *(Win / Kill / Death / K/D / Len / $S_B$)* | `VDN v3` *(Win / Kill / Death / K/D / Len / $S_B$)* | Chênh lệch |
 | :--- | :--- | :---: | :---: | :---: |
-| `easy_to_easy` | `random` | `100.0% / 99.8% / 0.3% / 323.20 / 339.1 / 0.999` | | |
-| `easy_to_easy` | `base_policy` | `0.0% / 18.7% / 100.0% / 0.19 / 35.5 / 0.019` | | |
-| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.6% / 161.96 / 142.8 / 0.999` | | |
-| `hard_to_hard` | `base_policy` | `0.0% / 3.8% / 99.5% / 0.04 / 182.0 / 0.004` | | |
-| `easy_to_hard` | `random` | `100.0% / 99.7% / 0.3% / 336.50 / 259.5 / 0.999` | | |
-| `easy_to_hard` | `base_policy` | `0.0% / 20.4% / 97.1% / 0.21 / 169.5 / 0.023` | | |
+| `easy_to_easy` | `random` | `100.0% / 99.8% / 0.3% / 323.20 / 339.1 / 0.999` | **`100.0% / 99.8% / 0.0% / 1616.00 / 306.4 / 1.000`** | Chết `0.0%`, K/D `5.0×` |
+| `easy_to_easy` | `base_policy` | `0.0% / 18.7% / 100.0% / 0.19 / 35.5 / 0.019` | **`0.0% / 32.2% / 99.2% / 0.32 / 336.4 / 0.033`** | Kill **`+13.5%`**, trụ lâu **`9.5×`** *(lộ hụt `E→E`)* |
+| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.6% / 161.96 / 142.8 / 0.999` | **`100.0% / 100.0% / 0.0% / 4050.00 / 68.4 / 1.000`** | **Nhanh `2.1×`, K/D `25×`** *(xóa sạch hậu tuyến đứng im)* |
+| `hard_to_hard` | `base_policy` | `0.0% / 3.8% / 99.5% / 0.04 / 182.0 / 0.004` | **`86.0% / 93.4% / 64.7% / 1.44 / 359.3 / 0.817`** | **Win `+86.0%`, Kill `24.6×`, $S_B$ `+0.813`** |
+| `easy_to_hard` | `random` | `100.0% / 99.7% / 0.3% / 336.50 / 259.5 / 0.999` | **`100.0% / 98.2% / 0.0% / 3976.00 / 326.2 / 0.998`** | K/D **`11.8×`**, giữ `100%` thắng |
+| `easy_to_hard` | `base_policy` | `0.0% / 20.4% / 97.1% / 0.21 / 169.5 / 0.023` | **`40.0% (2% draw) / 57.4% / 78.0% / 0.74 / 406.0 / 0.407`** | **Win `+40.0%`, Kill `+37.0%`, $S_B$ `+0.384`** |
 
-## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP` / `REVERT`)
-- **Kết quả so với dự đoán Phần A:** *(Chưa có — điền sau khi Kaggle chạy xong)*
-- **Chốt:** *(Chưa có — `KEEP` hoặc `REVERT`)*
+![Đường cong huấn luyện VDN v3](../../runs/value_v3/vdn_v3_training_curves.png)
 
-## 7. Vấn đề mới lộ ra ở `VDN v3` & Bài học gửi thầy
-- **Nút thắt tiếp theo ($P_3^*$) lộ ra từ `v3` *(đầu vào cho `v3 → v4`)*:** *(Điền sau khi đọc log & `results_A.json` của `v3`)*
-- **Bài học cốt lõi cho báo cáo IEEE:** *(Điền sau khi có kết quả thực tế)*
+### 5.3. Replay GIF trực quan (`EVAL_SEED = 2026_12_16`, xem đủ 6 trận trong `runs/value_v3/`)
+
+| `easy_to_easy` vs `base_policy` (`24–81`, lượt `274`) | `hard_to_hard` vs `base_policy` (**thắng `81–41`**, lượt `433`) | `easy_to_hard` vs `base_policy` (`28–78`, lượt `500`) |
+| :---: | :---: | :---: |
+| ![E2E vs Base](../../runs/value_v3/vdn_v3_replay_easy_to_easy_vs_base.gif) | ![H2H vs Base](../../runs/value_v3/vdn_v3_replay_hard_to_hard_vs_base.gif) | ![E2H vs Base](../../runs/value_v3/vdn_v3_replay_easy_to_hard_vs_base.gif) |
+
+- Xem đủ cả 6 file GIF trong [runs/value_v3/](../../runs/value_v3/): [E→E vs Random](../../runs/value_v3/vdn_v3_replay_easy_to_easy_vs_random.gif) · [H→H vs Random](../../runs/value_v3/vdn_v3_replay_hard_to_hard_vs_random.gif) · [E→H vs Random](../../runs/value_v3/vdn_v3_replay_easy_to_hard_vs_random.gif).
+
+## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP`)
+
+- **Kết quả so với dự đoán Phần A:**
+  1. *Tốc độ thu thập giữ `≥ 80 steps/s`:* Đạt **`139 steps/s`** (`Easy`) và **`127 steps/s`** (`Hard`) — gần như không suy giảm so với `VDN v2` (`133 / 131 steps/s`).
+  2. *Xóa cảnh ~40 lính hậu tuyến `Hard` đứng im ở spawn & giữ vững `100%` trước `Random`:* Cả 3 bài `Random` đều thắng **`100.0%`** với `death ≈ 0.0%`; đặc biệt `hard_to_hard` vs `Random` rút ngắn thời lượng thêm **`2.1×`** (`142.8 → 68.4` lượt, `K/D = 4050`), và replay GIF xác nhận toàn bộ `81` lính Đỏ đều rời ô xuất phát dàn tuyến tiến công đồng loạt.
+  3. *Phá vỡ bức tường `0.0%` trước `base_policy`:* `hard_to_hard` vọt từ `0.0%` (`kill 3.8%`) lên **`86.0%` thắng** (`kill 93.4%`, `K/D = 1.44 > 1.0`, $S_B = 0.817$), và `easy_to_hard` zero-shot vọt từ `0.0%` lên **`40.0%` thắng** (`kill 57.4%`, $S_B = 0.407$). Riêng `easy_to_easy` tuy tăng mạnh sát thương (`18.7% → 32.2%`) và thời gian cầm cự `9.5×` (`35.5 → 336.4` lượt) nhưng vẫn `0.0%` thắng — chỉ ra chính xác điểm nghẽn kiến trúc trộn giá trị của `VDN` dưới đây.
+- **Chốt:** **`KEEP`** — `VDN v3` xác nhận trọn vẹn giả thuyết $P_2^*$ về đối thủ huấn luyện và tạo nền tảng thực chiến trực tiếp để nâng cấp `VDN → QMIX` ở `v4`.
+
+## 7. Vấn đề mới lộ ra ở `VDN v3` ($P_3^*$) & Bài học gửi thầy
+
+Đặt `VDN v3` cạnh phép đối chứng cùng điều kiện **`MAPPO v2`** (cùng kiến trúc CNN cục bộ `7→32→32→256→21`, cùng thưởng `dead_penalty = -1.0`, cùng cơ chế `Self-Play PFSP-Lite`, cùng ngân sách `15p + 40p`) làm lộ rõ giới hạn toán học tiếp theo của `VDN`:
+
+- **Chuỗi DFS 1 mạch từ số liệu đối chứng & replay `VDN v3`:**
+  1. **Khoảng cách có đối chứng + dao động cuối Self-Play:**
+     - Cùng Self-Play và cùng thưởng `dead = -1.0`, `MAPPO v2` đạt **`100.0% / 100.0% / 94.0%`** thắng `base_policy` (`death = 33.5% / 48.8% / 38.0%`), trong khi `VDN v3` mới đạt **`0.0% / 86.0% / 40.0%`** (`death = 99.2% / 64.7% / 78.0%`).
+     - Xuất hiện nghịch lý đảo chiều trên `Easy`: chính cùng một mạng `vdn_v3_easy` mang sang bản đồ `Hard` thắng **`40.0%`** (`E→H`), nhưng đánh ngay trên bản đồ `Easy` cố định lại thắng **`0.0%`** (`E→E`). Nhìn vào `run.log`, sau khi `eps` đã hạ cố định về `0.05`, `win20` của `VDN v3` vẫn dao động mạnh ở cuối train: trên `Easy` đạt đỉnh **`0.80`** ở `step 116,000` rồi tụt về **`0.50`** đúng lúc kết thúc `step 125,000`; trên `Hard` suốt `16` phút cuối cũng lắc liên tục `0.80 ↔ 0.30 → 0.60`.
+  2. **$\rightarrow$ Hành vi thực tế trên bàn cờ (quan sát trực tiếp replay GIF của `VDN v3`):**
+     - Hậu tuyến đứng im đã biến mất hoàn toàn (`81` quân đều xuất trận). Tuy nhiên trên `Easy` (`E→E` vs `Base`), toàn bộ khối quân Đỏ dồn cục lao thẳng vào giữa ô `red_zone` trung tâm (`0.0` hồi máu) bất chấp thế trận toàn bản đồ, để `base_policy` dừng ngay mép ngoài vùng xanh (`+0.1` hồi máu/lượt) bắn tỉa và bọc thọc sườn Nam (`24–81`).
+     - Trên cả `Easy` lẫn `Hard`, khi giao tranh tách thành 2–3 cụm cách nhau `> 13` ô (ngoài tầm nhìn cục bộ `13×13`), các cụm quân lẻ vẫn lao đổi mạng rời rạc làm `death` neo cao `64.7% – 99.2%`.
+  3. **$\rightarrow$ Cơ chế toán / RL gốc gây ra ($P_3^*$ — Phép cộng tuyến tính mù trạng thái toàn cục của `VDN`):**
+     Khác biệt thông tin duy nhất lúc train giữa `MAPPO v2` và `VDN v3` là `MAPPO v2` có `CentralCritic` đọc trạng thái toàn cục thu gọn `downsample_state(env.state())` kích thước `(9, 9, 7)`, còn `VDN v3` bỏ trống hoàn toàn `env.state()` (`store_state = False`) và ép:
+     $$Q_{\text{tot}}^{\text{VDN}}(\mathbf{o}_t, \mathbf{a}_t) = \frac{1}{81}\sum_{i=1}^{81} m_{i,t}\,Q_\theta(o_{i,t}, a_{i,t})$$
+     Phép phân rã đồng nhất này gây ra 2 khuyết tật trực tiếp trong môi trường đối kháng Self-Play (`death20 = 39% – 97%`):
+     - *(i) Thiếu đường cơ sở trạng thái toàn cục $V(s_t)$ (nhiễu phương sai ngoài tầm nhìn):* Khi một cánh quân khác ngoài ô `13×13` thắng lớn hoặc vỡ trận, $R_{\text{team},t}$ nhảy vọt/tụt sâu nhưng `VDN` không có số hạng $V(s_t)$ để hấp thụ phần giá trị thuộc về cục diện toàn bản đồ, nên dội thẳng sai số TD toàn cục vào $Q_\theta(o_{i,t}, a_{i,t})$ cục bộ — làm thứ tự `argmax` chao đảo ở cuối Self-Play (`win20: 0.80 → 0.50` cuối `Easy`).
+     - *(ii) Trọng số biên cứng nhắc ($\frac{\partial Q_{\text{tot}}}{\partial Q_i} \equiv \frac{1}{81}$):* `VDN` gán trọng số ngang nhau cho một lính lao vào `red_zone` không hồi máu khi tương quan quân số bất lợi và một lính giữ sườn có lợi, không thể điều tiết tín hiệu học theo tương quan lực lượng hay vị trí vùng chiến thuật trên toàn sân.
+  4. **Kiểm tra loại trừ *(Vì sao ở `v4` nâng cấp `VDN → QMIX` trước khi tăng `dead_penalty = -4.0` ở `v5`?)*:**
+     - `MAPPO v2` đã chứng minh ngay với `dead_penalty = -1.0`, chỉ cần bộ đánh giá giá trị lúc train được cung cấp trạng thái toàn cục `(9, 9, 7)` là đủ thắng `100% / 100% / 94%` trước `base_policy`. Ngược lại, nếu tăng `dead_penalty = -4.0` ngay khi `VDN` vẫn mù trạng thái toàn cục, cú phạt `-4.0` từ các cánh quân ngoài tầm nhìn sẽ làm phương sai sai số TD dội vào $Q_i$ tăng gấp `4×`.
+     - Giữ nguyên 100% `AgentQ`, `aux_iql_coef = 0.2`, `Self-Play PFSP-Lite` và `dead_penalty = -1.0`, chỉ thay phép cộng `vdn_mix` bằng **mạng trộn đơn điệu `QMIXMixer`** ($Q_{\text{tot}}(s_t, \mathbf{q}_t)$ với $W_1(s_t), W_2(s_t) \ge 0$ và $V(s_t)$ đọc trạng thái toàn cục thu gọn `(9, 9, 7)` `uint8`, chỉ tốn thêm `~23 MB` RAM để giữ tốc độ cao `~115–130 steps/s`) sẽ tạo ra **phép đối chứng khoa học `VDN vs QMIX` sạch tuyệt đối 1 biến** đúng tên nhánh đồ án, rồi để dành trục thưởng `dead_penalty = -4.0` tách bạch cho `v5` tối ưu tỷ lệ sống sót $S_B$.
+
+### Ba bài học cốt lõi cho báo cáo IEEE & Vấn đáp
+1. **Self-Play PFSP-Lite giải quyết triệt để bệnh đối thủ tĩnh ở cả hai họ thuật toán:** Giống hệt bước nhảy `MAPPO v1 → v2`, chỉ bật Self-Play trên `VDN v3` đã xóa sổ hiện tượng 40 quân hậu tuyến `Hard` đứng im ở spawn (`mean_len` vs `Random` giảm từ `142.8 → 68.4` lượt) và kéo tỷ lệ thắng `base_policy` trên `Hard` từ `0.0% → 86.0%`.
+2. **Đặt `VDN v3` cạnh `MAPPO v2` bóc tách chính xác cái giá của việc thiếu trạng thái toàn cục $s_t$ lúc train:** Cùng mạng CNN cục bộ, cùng thưởng và cùng Self-Play, việc `VDN` thiếu $V(s_t)$ và trọng số phụ thuộc trạng thái khiến đường cong Self-Play dao động ở cuối pha `eps = 0.05` và hụt hơi trước chiến thuật giữ mép vùng hồi máu của `base_policy` trên `Easy`.
+3. **Thiết kế `QMIX` ở quy mô 81 quân phải nén trạng thái toàn cục về lưới bất biến tỷ lệ `(9, 9, 7)` `uint8`:** Bài học từ bản thử nháp cũ (`30 steps/s`) cho thấy truyền nguyên bản đồ thô vào Hypernetwork sẽ bóp nghẹt băng thông replay; nén về lưới `(9, 9, 7)` giống `MAPPO CentralCritic` vừa đủ thông tin chiến cục toàn bản đồ vừa giữ trọn tốc độ `> 115 steps/s` trong ngân sách 55 phút.
