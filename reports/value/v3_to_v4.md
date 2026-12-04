@@ -11,7 +11,7 @@
 - **Phiên bản:** `VDN v3` (`vdn_v3`) → `QMIX v4` (`qmix_v4`)
 - **1 Đòn bẩy duy nhất ở `v4`:** **Trục (C) Kiến trúc bộ trộn giá trị (`CTDE Value Factorization`)** — nâng cấp từ phép cộng tuyến tính mù trạng thái `vdn_mix` sang **mạng trộn đơn điệu bất biến hoán vị `QMIXMixer`** điều kiện hóa trên trạng thái toàn cục thu gọn `(9, 9, 7)` `uint8` *(giữ nguyên 100% kiến trúc `AgentQ`, đầu ra `QToLogits(25.0)`, hệ số `aux_iql_coef = 0.2`, đối thủ `Self-Play PFSP-Lite`, tham số thưởng `dead=-1.0`, `n_step=1` và mọi siêu tham số của `v3`)*.
 - **Kaggle Notebook `v4`:** [A_value_based_v4.ipynb](../../notebooks/value/A_value_based_v4.ipynb) · [minhviettran/a-value-based-v4](https://www.kaggle.com/code/minhviettran/a-value-based-v4) *(GPU T4)*
-- **Trạng thái:** `Đang chạy Kaggle`
+- **Trạng thái:** `KEEP` *(tăng mạnh Mean Win `42.0% → 78.0%` và Mean $S_B$ `0.419 → 0.754`; lộ điểm nghẽn riêng ở `H→H` làm đầu vào cho `v5`)*
 
 ## 2. Hiện trạng của `VDN v3` *(từ độ đo sẵn có — không thêm metric mới)*
 
@@ -72,25 +72,85 @@
 
 ---
 
-# PHẦN B — SAU KHI CHẠY XONG `QMIX v4`: So sánh với `VDN v3` & Bài học
+# PHẦN B — SAU KHI CHẠY XONG `QMIX v4`: So sánh với `VDN v3` & Giải phẫu chi tiết ca thua
 
-*(Đang chờ chạy `a-value-based-v4` trên Kaggle. Sau khi có kết quả mới lưu log nhẹ vào `runs/value_v4/` và điền Phần B.)*
+*(Đã kéo toàn bộ kết quả thực tế từ [minhviettran/a-value-based-v4](https://www.kaggle.com/code/minhviettran/a-value-based-v4) vào [runs/value_v4/](../../runs/value_v4/).)*
 
 ## 5. So sánh thực tế `QMIX v4` vs `VDN v3`
 
+### 5.1. Hiệu suất huấn luyện trong ngân sách ~55 phút (`3302.1s` vs `3303.1s`)
+
+| Chỉ số huấn luyện | `VDN v3` (`vdn_mix`, không lưu state) | `QMIX v4` (`QMIXMixer` + `(9, 9, 7)` `uint8`) | Chênh lệch |
+| :--- | :--- | :--- | :---: |
+| `Easy` (`15` phút) | `125,232 steps` (`139 sps`, `450` ván, `15,376` upd) | **`121,488 steps` (`135 sps`, `463` ván, `14,876` upd)** | Giữ trọn tốc độ (`-2.9%` sps) |
+| `Hard` (`40` phút) | `304,144 steps` (`127 sps`, `1,022` ván, `37,752` upd) | **`315,920 steps` (`132 sps`, `1,477` ván, `39,126` upd)** | **`+3.9%` bước, `+44.5%` số ván** *(nhờ giảm 25× IPC Pipe)* |
+| Đỉnh Self-Play trên `Hard` | `win20 = 0.80` (`kill 85.8%, death 39.3%` tại `174k`) | **`win20 = 0.95` (`kill 96.3%, death 21.5%` tại `step 274k`)** | Đỉnh cao nhất từ `v1..v4`, sau đó trượt ở `282k–304k` |
+| Trung bình 3 bài vs `base_policy` | **Mean Win `42.0%`** · **Mean $S_B = 0.419$** | **Mean Win `78.0%`** · **Mean $S_B = 0.754$** | **Win `+36.0%`, $S_B$ `+0.335` (`+80%` tương đối)** |
+
+### 5.2. Đánh giá chính thức Subtask A (`EVAL_SEED = 2026_12_16`, 240 ván) & Quy đổi $S_B$
+
 | Bài kiểm tra | Đối thủ | `VDN v3` *(Win / Kill / Death / K/D / Len / $S_B$)* | `QMIX v4` *(Win / Kill / Death / K/D / Len / $S_B$)* | Chênh lệch |
 | :--- | :--- | :---: | :---: | :---: |
-| `easy_to_easy` | `random` | `100.0% / 99.8% / 0.0% / 1616.00 / 306.4 / 1.000` | | |
-| `easy_to_easy` | `base_policy` | `0.0% / 32.2% / 99.2% / 0.32 / 336.4 / 0.033` | | |
-| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.0% / 4050.00 / 68.4 / 1.000` | | |
-| `hard_to_hard` | `base_policy` | `86.0% / 93.4% / 64.7% / 1.44 / 359.3 / 0.817` | | |
-| `easy_to_hard` | `random` | `100.0% / 98.2% / 0.0% / 3976.00 / 326.2 / 0.998` | | |
-| `easy_to_hard` | `base_policy` | `40.0% (2% draw) / 57.4% / 78.0% / 0.74 / 406.0 / 0.407` | | |
+| `easy_to_easy` | `random` | `100.0% / 99.8% / 0.0% / 1616.00 / 306.4 / 1.000` | **`100.0% / 99.6% / 0.0% / 1613.00 / 312.5 / 1.000`** | Giữ tuyệt đối `100.0%` |
+| `easy_to_easy` | `base_policy` | `0.0% / 32.2% / 99.2% / 0.32 / 336.4 / 0.033` | **`100.0% / 98.6% / 47.8% / 2.06 / 178.2 / 0.951`** | **Win `+100.0%`, K/D `6.4×`, $S_B$ `+0.918`** |
+| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.0% / 4050.00 / 68.4 / 1.000` | **`100.0% / 100.0% / 0.1% / 810.00 / 56.0 / 1.000`** | **Nhanh kỷ lục `56.0` lượt** |
+| `hard_to_hard` | `base_policy` | `86.0% / 93.4% / 64.7% / 1.44 / 359.3 / 0.817` | **`46.0% / 68.6% / 69.6% / 0.99 / 428.6 / 0.467`** | **Thua `54.0%` (`-40.0%` Win)** *(giải phẫu kỹ ở mục 7)* |
+| `easy_to_hard` | `random` | `100.0% / 98.2% / 0.0% / 3976.00 / 326.2 / 0.998` | **`100.0% / 98.9% / 0.0% / 4007.00 / 325.9 / 0.999`** | Giữ tuyệt đối `100.0%` |
+| `easy_to_hard` | `base_policy` | `40.0% (2% draw) / 57.4% / 78.0% / 0.74 / 406.0 / 0.407` | **`88.0% / 92.8% / 51.9% / 1.79 / 323.3 / 0.845`** | **Win `+48.0%`, K/D `2.4×`, $S_B$ `+0.438`** *(vượt cả `v3_hard`!)* |
 
-## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP` / `REVERT`)
-- **Kết quả so với dự đoán Phần A:** *(Chưa có — điền sau khi Kaggle chạy xong)*
-- **Chốt:** *(Chưa có — `KEEP` hoặc `REVERT`)*
+![Đường cong huấn luyện QMIX v4](../../runs/value_v4/qmix_v4_training_curves.png)
 
-## 7. Vấn đề mới lộ ra ở `QMIX v4` & Bài học gửi thầy
-- **Nút thắt tiếp theo ($P_4^*$) lộ ra từ `v4` *(đầu vào cho `v4 → v5`)*:** *(Điền sau khi đọc log & `results_A.json` của `v4`)*
-- **Bài học cốt lõi cho báo cáo IEEE:** *(Điền sau khi có kết quả thực tế)*
+### 5.3. Replay GIF trực quan (`EVAL_SEED = 2026_12_16`, xem đủ 6 trận trong `runs/value_v4/`)
+
+| `easy_to_easy` vs `base_policy` (**thắng `81–31`**, lượt `81`) | `hard_to_hard` vs `base_policy` (thắng sát nút `81–59`, lượt `479`) | `easy_to_hard` vs `base_policy` (**thắng áp đảo `81–26`**, lượt `152`) |
+| :---: | :---: | :---: |
+| ![E2E vs Base](../../runs/value_v4/qmix_v4_replay_easy_to_easy_vs_base.gif) | ![H2H vs Base](../../runs/value_v4/qmix_v4_replay_hard_to_hard_vs_base.gif) | ![E2H vs Base](../../runs/value_v4/qmix_v4_replay_easy_to_hard_vs_base.gif) |
+
+- Xem đủ cả 6 file GIF trong [runs/value_v4/](../../runs/value_v4/): [E→E vs Random](../../runs/value_v4/qmix_v4_replay_easy_to_easy_vs_random.gif) · [H→H vs Random](../../runs/value_v4/qmix_v4_replay_hard_to_hard_vs_random.gif) · [E→H vs Random](../../runs/value_v4/qmix_v4_replay_easy_to_hard_vs_random.gif).
+
+## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP`)
+
+- **Kết quả so với dự đoán Phần A:**
+  1. *Tốc độ giữ `≥ 100 steps/s`:* Đạt **`135 steps/s`** (`Easy`) và **`132 steps/s`** (`Hard` — nhanh hơn cả `127 steps/s` của `VDN v3` nhờ thu gọn `env.state()` từ `45×45×7` về `9×9×7` ngay tại worker trước khi qua `mp.Pipe`, và nhanh gấp **`4.4×`** so với bản nháp `qmix` cũ `30 steps/s`).
+  2. *Phá vỡ triệt để nút thắt `Easy` & nâng tổng điểm toàn cục:* `easy_to_easy` vọt từ **`0.0% → 100.0%`** ($S_B$: `0.033 → 0.951`), `easy_to_hard` vọt từ **`40.0% → 88.0%`** ($S_B$: `0.407 → 0.845` — một mình mạng `qmix_v4_easy.pt` chỉ học 15 phút trên `Easy` đã thắng `base_policy` trên `Hard` cao hơn cả `vdn_v3_hard.pt` học 40 phút!). Tính chung 3 bài vs `base_policy`, `Mean Win` tăng mạnh từ **`42.0% → 78.0%`** và `Mean S_B` tăng từ **`0.419 → 0.754`**.
+  3. *Điểm nghẽn lộ ra ở `hard_to_hard`:* Trái ngược với `qmix_v4_easy.pt` (`88.0%` trên `Hard`), mạng `qmix_v4_hard.pt` sau khi chạm đỉnh kỷ lục `win20 = 0.95, death20 = 21.5%` ở `step 274,000` lại trượt ở cuối buổi train và tụt xuống **`46.0%` thắng / `54.0%` thua** trước `base_policy`.
+- **Chốt:** **`KEEP`** — Kiến trúc `QMIXMixer` chứng minh sức mạnh vượt trội (`Mean Win +36.0%`, `Mean S_B +0.335`, giải sạch bài `E→E` lên `100%` và `E→H` lên `88%` với tốc độ `132–135 steps/s`). Giữ nguyên khung `QMIX v4` làm nền và giải quyết trực tiếp căn bệnh làm `qmix_v4_hard` thua `54%` ở mục 7 dưới đây.
+
+## 7. Giải phẫu chi tiết trường hợp bị thua của `QMIX v4` ($P_4^*$) & Bài học gửi thầy
+
+Trong `QMIX v4` có 2 nơi còn xuất hiện ván thua trước `base_policy`: **ca thua chính ở `hard_to_hard` (`54.0%` thua — `27/50` ván)** và **ca thua phụ ở `easy_to_hard` (`12.0%` thua — `6/50` ván)**. Giải mã trực tiếp lưới `45×45` từng khung hình GIF trên cùng `EVAL_SEED = 2026_12_16`, chạy forward trực tiếp trọng số `qmix_v4_hard_state.pt` vs `qmix_v4_easy_state.pt` trên `215` trạng thái giáp lá cà thực tế và đối chiếu mã C++ `GridWorld.cc` cho thấy toàn bộ cơ chế thua theo 1 chuỗi nhân quả duy nhất:
+
+### 7.1. Giải phẫu 3 giai đoạn vỡ trận của `qmix_v4_hard` (`54.0%` thua ở `H→H` dù `qmix_v4_easy` thắng `88.0%` trên chính 50 map đó)
+
+1. **Giai đoạn I (`Lượt 0 → 20`) — Lao thẳng chính diện tốc độ tối đa vào rọ lõm thay vì bọc sườn nghiêng:**
+   - Đo trực tiếp hành động tại `lượt 0` (cùng đội hình xuất phát `81` quân):
+     - `qmix_v4_easy.pt` (`88%` thắng `Hard`): di chuyển **chậm và chéo Đông-Nam** với vector bước trung bình `(+0.48, +0.44)` (`32` quân đi `(1,0)`, `25` quân đi `(1,1)`, `12` quân đi `(-1,1)` — do trên `Easy` học vòng qua ô `red_zone` `7×7` cố định ở tâm). Nhờ đó cả `81` quân nén thành 1 mũi dùi đặc (`spread = 7.1`) đánh thốc vào **cánh Nam** của `base_policy` với ưu thế quân số cục bộ **`20.8` đồng đội vs `14.7` địch (`1.41 : 1`)** trong tầm nhìn `13×13`.
+     - `qmix_v4_hard.pt` (`46%` thắng / `54%` thua): do `Hard` rải ngẫu nhiên các ô màu đối xứng dọc trục `y` (`E[y] = 22`), mạng học lao **thẳng tắp hướng Đông** với vector bước trung bình `(+0.99, 0.00)` (`64` quân đi `(1,0)`, `8` quân phóng nhanh `(2,0)`, trong khi `9` quân hậu tuyến vung đòn đánh gió `ATK(1,1)` làm đội hình bị kéo giãn). Khối tiên phong đâm sầm vào chính giữa vòng cung lõm của `81` quân `base_policy` (tại `lượt 20`: `38/74` quân Đỏ kẹt cứng trong `red_zone` `0` hồi máu, đối mặt thế bất lợi cục bộ **`24.6` đồng đội vs `25.4` địch**).
+2. **Giai đoạn II (`Lượt 12 → 44`) — "Bẫy thả diều 1 bước" (Premature Kiting) gây hiệu ứng rút lui dây chuyền (Domino Rout):**
+   - Chạy trực tiếp trọng số trên `215` trạng thái giáp lá cà (`khoảng cách = 1`, địch đứng sát cạnh trong ô `3×3`) trích từ trận `H→H`:
+     - Khi máu còn đầy (`my_hp = 0.88`, đồng đội `21.4 > 20.4` địch), cả hai mạng đều ra đòn đánh (`~86–90%`).
+     - Nhưng ngay khi ăn `1–2` đòn đầu ở tâm vòng cung làm **`my_hp` tụt xuống `~0.62`** (`24.6` đồng đội vs `25.4` địch): **`qmix_v4_easy` vẫn tiếp tục dồn sát thương (`69.8%` đánh trúng hợp lệ)** để đổi mạng phá vỡ hàng đầu địch (`lượt 44` diệt `40` quân Xanh, còn `56` Đỏ vs `41` Xanh); trái lại **`qmix_v4_hard` tụt tỷ lệ đánh trúng xuống chỉ còn `41.9%`** (đánh gió chỉ `1.7%` — chứng tỏ *Action Masking* không cứu được lỗi này!), còn **`49.2%` số lượt quay đầu nhảy lùi `MOVE(-2, 0)` (`22.3%`) hoặc lách dọc (`26.9%`)**!
+   - **Đối chiếu mã nguồn C++ `GridWorld.cc` (dòng `480–513` vs `612–625`):** Trong engine MAgent2, toàn bộ `attack_buffer` được xử lý **TRƯỚC** `move_buffers` trong cùng một lượt `step()`. Tức là khi lính tiền tuyến của `qmix_v4_hard` chọn nhảy lùi `MOVE(-2, 0)` thay vì đánh trả, **nó vẫn bị lính `base_policy` chém trúng nguyên sát thương ở ô cũ trước khi kịp lùi**, vừa mất máu miễn phí vừa bỏ lỡ `+0.18` sát thương trả đòn và cơ hội kết liễu `+5.0`! Hệ quả là chỉ từ `lượt 12 → 44`, `qmix_v4_hard` **chết `32` quân nhưng chỉ diệt được `10` quân địch (`49` Đỏ vs `71` Xanh — tỷ lệ đổi mạng thảm hại `1 : 3.2`)**, kéo theo hàng thứ hai rơi vào thế `2v6` và kích hoạt tiếp `MOVE(-2, 0)` tạo thành phản ứng dây chuyền vỡ trận!
+3. **Giai đoạn III (`Lượt 44 → 478`) — Tản mát ra rìa tường và bị săn lẻ:**
+   - Khi vỡ khối (`49 vs 71`), phép thử `Alone empty field (0v0)` chỉ ra lính cô lập của `qmix_v4_hard` có xu hướng trôi về góc Đông-Bắc `MOVE(+1, -1)` (ngược với `qmix_v4_easy` gom về góc Nam), làm quân sống sót văng tứ tán dọc tường Bắc và tường Đông (`spread` phình từ `7.0 → 17.3`, `13/22` quân cuối trận đứng trơ trọi `≤ 1` đồng đội trong tầm nhìn), để khối đặc của `base_policy` đi quét lẻ dẫn tới `54.0%` ván thua (`mean_len = 428.6` lượt).
+   - *(Ghi chú thêm về `12.0%` ván thua phụ của `easy_to_hard`: trên `1,209` khung hình tiếp cận ở khoảng cách `2..6` ô chưa chạm mặt, `qmix_v4_easy` tốn `23.2%` số lượt đánh gió `AIR_ATK` làm khựng nhịp xung phong, cộng với việc chỉ quen né tâm `Easy` nên khi `Hard` ngẫu nhiên sinh ô `red_zone` lớn chặn đúng cánh Nam thì thiệt hồi máu ở ~6/50 ván).*
+
+### 7.2. Gốc rễ toán / RL ($P_4^*$) — Cận thị chân trời TD 1 bước (`n_step = 1`) kích hoạt ảo giác lùi bước trong Self-Play dài hạn
+
+- **Vì sao cả 4 mô hình `n_step = 1` đều định giá `Q(MOVE(-2, 0)) > Q(ATK)` khi `my_hp ≤ 0.6`, và nặng nhất trên `QMIX Hard` (`margin = -0.90` ở `my_hp = 0.3`)?**
+  Trong MAgent2 Battle-Zones, một quân địch đầy máu (`1.0` HP) cần **5 đòn chém** (`0.2` HP/đòn) mới gục: 4 đòn đầu chỉ thưởng ròng `+0.18` (`+0.0022` trên `team_r`), còn đòn thứ 5 mới nổ **`KILL_REWARD = +5.0` (lớn gấp `28×`)**.
+  Khi dùng mục tiêu TD **1 bước (`n_step = 1`)**:
+  $$y^{(1)}_t = r_t + \gamma\,Q_{\text{tot}}^{\text{target}}(s_{t+1}, \mathbf{q}_{t+1}), \qquad y^{\text{ind}, (1)}_{i,t} = r_{i,t} + \gamma\,m'_{i,t+1} Q_{\bar{\theta}}(o'_{i,t+1}, a^*_i)$$
+  - Nếu lính tiền tuyến (`my_hp = 0.6`) chọn **`ATK`** ở lượt $t$: nó chỉ nhận `+0.18` thưởng tức thời (`+0.0022` ở `team_r`), rồi phải bootstrap ngay từ trạng thái $o'_{i,t+1}$ vẫn đứng sát mặt `2–3` quân địch với `my_hp = 0.4` (mang nguy cơ chết `-1.0` ở lượt sau trước khi kịp thấy phần thưởng `+5.0` ở lượt $t+2, t+3$).
+  - Nếu nó chọn **nhảy lùi `MOVE(-2, 0)`** ở lượt $t$: sang ngay lượt $t+1$, quan sát $o'_{i,t+1}$ của nó biến thành "hậu tuyến an toàn không có địch cạnh bên" nên mạng `target` lập tức chấm $Q_{\bar{\theta}}(o'_{\text{safe}}) \approx +3.85$ cao vọt hơn đứng tiền tuyến (`+2.09`), **che khuất hoàn toàn hậu quả xảy ra ở lượt $t+1, t+2$** là đồng đội bị bỏ rơi bên cạnh bị chém chết (`-1.0`) và quân địch hồi lại máu (`+0.1/+0.2` mỗi lượt)!
+  - Trong `40` phút Self-Play trên `Hard` (`39,126` updates), khi đối đầu các bản sao lao thẳng chính diện (`snap_253k, snap_281k`), trò nhấp nhả `MOVE(-2, 0)` vô tình dụ được các bản sao tự đấu lao lẻ (đẩy `win20` nội bộ lên `0.95` ở `step 274k` rồi lắc vòng xoáy chiến thuật ở `282k–315k`), nhưng khi gặp `base_policy` tiến lên đồng khối không mắc bẫy thì sụp đổ thành Domino Rout (`54%` thua).
+- **Định hướng 1 đòn bẩy duy nhất cho `QMIX v5` (Trục D — Mở chân trời TD `n_step = 1 → 3` ngay trong `Uint8RingBuffer.sample_nstep` đã có sẵn):**
+  Thay đúng 1 tham số `n_step = 1 → 3` ($y^{(3)}_t = r_t + \gamma r_{t+1} + \gamma^2 r_{t+2} + \gamma^3 Q_{\text{tot}}^{\text{target}}(s_{t+3}, \mathbf{q}_{t+3})$):
+  1. Đưa trực tiếp phần thưởng dồn đam kết liễu **`+5.0`** trong cửa sổ 3 lượt vào tổng thưởng thật $r_t + \gamma r_{t+1} + \gamma^2 r_{t+2}$ thay vì bị chặn bởi sai số bootstrap 1 bước.
+  2. Phá tan "ảo giác trốn về tuyến sau an toàn": nếu lính tiền tuyến nhảy lùi `MOVE(-2, 0)` ở lượt $t$ bỏ mặc đồng đội chết ở lượt $t+1, t+2$, khoản phạt chết `-1.0/81` của đồng đội và sự áp sát tiếp theo của tuyến địch ở $t+3$ nằm **ngay trong chuỗi thưởng thật 3 bước** của `loss_qmix`!
+  3. Không tốn thêm bộ nhớ hay forward pass mạng (`giữ nguyên tốc độ ~130 steps/s` và 100% kiến trúc `QMIX v4`).
+
+### 7.3. Ba bài học cốt lõi cho báo cáo IEEE & Vấn đáp
+1. **`QMIX` bất biến hoán vị trên lưới `(9, 9, 7)` giải quyết dứt điểm bài toán mù bản đồ của `VDN` mà không mất tốc độ:** Thu gọn trạng thái toàn cục ngay trước `mp.Pipe` giúp `QMIX v4` chạy `132–135 steps/s` (nhanh hơn cả `VDN v3`), kéo `easy_to_easy` từ `0.0% → 100.0%` và `easy_to_hard` từ `40.0% → 88.0%`.
+2. **Chỉ số thắng nội bộ Self-Play (`win20 = 0.95`) có thể che giấu chiến thuật khai thác phi bắc cầu (Kiting Exploit):** Trong game đồng thời nhiều tác tử, do `attack` xử lý trước `move` (`GridWorld.cc`), thói quen nhảy lùi khi `HP ≤ 0.62` thắng được bản sao tự đấu lao thẳng nhưng lại thua vỡ trận (`10` kills vs `32` deaths sau `44` lượt) trước đối thủ giữ khối kỷ luật như `base_policy`.
+3. **Phân tích hành động trực tiếp trên trọng số bác bỏ giả thuyết sai trước khi tốn 1 giờ GPU:** Đo trực tiếp trên `215` trạng thái giáp lá cà chứng minh `qmix_v4_hard` trượt sát thương không phải vì đánh vào ô trống (`AIR_ATK` chỉ `1.7%`, nên *Action Masking* sẽ thất bại) mà vì `49.2%` chọn bước lùi hợp lệ do cận thị `n_step = 1` — chỉ thẳng đòn bẩy `n_step = 3` cho `QMIX v5`.
