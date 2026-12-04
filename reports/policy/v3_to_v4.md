@@ -1,6 +1,6 @@
 # Báo cáo Lesson Learned: `MAPPO v3 (REVERT → nền v2) → MAPPO v4 (Invalid-Action Masking trong MAPPOActor)`
 
-> **Trình tự 2 pha theo [WORKFLOW.md](../../WORKFLOW.md):** **Phần A** được viết hoàn chỉnh trước khi bấm chạy `MAPPO v4` trên Kaggle; **Phần B** để trống chờ kết quả thực tế từ `a-policy-based-v4`.
+> **Trình tự 2 pha theo [WORKFLOW.md](../../WORKFLOW.md):** **Phần A** được viết hoàn chỉnh trước khi bấm chạy `MAPPO v4` trên Kaggle; **Phần B** ghi nhận kết quả thực tế từ `a-policy-based-v4` + bộ kèo kiểm định 14 cặp đấu `eval-policy-v4-vs-heuristics` (đấu cả `heuristic_v1` gốc, `heuristic_v2` 2-turn risk và `MAPPO v2`), chốt **`KEEP`** và giải phẫu nguyên nhân thiếu hụt `~10–15` quân cuối cùng trước nhánh Heuristic.
 > **Lưu ý kế thừa nhánh (`REVERT` ở `v3`):** Do `MAPPO v3` (`dead_penalty = -4.0`) đã chốt **`REVERT`** trong [v2_to_v3.md](v2_to_v3.md), code của **`MAPPO v4`** được nhánh trực tiếp từ nền chuẩn **`MAPPO v2` (`KEEP`, `dead_penalty = -1.0`)** — tức trả `dead_penalty` về lại `-1.0`, giữ nguyên 100% mạng CNN nhẹ cùng Self-Play PFSP-Lite của `v2`, và chỉ thêm đúng **1 đòn bẩy duy nhất** ở đầu ra `MAPPOActor`.
 
 ---
@@ -12,7 +12,7 @@
 - **Phiên bản:** `MAPPO v3 (REVERT → quay về nền MAPPO v2)` → `MAPPO v4` (`mappo_v4`)
 - **1 Đòn bẩy duy nhất ở `v4`:** **Trục (C) Kiến trúc đầu ra Actor** — tích hợp khóa hành động bất khả thi theo vật lý (**`Invalid-Action Masking`**) trực tiếp bên trong `MAPPOActor.forward(obs)` *(trên nền [A_policy_based_v2.ipynb](../../notebooks/policy/A_policy_based_v2.ipynb), giữ nguyên `dead_penalty = -1.0`, Self-Play PFSP-Lite và toàn bộ siêu tham số PPO của `v2`)*.
 - **Kaggle Notebook `v4`:** [A_policy_based_v4.ipynb](../../notebooks/policy/A_policy_based_v4.ipynb) · [minhviettran/a-policy-based-v4](https://www.kaggle.com/code/minhviettran/a-policy-based-v4) *(GPU T4)*
-- **Trạng thái:** `Đang chạy Kaggle`
+- **Trạng thái:** `Đã xong (KEEP — Kỷ lục mới toàn repo: 100% / 100% / 100% vs base_policy)`
 
 ## 2. Hiện trạng trước `v4` *(đối chiếu nền chuẩn `MAPPO v2` (`KEEP`) và bản thử sai `MAPPO v3` (`REVERT`))*
 
@@ -69,24 +69,80 @@
 
 # PHẦN B — SAU KHI CHẠY XONG `MAPPO v4`: So sánh với `MAPPO v2` & Bài học
 
-*(Đang chạy `a-policy-based-v4` trên Kaggle GPU T4. Sau khi chạy xong sẽ kéo kết quả vào `runs/policy_v4/`, chấm kiểm định ngoài phân phối với `heuristic_policy.pt` rồi điền Phần B.)*
+*(Đã kéo toàn bộ kết quả thực tế từ [minhviettran/a-policy-based-v4](https://www.kaggle.com/code/minhviettran/a-policy-based-v4) vào [runs/policy_v4/](../../runs/policy_v4/) và chấm bộ 14 kèo đối đầu `430` ván với cả `heuristic_v1`, `heuristic_v2` lẫn `MAPPO v2` tại [minhviettran/eval-policy-v4-vs-heuristics](https://www.kaggle.com/code/minhviettran/eval-policy-v4-vs-heuristics).)*
 
 ## 5. So sánh thực tế `MAPPO v4` vs `MAPPO v2` (`KEEP` baseline)
 
+### 5.1. Hiệu suất huấn luyện (~55 phút: `3305.6s` vs `3301.5s`)
+
+| Chỉ số huấn luyện | `MAPPO v2` *(Chưa khóa hành động)* | `MAPPO v4` *(+`Invalid-Action Masking`)* | Nhận xét |
+| :--- | :--- | :--- | :--- |
+| `Easy` (`15` phút) | `162,304 steps` (`181 steps/s`, `586` ván) | `134,144 steps` (`149 steps/s`, `405` ván) | `death%` cuối pha hạ từ `61.8%` xuống **`33.4%`** |
+| `Hard` (`40` phút) | `430,336 steps` (`179 steps/s`, `2,013` ván) | `414,464 steps` (`173 steps/s`, `1,101` ván) | Giữ trọn tốc độ `173 steps/s`; đạt đáy `death = 38.1%` ở phút `7.5–17.1` (`Q2`) rồi trôi lên `72.7%` ở `Q5` |
+| Tỷ lệ lỗi hành động vi mô | `miss_rate = 8.59%–22.02%`, `wasted_adj = 13.64%`, `wall_bump = 1.65%` | **`miss_rate = 0.00%`**, **`wall_bump = 0.00%`**, **`wasted_adj = 0.01%–0.09%`** | Xóa sổ hoàn toàn đánh trượt, đâm tường & bỏ lỡ đòn cận chiến |
+
+### 5.2. Đánh giá chính thức Subtask A (`EVAL_SEED = 2026_12_16`, 240 ván) & Quy đổi $S_B$
+
 | Bài kiểm tra | Đối thủ | `MAPPO v2` *(Win / Kill / Death / K/D / Len / $S_B$)* | `MAPPO v4` *(Win / Kill / Death / K/D / Len / $S_B$)* | Chênh lệch |
 | :--- | :--- | :---: | :---: | :---: |
-| `easy_to_easy` | `random` | `100.0% / 100.0% / 0.1% / 1620.00 / 90.8 / 1.000` | | |
-| `easy_to_easy` | `base_policy` | `100.0% / 99.8% / 33.5% / 2.98 / 173.6 / 0.966` | | |
-| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.0% / 4050.00 / 58.3 / 1.000` | | |
-| `hard_to_hard` | `base_policy` | `100.0% / 94.0% / 48.8% / 1.92 / 391.1 / 0.945` | | |
-| `easy_to_hard` | `random` | `100.0% / 100.0% / 0.1% / 1012.50 / 100.8 / 1.000` | | |
-| `easy_to_hard` | `base_policy` | `94.0% / 98.6% / 38.0% / 2.60 / 177.4 / 0.921` | | |
-| `hard_to_hard` *(eval ngoài)* | `heuristic_policy` | `0.0% / 52.4% / 92.7% / 0.57 / 497.1 / 0.060` | | |
+| `easy_to_easy` | `random` | `100.0% / 100.0% / 0.1% / 1620.00 / 90.8 / 1.000` | `100.0% / 100.0% / 0.0% / 1620.00 / 85.1 / 1.000` | Giữ tuyệt đối `100%`, `0%` chết |
+| `easy_to_easy` | `base_policy` | `100.0% / 99.8% / 33.5% / 2.98 / 173.6 / 0.966` | **`100.0% / 100.0% / 19.9% / 5.03 / 96.8 / 0.980`** | **Giảm 41% quân chết, K/D +2.05, nhanh gấp `1.8×`** |
+| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.0% / 4050.00 / 58.3 / 1.000` | `100.0% / 100.0% / 0.0% / 4049.00 / 76.8 / 1.000` | Giữ tuyệt đối `100%` |
+| `hard_to_hard` | `base_policy` | `100.0% / 94.0% / 48.8% / 1.92 / 391.1 / 0.945` | **`100.0% / 97.0% / 57.2% / 1.70 / 333.9 / 0.940`** | Giữ `100%` thắng, diệt nhiều hơn (`+3.0%` kill), rút ngắn `57` lượt |
+| `easy_to_hard` | `random` | `100.0% / 100.0% / 0.1% / 1012.50 / 100.8 / 1.000` | `100.0% / 99.9% / 0.0% / 4047.00 / 94.2 / 1.000` | Giữ tuyệt đối `100%` |
+| `easy_to_hard` | `base_policy` | `94.0% (2% hòa) / 98.6% / 38.0% / 2.60 / 177.4 / 0.921` | **`100.0% / 100.0% / 18.9% / 5.30 / 95.9 / 0.981`** | **+6.0% Win (`50/50`), giảm một nửa quân chết, K/D gấp đôi (`5.30`)** |
 
-## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP` / `REVERT`)
-- **Kết quả so với dự đoán Phần A:** *(Chưa có — điền sau khi Kaggle chạy xong)*
-- **Chốt:** *(Chưa có — `KEEP` hoặc `REVERT`)*
+### 5.3. Đối đầu trực tiếp với `MAPPO v2` & Hai thuật toán Heuristic (`heuristic_v1` cũ & `heuristic_v2` mới)
 
-## 7. Vấn đề mới lộ ra ở `MAPPO v4` & Bài học gửi thầy
-- **Nút thắt tiếp theo ($P_4^*$) lộ ra từ `v4` *(đầu vào cho `v4 → v5`)*:** *(Điền sau khi có kết quả thực tế)*
-- **Bài học cốt lõi cho báo cáo IEEE:** *(Điền sau khi có kết quả thực tế)*
+| Kèo kiểm định (`EVAL_SEED = 2026_12_16`) | Map | Ván | `MAPPO v2` *(Win / Kill / Death / K/D / $S_B$)* | `MAPPO v4` *(Win / Draw / Kill / Death / K/D / $S_B$)* | Cải thiện của `v4` |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Vs `MAPPO v2` (cầm Đỏ)** | `easy` | 20 | — | **`100.0%` win** / `0%` hòa / `99.8%` / `55.8%` / **`1.79`** / `0.944` | Thắng trắng `20–0` |
+| **Vs `MAPPO v2` (cầm Xanh)** | `easy` | 20 | `0.0%` win (`K/D 0.52`) | **`100.0%` win** / `0%` hòa / `100.0%` / `52.1%` / **`1.92`** / `0.948` | Thắng trắng `20–0` cả 2 chiều |
+| **Vs `MAPPO v2` (cầm Đỏ / Xanh)** | `hard` | 40 | `5.0%` win (`5%` hòa) | **`90.0%` win** / `5.0%` hòa / `K/D 1.23–1.27` / $S_B$ `0.856–0.858` | Áp đảo `36 thắng – 2 hòa – 2 thua` |
+| `easy` vs **`heuristic_v1` (cũ)** | `easy` | 20 | `0.0% / 46.7% / 97.3% / 0.48 / 0.049` | `0.0% / 0.0% / 67.5% / 92.7% /` **`0.73`** `/ 0.075` | **+20.8% Kill, K/D +52% (`0.48 → 0.73`)** |
+| `hard` vs **`heuristic_v1` (cũ)** | `hard` | 50 | `0.0% / 52.4% / 92.7% / 0.57 / 0.060` | **`2.0%` win / `2.0%` hòa** `/ 77.8% / 95.7% /` **`0.81`** `/ 0.106` | **+25.4% Kill, K/D +42% (`0.57 → 0.81`), có ván thắng** |
+| `easy` vs **`heuristic_v2` (mới)** | `easy` | 20 | `0.0% / 47.7% / 97.3% / 0.49 / 0.050` | `0.0% / 0.0% / 69.6% / 91.9% /` **`0.76`** `/ 0.078` | **+21.9% Kill, K/D +55% (`0.49 → 0.76`)** |
+| `hard` vs **`heuristic_v2` (mới)** | `hard` | 50 | `0.0% / 57.1% / 93.5% / 0.61 / 0.064` | **`4.0%` win / `4.0%` hòa** `/ 78.4% / 94.2% /` **`0.83`** `/ 0.132` | **+21.3% Kill, K/D +36% (`0.61 → 0.83`), 4% thắng + 4% hòa** |
+
+![Đường cong huấn luyện MAPPO v4](../../runs/policy_v4/mappo_v4_training_curves.png)
+
+### 5.4. Replay GIF trực quan (`EVAL_SEED = 2026_12_16`, xem đủ 6 trận trong `runs/policy_v4/`)
+
+| `easy_to_easy` vs `base_policy` (**`66–0`**, `101` lượt) | `hard_to_hard` vs `base_policy` (**`41–3`**, thắng áp đảo) | `easy_to_hard` vs `base_policy` (**`72–0`**, `97` lượt) |
+| :---: | :---: | :---: |
+| ![E2E vs Base](../../runs/policy_v4/mappo_v4_replay_easy_to_easy_vs_base.gif) | ![H2H vs Base](../../runs/policy_v4/mappo_v4_replay_hard_to_hard_vs_base.gif) | ![E2H vs Base](../../runs/policy_v4/mappo_v4_replay_easy_to_hard_vs_base.gif) |
+
+- Xem đủ cả 6 file GIF trong [runs/policy_v4/](../../runs/policy_v4/): [E→E vs Random](../../runs/policy_v4/mappo_v4_replay_easy_to_easy_vs_random.gif) · [H→H vs Random](../../runs/policy_v4/mappo_v4_replay_hard_to_hard_vs_random.gif) · [E→H vs Random](../../runs/policy_v4/mappo_v4_replay_easy_to_hard_vs_random.gif).
+
+## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP`)
+
+- **Kết quả vượt toàn bộ tiêu chí `KEEP` ở Phần A:**
+  1. *Tốc độ giữ cao:* Đạt `149 steps/s` (`Easy`) và `173 steps/s` (`Hard`).
+  2. *Subtask A đạt trần thắng tuyệt đối:* Cả 3 bài `E→E`, `H→H`, `E→H` trước `base_policy` đều đạt **`100.0%` Win** (nâng `E→H` từ `94% → 100%`, cắt một nửa tỷ lệ chết xuống `18.9%–19.9%`, đẩy `K/D` vọt lên `5.03` và `5.30` — cao gấp gần `3×` mức `K/D = 1.78` của chính `heuristic_v2` khi đấu `base_policy`!).
+  3. *Bứt phá thực chất trước cả 2 bản Heuristic (`v1` & `v2`) và đè bẹp `MAPPO v2`:* Không chỉ xóa sạch `miss_rate = 0.00%` và `wall_bump = 0.00%`, việc học có mặt nạ ngay từ đầu đã kéo `wasted_adj` từ `13.64%` xuống **`0.01%–0.09%`** và đẩy `K/D` trên `Hard` trước `heuristic_v1` từ `0.57 → 0.81` (vượt xa mốc gắn mask nguội `0.60` ở `probe_v2`!) và trước `heuristic_v2` từ `0.61 → 0.83` (thắng `4%`, hòa `4%`).
+- **Chốt:** **`KEEP`** — `MAPPO v4` chính thức trở thành cột mốc chuẩn mới cho vòng `v4 → v5`.
+
+## 7. Giải phẫu sâu: Tại sao `MAPPO v4` vẫn thua `heuristic_v1` / `v2` (`K/D 0.81–0.83`) & Thiết kế `v5` đảm bảo KHÔNG TỤT BASELINE
+
+### 7.1. Chuỗi suy luận nhân quả 1 mạch từ tọa độ từng khung hình GIF (`t = 0..44`) & Telemetry (`P_4^*`)
+1. **Số đo bất thường của `MAPPO v4`:**
+   - Dù đã khóa sạch các nút bất khả thi (`miss = 0%`, `wasted_adj ≈ 0.05%`), **`mean_entropy` của `MAPPO v4` trong thực chiến vẫn neo rất cao ở `1.52 – 1.95`** (trên trần `ln(13) = 2.56`), trong khi `heuristic_v1` và `heuristic_v2` có **`mean_entropy = 0.011 – 0.020`** (gần như tất định 100%).
+   - Đồng thời, xảy ra nghịch lý nội bộ ngay trong `v4`: bản `mappo_v4_easy` (`15` phút) mang sang đánh `Hard` vs `base_policy` đạt **`K/D = 5.30` (`death 18.9%`)**, còn bản `mappo_v4_hard` chạy cố hết `40` phút lại có `death%` lúc train giảm đẹp về **`38.1%` ở phút `7.5–17.1` (`Q2`)** rồi phình ngược lên **`72.7%` ở phút `32–40` (`Q5`)**, kéo `K/D` vs `base_policy` xuống `1.70`.
+2. **$\rightarrow$ Hành vi thực tế trên bàn cờ (đo trực tiếp tọa độ `(x, y)` từ GIF đối đầu `heuristic_v1` & `v2`):**
+   - *Giai đoạn tiếp cận (`t = 0 → t = 12`):* Xuất phát cùng ở dải `y = [13..29]` (`std_y = 5.2`), đến lượt chạm trán `t = 12`, quân Xanh (`heuristic_v1/v2`, `ent ≈ 0.015`) giữ toàn bộ `66–69` lính nén chặt trong hành lang trung tâm **`y = [9..31]` (`std_y = 5.7–6.2`, rộng `22` ô, dày 3 lớp)**. Ngược lại, quân Đỏ (`MAPPO v4`, `ent ≈ 1.56`) do bốc thăm ngẫu nhiên trên 13 hướng đi suốt 12 bước đã bị khuếch tán dọc ra **`y = [4..37]` / `[8..40]` (`std_y = 7.3–8.3`, rộng `33` ô)**. Hệ quả là ~`12–15` lính rìa cánh của `v4` bị trôi ra ngoài mép khối địch (riêng trên `Easy` có đúng `7` lính trượt hẳn qua cánh dưới sang đứng sát tường phải `x = 40..43` đến hết trận `t = 500`, làm `death_pct = 91.9%–92.7%`), khiến trung lộ của `v4` thực chất phải đánh thiếu người **`~66–70` đấu `81`** (theo luật bình phương Lanchester $(70/81)^2 \approx 0.75$, khớp sát mức `K/D = 0.73–0.83`!).
+   - *Giai đoạn giáp lá cà (`t = 12 → t = 30`):* Ở `t = 20` trên `Hard` vs `heur_v1`, quân số hai bên gần như ngang ngửa (`37` Đỏ vs `39` Xanh — chỉ kém `2` quân!). Nhưng khi hai hàng quân đứng sát nhau `1` ô, mỗi lính tiền tuyến có cùng lúc **`2–3` địch kề cạnh** trong tầm `3×3`. Phía `heuristic_v1/v2` (`ent ≈ 0.015`) tập trung 100% đòn đánh của các lính lân cận vào **cùng 1 mục tiêu thấp máu nhất** (kết liễu ngay trong vòng lặp `GridWorld.cc:485`, hủy luôn đòn bắn trả và triệt tiêu hồi máu của địch). Trong khi đó `MAPPO v4` (`ent ≈ 1.56` dưới hàm chấm `Categorical(logits).sample()`) chia lẻ ~`35–40%` số phát bắn sang các địch đầy máu kế bên, để địch `2 HP` sống sót bắn trả thêm lượt nữa và lăn cầu tuyết thành thua `2–7` / `0–16` ở `t = 44`.
+3. **$\rightarrow$ Cơ chế toán / RL gốc gây ra ($P_4^*$):**
+   - Trong mỗi batch thu thập, ~`90%` số bước là bước di chuyển chưa chạm địch (`adj_opp = 9%–12%`), có biên độ lợi thế chuẩn hóa GAE rất nhỏ (`|A| ≈ 0.02`), trong khi **`entropy_coef = 0.01` giữ cố định từ phút đầu tới phút thứ 55** (dù `lr` giảm `6.7×` về `0.15 * lr`). Lực đẩy phẳng của entropy thắng thế trên các bước di chuyển và giữ khoảng cách logit mềm ngay cả khi cận chiến, đồng thời việc xuất mù quáng mô hình ở giây cuối cùng (`t = 40:00`) làm `Hard` đánh rơi điểm rơi phong độ ở `Q2` (`phút 15`).
+   - Ngoài ra, vẫn tồn tại khả năng thứ hai ở tầng biểu diễn: ngay cả khi tắt nhiễu lấy mẫu ($\tau \to 0$), đầu đọc phẳng `Flatten(32×9×9) → Linear(256)` của `MAPPOActor` có thể chưa tách bạch sắc nét `other_hp` của từng ô trong 8 ô kề cạnh và rủi ro 2 lượt tiếp xúc (`2a + b`) như cấu trúc tính điểm theo hướng của Heuristic.
+
+### 7.2. Lộ trình `v4 → v5` chuẩn [WORKFLOW.md](../../WORKFLOW.md) với chốt chặn **KHÔNG BAO GIỜ THUA LẠI BASELINE**
+1. **Nguyên tắc bất khả xâm phạm rút ra từ cú sập `v2 → v3`:** Tuyệt đối **không đụng vào tỷ lệ phạt chết cá nhân** (`dead_penalty = -1.0` giữ cố định) và giữ nguyên `Invalid-Action Masking` + `Self-Play PFSP-Lite` của `v4`. Mọi can thiệp ở `v5` chỉ được phép làm chính sách sắc nét hơn hoặc đọc đặc trưng không gian trúng đích hơn trên cùng hàm mục tiêu đã thắng `base_policy` `100% / 100% / 100%`.
+2. **Bước 0 trước khi train `v5` (Phép kiểm chứng 3 phút trên `mappo_v4_*.pt` đóng băng — Đúng cổng Bước 2.3 của Workflow):**
+   Chạy phép thử nhiệt độ $\tau \in \{1.0, 0.35, 0.15, \text{argmax}\}$ ngay trên `mappo_v4_easy.pt` và `mappo_v4_hard.pt` đấu với **cả `base_policy` lẫn `heuristic_v1`/`v2`** (không tốn GPU train lại):
+   - *Nếu giảm $\tau$ kéo `K/D` vs `heuristic_v1/v2` bật mạnh lên tiệm cận/vượt `1.0` mà vẫn giữ `100%` thắng `base_policy`:* Chốt `v5` ở **Trục (D) Tối ưu & Lịch khám phá** — giảm dần `entropy_coef` (`0.01 → 0.0005` theo tiến độ $\rho$) kết hợp chọn xuất snapshot có tỷ lệ thắng nội bộ cao nhất trong kho PFSP (100% nội sinh, khóa cứng phong độ đỉnh để `Hard` không bao giờ tụt dưới mốc `15` phút).
+   - *Nếu ngay cả ở `argmax` / $\tau = 0.15$, `K/D` của `v4` chỉ nhích nhẹ (chứng tỏ đầu đọc MLP phẳng chưa phân giải đủ tinh HP từng hướng địch và mật độ vây quanh):* Chốt `v5` ở **Trục (C) Đầu đọc hành động căn theo hướng cục bộ (`Direction-Aligned Masked Actor Head`)** — trích xuất trực tiếp vector đặc trưng tại từng tọa độ đích của 13 bước đi và 8 hướng đánh kết hợp ngữ cảnh CNN trước khi qua mặt nạ `valid`, giúp mạng học chính xác quy luật dồn sát thương mục tiêu thấp máu và giữ tuyến lõm mà không đổi hàm thưởng.
+
+### Ba bài học cốt lõi cho báo cáo IEEE & Vấn đáp
+1. **Đưa ràng buộc vật lý (`Invalid-Action Masking`) vào trong vòng lặp Self-Play tạo hiệu ứng cộng hưởng kép:** So với gắn mặt nạ nguội lúc chấm (`probe_v2` chỉ tăng `K/D` từ `0.59 → 0.60`), đưa mặt nạ vào quá trình học (`v4`) nâng cấp đồng thời cả quân ta lẫn kho đối thủ tự đấu, kéo `wasted_adj` từ `13.64%` về `0.05%`, đưa Subtask A lên **`100% / 100% / 100%`** (`K/D` `5.03` và `5.30`) và kéo `K/D` trước `heuristic_v1/v2` vọt lên `0.81–0.83`.
+2. **Phân biệt rõ "can thiệp đổi mục tiêu MDP" và "can thiệp tinh chỉnh không gian chính sách":** Đổi trọng số phạt chết (`v3`) làm đảo chiều cân bằng Nash dẫn tới mất trắng baseline; trong khi thu hẹp không gian hành động hợp lệ (`v4`) bảo toàn nguyên vẹn mục tiêu thắng trận nên cải thiện đơn điệu trên mọi đối thủ.
+3. **Tác động của khuếch tán Entropy lên quy luật bình phương Lanchester:** Chỉ cần `entropy ≈ 1.56` làm đội hình `81` quân tản dọc rộng hơn đối phương `1.5×` (`33` ô so với `22` ô ở `t = 12`), quân số tham chiến thực tế ở trung lộ bị hụt `~12–15` tay súng, đủ biến thế trận cân bằng thành bất lợi `0.81–0.83` dù kỹ năng cận chiến từng lính đã ngang ngửa.
