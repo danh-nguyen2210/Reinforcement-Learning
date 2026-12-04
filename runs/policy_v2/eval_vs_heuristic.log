@@ -1,0 +1,31 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+battle_zones 1.0.0 | torch 2.11.0+cpu | device cpu
+Paths: {'easy': '/kaggle/input/notebooks/minhviettran/a-policy-based-v2/mappo_v2_easy.pt', 'hard': '/kaggle/input/notebooks/minhviettran/a-policy-based-v2/mappo_v2_hard.pt', 'heur': '/kaggle/input/datasets/minhviettran/friend-heuristic-policy/heuristic_policy.pt', 'base': '/kaggle/input/models/kimanh2002/base-policy/pytorch/state3/1/base_policy_hard.pt'}
+PASS load_policy compatibility: mappo_v2_easy
+PASS load_policy compatibility: mappo_v2_hard
+PASS load_policy compatibility: heuristic_policy
+mappo_v2_easy_vs_heuristic_easy        [easy] win   0.0% | draw   0.0% | loss 100.0% | kill  46.7% | death  97.3% | K/D 0.48 | len 295 | S_B 0.049
+mappo_v2_hard_vs_heuristic_hard        [hard] win   0.0% | draw   0.0% | loss 100.0% | kill  52.4% | death  92.7% | K/D 0.57 | len 497 | S_B 0.060
+mappo_v2_easy_vs_heuristic_hard        [hard] win   0.0% | draw   0.0% | loss 100.0% | kill  49.2% | death  97.6% | K/D 0.50 | len 354 | S_B 0.052
+heuristic_red_vs_mappo_v2_hard_blue    [hard] win 100.0% | draw   0.0% | loss   0.0% | kill  92.5% | death  52.2% | K/D 1.77 | len 500 | S_B 0.940
+base_policy_vs_heuristic_hard          [hard] win   0.0% | draw   0.0% | loss 100.0% | kill  56.6% | death 100.0% | K/D 0.57 | len 49 | S_B 0.057
+Saved /kaggle/working/eval_vs_heuristic.json
+replay hard_vs_heuristic: {'red_alive': 9, 'blue_alive': 41, 'red_kills': 40, 'red_deaths': 72, 'blue_kills': 72, 'blue_deaths': 40, 'n_red': 81, 'n_blue': 81, 'frames': 500, 'winner': 'blue'}
+Saved /kaggle/working/replay_mappo_v2_hard_vs_heuristic.gif
+replay easy_vs_heuristic: {'red_alive': 0, 'blue_alive': 46, 'red_kills': 35, 'red_deaths': 81, 'blue_kills': 81, 'blue_deaths': 35, 'n_red': 81, 'n_blue': 81, 'frames': 56, 'winner': 'blue'}
+Saved /kaggle/working/replay_mappo_v2_easy_vs_heuristic.gif
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 12797 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 320516 bytes to __results__.html

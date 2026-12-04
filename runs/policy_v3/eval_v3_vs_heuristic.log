@@ -1,0 +1,32 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+battle_zones 1.0.0 | torch 2.11.0+cpu | device cpu
+Found checkpoints: {'v3_easy': '/kaggle/input/notebooks/minhviettran/a-policy-based-v3/mappo_v3_easy.pt', 'v3_hard': '/kaggle/input/notebooks/minhviettran/a-policy-based-v3/mappo_v3_hard.pt', 'v2_easy': '/kaggle/input/notebooks/minhviettran/a-policy-based-v2/mappo_v2_easy.pt', 'v2_hard': '/kaggle/input/notebooks/minhviettran/a-policy-based-v2/mappo_v2_hard.pt', 'heur': '/kaggle/input/datasets/minhviettran/friend-heuristic-policy/heuristic_policy.pt'}
+mappo_v3_easy_vs_heuristic_easy        [easy] win=  0.0% draw= 0.0% kill= 40.5% death=100.0% K/D=0.40 len= 41.0 S_B=0.040 | ent=1.109 adj=24.67% wasted_adj= 8.79% miss= 3.07% stay= 6.95%
+mappo_v3_hard_vs_heuristic_hard        [hard] win=  0.0% draw= 0.0% kill= 30.5% death=100.0% K/D=0.30 len= 48.2 S_B=0.030 | ent=1.441 adj=17.68% wasted_adj=26.58% miss= 1.50% stay= 4.63%
+mappo_v3_easy_vs_heuristic_hard        [hard] win=  0.0% draw= 0.0% kill= 37.9% death=100.0% K/D=0.38 len= 40.8 S_B=0.038 | ent=1.130 adj=24.19% wasted_adj= 8.61% miss= 3.41% stay= 6.49%
+heuristic_red_vs_mappo_v3_hard_blue    [hard] win=100.0% draw= 0.0% kill=100.0% death= 32.5% K/D=3.07 len= 45.5 S_B=0.967 | ent=0.043 adj=17.24% wasted_adj= 0.00% miss= 0.00% stay= 0.66%
+mappo_v3_hard_vs_mappo_v2_hard         [hard] win= 15.0% draw= 0.0% kill= 65.6% death= 97.3% K/D=0.67 len=220.9 S_B=0.188 | ent=1.945 adj= 5.22% wasted_adj=10.09% miss= 4.73% stay= 6.93%
+mappo_v2_hard_vs_mappo_v3_hard         [hard] win= 80.0% draw= 5.0% kill= 97.7% death= 72.7% K/D=1.34 len=256.1 S_B=0.785 | ent=1.391 adj= 5.57% wasted_adj= 5.63% miss=22.02% stay= 4.24%
+mappo_v3_easy_vs_mappo_v2_easy         [easy] win= 65.0% draw=10.0% kill= 86.5% death= 80.2% K/D=1.08 len=479.9 S_B=0.666 | ent=1.890 adj= 5.33% wasted_adj= 1.70% miss= 8.31% stay= 4.54%
+Saved /kaggle/working/eval_v3_vs_heuristic.json
+replay v3_hard_vs_heuristic: {'red_alive': 0, 'blue_alive': 59, 'red_kills': 22, 'red_deaths': 81, 'blue_kills': 81, 'blue_deaths': 22, 'n_red': 81, 'n_blue': 81, 'frames': 44, 'winner': 'blue'}
+Saved /kaggle/working/replay_mappo_v3_hard_vs_heuristic.gif
+replay v3_easy_vs_heuristic: {'red_alive': 0, 'blue_alive': 43, 'red_kills': 38, 'red_deaths': 81, 'blue_kills': 81, 'blue_deaths': 38, 'n_red': 81, 'n_blue': 81, 'frames': 40, 'winner': 'blue'}
+Saved /kaggle/working/replay_mappo_v3_easy_vs_heuristic.gif
+replay v3_hard_vs_v2_hard: {'red_alive': 0, 'blue_alive': 35, 'red_kills': 46, 'red_deaths': 81, 'blue_kills': 81, 'blue_deaths': 46, 'n_red': 81, 'n_blue': 81, 'frames': 143, 'winner': 'blue'}
+Saved /kaggle/working/replay_mappo_v3_hard_vs_v2_hard.gif
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 17654 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 343825 bytes to __results__.html

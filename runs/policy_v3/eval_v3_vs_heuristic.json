@@ -1,0 +1,278 @@
+{
+  "eval_seed": 20261216,
+  "rows": [
+    {
+      "matchup": "mappo_v3_easy_vs_heuristic_easy",
+      "red": "mappo_v3_easy",
+      "blue": "heuristic_policy",
+      "setting": "easy",
+      "episodes": 20,
+      "metrics": {
+        "setting": "easy",
+        "episodes": 20,
+        "win": 0.0,
+        "draw": 0.0,
+        "loss": 1.0,
+        "kill_pct": 40.49382716049383,
+        "death_pct": 100.0,
+        "kd_ratio": 0.4049382716049383,
+        "mean_len": 41.0,
+        "s_b": 0.04049382716049383,
+        "red_diag": {
+          "mean_entropy": 1.1094659797485344,
+          "atk_pct": 23.210132629329312,
+          "hit_pct": 22.49669998114275,
+          "adj_opp_pct": 24.665283801621722,
+          "miss_rate_pct": 3.0737982396750168,
+          "wasted_adj_turn_pct": 8.792048929663608,
+          "stay_pct": 6.945753975737004,
+          "wall_bump_pct": 0.008185650554577826
+        },
+        "blue_diag": {
+          "mean_entropy": 0.03626796954815562,
+          "atk_pct": 21.462291529621172,
+          "hit_pct": 21.462291529621172,
+          "adj_opp_pct": 21.462291529621172,
+          "miss_rate_pct": 0.0,
+          "wasted_adj_turn_pct": 0.0,
+          "stay_pct": 1.74902294625237,
+          "wall_bump_pct": 0.0
+        }
+      }
+    },
+    {
+      "matchup": "mappo_v3_hard_vs_heuristic_hard",
+      "red": "mappo_v3_hard",
+      "blue": "heuristic_policy",
+      "setting": "hard",
+      "episodes": 50,
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.0,
+        "draw": 0.0,
+        "loss": 1.0,
+        "kill_pct": 30.493827160493826,
+        "death_pct": 100.0,
+        "kd_ratio": 0.30493827160493825,
+        "mean_len": 48.18,
+        "s_b": 0.030493827160493824,
+        "red_diag": {
+          "mean_entropy": 1.4407187486591324,
+          "atk_pct": 13.18015608797686,
+          "hit_pct": 12.981862504320617,
+          "adj_opp_pct": 17.680874674816714,
+          "miss_rate_pct": 1.5044858523119393,
+          "wasted_adj_turn_pct": 26.57680831361251,
+          "stay_pct": 4.633520711673852,
+          "wall_bump_pct": 1.8481267286899674
+        },
+        "blue_diag": {
+          "mean_entropy": 0.04243697623069585,
+          "atk_pct": 16.615358303403454,
+          "hit_pct": 16.615358303403454,
+          "adj_opp_pct": 16.615358303403454,
+          "miss_rate_pct": 0.0,
+          "wasted_adj_turn_pct": 0.0,
+          "stay_pct": 1.560629382589362,
+          "wall_bump_pct": 0.0
+        }
+      }
+    },
+    {
+      "matchup": "mappo_v3_easy_vs_heuristic_hard",
+      "red": "mappo_v3_easy",
+      "blue": "heuristic_policy",
+      "setting": "hard",
+      "episodes": 50,
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.0,
+        "draw": 0.0,
+        "loss": 1.0,
+        "kill_pct": 37.876543209876544,
+        "death_pct": 100.0,
+        "kd_ratio": 0.37876543209876545,
+        "mean_len": 40.82,
+        "s_b": 0.03787654320987655,
+        "red_diag": {
+          "mean_entropy": 1.1296662138788358,
+          "atk_pct": 22.88590184432635,
+          "hit_pct": 22.10440762738356,
+          "adj_opp_pct": 24.187558612066272,
+          "miss_rate_pct": 3.4147407528820413,
+          "wasted_adj_turn_pct": 8.612489660876758,
+          "stay_pct": 6.493279149734292,
+          "wall_bump_pct": 0.032429627707873915
+        },
+        "blue_diag": {
+          "mean_entropy": 0.03591110416018012,
+          "atk_pct": 21.191625185241477,
+          "hit_pct": 21.191625185241477,
+          "adj_opp_pct": 21.191625185241477,
+          "miss_rate_pct": 0.0,
+          "wasted_adj_turn_pct": 0.0,
+          "stay_pct": 1.4279743131815936,
+          "wall_bump_pct": 0.0
+        }
+      }
+    },
+    {
+      "matchup": "heuristic_red_vs_mappo_v3_hard_blue",
+      "red": "heuristic_policy",
+      "blue": "mappo_v3_hard",
+      "setting": "hard",
+      "episodes": 20,
+      "metrics": {
+        "setting": "hard",
+        "episodes": 20,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 100.0,
+        "death_pct": 32.53086419753087,
+        "kd_ratio": 3.074003795066414,
+        "mean_len": 45.5,
+        "s_b": 0.967469135802469,
+        "red_diag": {
+          "mean_entropy": 0.04267413288402405,
+          "atk_pct": 17.23604465709729,
+          "hit_pct": 17.23604465709729,
+          "adj_opp_pct": 17.23604465709729,
+          "miss_rate_pct": 0.0,
+          "wasted_adj_turn_pct": 0.0,
+          "stay_pct": 0.6570972886762361,
+          "wall_bump_pct": 0.0
+        },
+        "blue_diag": {
+          "mean_entropy": 1.4521487992634834,
+          "atk_pct": 13.275682055472332,
+          "hit_pct": 13.0759453447728,
+          "adj_opp_pct": 17.726633074583503,
+          "miss_rate_pct": 1.5045306890066679,
+          "wasted_adj_turn_pct": 26.235595390524967,
+          "stay_pct": 4.650687729810704,
+          "wall_bump_pct": 1.8634353162867388
+        }
+      }
+    },
+    {
+      "matchup": "mappo_v3_hard_vs_mappo_v2_hard",
+      "red": "mappo_v3_hard",
+      "blue": "mappo_v2_hard",
+      "setting": "hard",
+      "episodes": 20,
+      "metrics": {
+        "setting": "hard",
+        "episodes": 20,
+        "win": 0.15,
+        "draw": 0.0,
+        "loss": 0.85,
+        "kill_pct": 65.55555555555556,
+        "death_pct": 97.28395061728395,
+        "kd_ratio": 0.6738578680203046,
+        "mean_len": 220.9,
+        "s_b": 0.1882716049382716,
+        "red_diag": {
+          "mean_entropy": 1.9447463370099356,
+          "atk_pct": 4.927882204256855,
+          "hit_pct": 4.694677927340568,
+          "adj_opp_pct": 5.221268230054766,
+          "miss_rate_pct": 4.732342764095257,
+          "wasted_adj_turn_pct": 10.085486504658535,
+          "stay_pct": 6.933940500310939,
+          "wall_bump_pct": 1.4685868017091313
+        },
+        "blue_diag": {
+          "mean_entropy": 1.3806405381775795,
+          "atk_pct": 6.930210723048442,
+          "hit_pct": 5.433713916224523,
+          "adj_opp_pct": 5.72424422260999,
+          "miss_rate_pct": 21.59381390593047,
+          "wasted_adj_turn_pct": 5.075435203094777,
+          "stay_pct": 4.401356989113971,
+          "wall_bump_pct": 0.5381972533381554
+        }
+      }
+    },
+    {
+      "matchup": "mappo_v2_hard_vs_mappo_v3_hard",
+      "red": "mappo_v2_hard",
+      "blue": "mappo_v3_hard",
+      "setting": "hard",
+      "episodes": 20,
+      "metrics": {
+        "setting": "hard",
+        "episodes": 20,
+        "win": 0.8,
+        "draw": 0.05,
+        "loss": 0.15,
+        "kill_pct": 97.71604938271605,
+        "death_pct": 72.65432098765432,
+        "kd_ratio": 1.3449447748513168,
+        "mean_len": 256.1,
+        "s_b": 0.7850617283950616,
+        "red_diag": {
+          "mean_entropy": 1.3913413606521718,
+          "atk_pct": 6.741702667709308,
+          "hit_pct": 5.257220505852039,
+          "adj_opp_pct": 5.5708675717136495,
+          "miss_rate_pct": 22.01939532230462,
+          "wasted_adj_turn_pct": 5.630129631050088,
+          "stay_pct": 4.236799261604728,
+          "wall_bump_pct": 0.6451494657355987
+        },
+        "blue_diag": {
+          "mean_entropy": 1.9383030367089336,
+          "atk_pct": 5.0292297520346665,
+          "hit_pct": 4.791396130922652,
+          "adj_opp_pct": 5.339364793964734,
+          "miss_rate_pct": 4.729026766291497,
+          "wasted_adj_turn_pct": 10.262806236080179,
+          "stay_pct": 7.082685236715803,
+          "wall_bump_pct": 1.2396197497721102
+        }
+      }
+    },
+    {
+      "matchup": "mappo_v3_easy_vs_mappo_v2_easy",
+      "red": "mappo_v3_easy",
+      "blue": "mappo_v2_easy",
+      "setting": "easy",
+      "episodes": 20,
+      "metrics": {
+        "setting": "easy",
+        "episodes": 20,
+        "win": 0.65,
+        "draw": 0.1,
+        "loss": 0.25,
+        "kill_pct": 86.54320987654322,
+        "death_pct": 80.24691358024691,
+        "kd_ratio": 1.0784615384615384,
+        "mean_len": 479.85,
+        "s_b": 0.6662962962962963,
+        "red_diag": {
+          "mean_entropy": 1.889983603867836,
+          "atk_pct": 5.7151369199831175,
+          "hit_pct": 5.240447876064451,
+          "adj_opp_pct": 5.330817547605452,
+          "miss_rate_pct": 8.305821025195483,
+          "wasted_adj_turn_pct": 1.695230998509687,
+          "stay_pct": 4.53586236003873,
+          "wall_bump_pct": 4.912973641941175
+        },
+        "blue_diag": {
+          "mean_entropy": 1.652739083343286,
+          "atk_pct": 6.743305761951493,
+          "hit_pct": 6.064004690108714,
+          "adj_opp_pct": 6.588455705236863,
+          "miss_rate_pct": 10.073710073710073,
+          "wasted_adj_turn_pct": 7.96015088499855,
+          "stay_pct": 4.221735085326842,
+          "wall_bump_pct": 0.7113376701470507
+        }
+      }
+    }
+  ]
+}

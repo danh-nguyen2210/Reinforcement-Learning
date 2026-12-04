@@ -99,6 +99,12 @@
 
 - Xem đủ cả 6 file GIF trong [runs/policy_v2/](../../runs/policy_v2/): [E→E vs Random](../../runs/policy_v2/mappo_v2_replay_easy_to_easy_vs_random.gif) · [H→H vs Random](../../runs/policy_v2/mappo_v2_replay_hard_to_hard_vs_random.gif) · [E→H vs Random](../../runs/policy_v2/mappo_v2_replay_easy_to_hard_vs_random.gif).
 
+- **Replay kiểm định ngoài phân phối với `heuristic_policy` (`EVAL_SEED = 2026_12_16`, [eval-policy-v2-vs-heuristic](https://www.kaggle.com/code/minhviettran/eval-policy-v2-vs-heuristic) · [JSON](../../runs/policy_v2/eval_vs_heuristic.json) · [Log](../../runs/policy_v2/eval_vs_heuristic.log)):**
+
+| `mappo_v2_easy` vs `heuristic_v1` (`easy`, `0–46`, `56` lượt) | `mappo_v2_hard` vs `heuristic_v1` (`hard`, `9–41`, `500` lượt) |
+| :---: | :---: |
+| ![v2 Easy vs Heuristic](../../runs/policy_v2/replay_mappo_v2_easy_vs_heuristic.gif) | ![v2 Hard vs Heuristic](../../runs/policy_v2/replay_mappo_v2_hard_vs_heuristic.gif) |
+
 ## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP`)
 
 - **Kết quả so với toàn bộ tiêu chí Phần A:**

@@ -1,0 +1,64 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Installing from: /tmp/battle_zones_source
+battle_zones 1.0.0 | torch 2.11.0+cpu | device cpu 
+Saved TorchScript v1: /kaggle/working/heuristic_policy_v1.pt
+Saved TorchScript v2: /kaggle/working/heuristic_policy_v2.pt
+PASS TorchScript + load_policy interface [v1]: batches=(1, 17, 81)
+PASS TorchScript + load_policy interface [v2]: batches=(1, 17, 81)
+Original heuristic_policy.pt: /kaggle/input/datasets/minhviettran/friend-heuristic-policy/heuristic_policy.pt
+Staff base_policy_hard.pt   : /kaggle/input/models/kimanh2002/base-policy/pytorch/state3/1/base_policy_hard.pt
+Single-delta check v1 vs v2: IR diff lines=0 | changed buffers={'risk': 0.7504119873046875}
+
+Key risk[a, b, k] comparison (v1 1-turn vs v2 2-turn contact horizon):
+  (a= 0, b= 0, k=5): v1=0.000 -> v2=0.000
+  (a= 1, b= 0, k=5): v1=0.000 -> v2=0.000
+  (a= 3, b= 0, k=5): v1=0.000 -> v2=0.016
+  (a= 3, b= 6, k=5): v1=0.037 -> v2=0.613
+  (a= 3, b= 8, k=5): v1=0.094 -> v2=0.788
+  (a= 1, b= 4, k=2): v1=0.156 -> v2=0.656
+  (a= 3, b= 8, k=2): v1=0.740 -> v2=0.994
+PASS: Attached original heuristic_policy.pt matches v1: {'orig_vs_v1_ir_diff_lines': 0, 'orig_vs_v1_max_buffer_diff': 0.0, 'orig_vs_v1_logit_max_abs_diff': 0.0, 'obs_checked': 256}
+=== 1. OFFICIAL KAGGLE DUEL: Heuristic v2 vs original_heuristic.pt (EVAL_SEED=20261216) ===
+
+[easy] (20 eps/side = 40 games)
+  v2 (Red)      vs v1 (Blue): [easy] win  30.0% | draw   5.0% | loss  65.0% | kill  91.5% | death  96.8% | K/D 0.95 | len 314 | S_B 0.355
+  v1 (Red)      vs v2 (Blue): [easy] win   5.0% | draw   5.0% | loss  90.0% | kill  84.3% | death  99.3% | K/D 0.85 | len 174 | S_B 0.145
+  -> COMBINED v2 (40 eps): win  60.0% | draw   5.0% | loss  35.0% | kill  95.4% | death  90.6% | K/D 1.05 | len 244 | S_B 0.605 | dN +3.9
+
+[hard] (50 eps/side = 100 games)
+  v2 (Red)      vs v1 (Blue): [hard] win  38.0% | draw   6.0% | loss  56.0% | kill  92.4% | death  95.4% | K/D 0.97 | len 268 | S_B 0.425
+  v1 (Red)      vs v2 (Blue): [hard] win   0.0% | draw   0.0% | loss 100.0% | kill  83.3% | death  99.7% | K/D 0.84 | len 90 | S_B 0.084
+  -> COMBINED v2 (100 eps): win  69.0% | draw   3.0% | loss  28.0% | kill  96.0% | death  89.3% | K/D 1.08 | len 179 | S_B 0.671 | dN +5.4
+
+=== 2. SELF-MIRROR & STANDARD BENCHMARKS FOR Heuristic v2 ===
+  v2 vs v2 (self): [easy] win  30.0% | draw   0.0% | loss  70.0% | kill  89.3% | death  96.9% | K/D 0.92 | len 314 | S_B 0.332
+  v2 vs random   : [easy] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death   0.0% | K/D 1620.00 | len 55 | S_B 1.000
+  v2 vs base     : [easy] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death  58.3% | K/D 1.71 | len 49 | S_B 0.942
+  v2 vs v2 (self): [hard] win  40.0% | draw   0.0% | loss  60.0% | kill  93.0% | death  95.2% | K/D 0.98 | len 268 | S_B 0.418
+  v2 vs random   : [hard] win 100.0% | draw   0.0% | loss   0.0% | kill  99.9% | death   0.0% | K/D 1619.00 | len 69 | S_B 1.000
+  v2 vs base     : [hard] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death  56.0% | K/D 1.78 | len 49 | S_B 0.944
+
+Saved results: /kaggle/working/heuristic_v2_duel_results.json
+[heuristic_v2] replay easy: v2 (Red) vs v1 (Blue) | red_alive=4, blue_alive=6, red_kills=75, red_deaths=77, blue_kills=77, blue_deaths=75, n_red=81, n_blue=81, frames=500, winner=blue
+Saved replay GIF: /kaggle/working/heuristic_v2_red_vs_v1_blue_easy.gif
+[heuristic_v2] replay easy: v1 (Red) vs v2 (Blue) | red_alive=0, blue_alive=12, red_kills=69, red_deaths=81, blue_kills=81, blue_deaths=69, n_red=81, n_blue=81, frames=38, winner=blue
+Saved replay GIF: /kaggle/working/heuristic_v1_red_vs_v2_blue_easy.gif
+[heuristic_v2] replay hard: v2 (Red) vs v1 (Blue) | red_alive=3, blue_alive=4, red_kills=77, red_deaths=78, blue_kills=78, blue_deaths=77, n_red=81, n_blue=81, frames=500, winner=blue
+Saved replay GIF: /kaggle/working/heuristic_v2_red_vs_v1_blue_hard.gif
+[heuristic_v2] replay hard: v1 (Red) vs v2 (Blue) | red_alive=3, blue_alive=15, red_kills=66, red_deaths=78, blue_kills=78, blue_deaths=66, n_red=81, n_blue=81, frames=500, winner=blue
+Saved replay GIF: /kaggle/working/heuristic_v1_red_vs_v2_blue_hard.gif
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 331345 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 511426 bytes to __results__.html

@@ -114,6 +114,14 @@
 
 - Xem đủ cả 6 file GIF trong [runs/policy_v4/](../../runs/policy_v4/): [E→E vs Random](../../runs/policy_v4/mappo_v4_replay_easy_to_easy_vs_random.gif) · [H→H vs Random](../../runs/policy_v4/mappo_v4_replay_hard_to_hard_vs_random.gif) · [E→H vs Random](../../runs/policy_v4/mappo_v4_replay_easy_to_hard_vs_random.gif).
 
+- **Replay kiểm định với cả 2 bản Heuristic (`heuristic_v1` cũ & `heuristic_v2` mới, `EVAL_SEED = 2026_12_16`, [eval-policy-v4-vs-heuristics](https://www.kaggle.com/code/minhviettran/eval-policy-v4-vs-heuristics) · [JSON](../../runs/policy_v4/eval_v4_vs_heuristics.json) · [Log](../../runs/policy_v4/eval_v4_vs_heuristics.log)):**
+
+| `mappo_v4_easy` vs `heuristic_v1` (`easy`, `7–25`, `500` lượt) | `mappo_v4_easy` vs `heuristic_v2` (`easy`, `7–26`, `500` lượt) |
+| :---: | :---: |
+| ![v4 Easy vs Heur v1](../../runs/policy_v4/replay_mappo_v4_easy_vs_heur_v1.gif) | ![v4 Easy vs Heur v2](../../runs/policy_v4/replay_mappo_v4_easy_vs_heur_v2.gif) |
+| **`mappo_v4_hard` vs `heuristic_v1`** (`hard`, `2–7`, `500` lượt — giằng co sát nút) | **`mappo_v4_hard` vs `heuristic_v2`** (`hard`, `0–16`, `475` lượt) |
+| ![v4 Hard vs Heur v1](../../runs/policy_v4/replay_mappo_v4_hard_vs_heur_v1.gif) | ![v4 Hard vs Heur v2](../../runs/policy_v4/replay_mappo_v4_hard_vs_heur_v2.gif) |
+
 ## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP`)
 
 - **Kết quả vượt toàn bộ tiêu chí `KEEP` ở Phần A:**

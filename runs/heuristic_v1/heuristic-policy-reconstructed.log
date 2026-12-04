@@ -1,0 +1,64 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Installing from: /tmp/battle_zones_source
+battle_zones 1.0.0 | torch 2.11.0+cpu | device cpu 
+Saved TorchScript policy: /kaggle/working/heuristic_policy_reconstructed.pt
+PASS TorchScript + load_policy interface: batches=(1, 17, 81)
+Original heuristic_policy.pt: /kaggle/input/datasets/minhviettran/friend-heuristic-policy/heuristic_policy.pt
+Staff base_policy_hard.pt   : /kaggle/input/models/kimanh2002/base-policy/pytorch/state3/1/base_policy_hard.pt
+Verification vs original heuristic_policy.pt:
+{
+  "ir_diff_lines": 0,
+  "scalar_exact": true,
+  "max_buffer_diff": 0.0,
+  "real_obs_count": 4096,
+  "logit_max_abs_diff": 0.0,
+  "logit_mean_abs_diff": 0.0,
+  "prob_max_abs_diff": 0.0,
+  "argmax_match": 1.0,
+  "near_tie_logit_max_diff": 0.0
+}
+PASS: Reconstructed module matches original heuristic_policy.pt!
+=== 1. OFFICIAL STOCHASTIC MIRROR DUEL (Reconstructed vs Original) ===
+  Reconstructed(Red) vs Original(Blue) : [easy] win   0.0% | draw   0.0% | loss 100.0% | kill  84.3% | death  99.1% | K/D 0.85 | len 127 | S_B 0.085
+  Original(Red)      vs Reconstructed(Blue): [easy] win   5.0% | draw   0.0% | loss  95.0% | kill  85.6% | death  99.6% | K/D 0.86 | len 81 | S_B 0.126
+  -> Side-averaged (40 eps, easy): Reconstructed  47.5% | Draw   0.0% | Original  52.5% | S_B(Rec) 0.480
+  Reconstructed(Red) vs Original(Blue) : [hard] win   2.0% | draw   2.0% | loss  96.0% | kill  84.5% | death  99.3% | K/D 0.85 | len 127 | S_B 0.109
+  Original(Red)      vs Reconstructed(Blue): [hard] win   4.0% | draw   4.0% | loss  92.0% | kill  85.6% | death  99.0% | K/D 0.86 | len 155 | S_B 0.135
+  -> Side-averaged (100 eps, hard): Reconstructed  47.0% | Draw   3.0% | Original  50.0% | S_B(Rec) 0.487
+
+=== 2. PAIRED-SEED EXACT SYMMETRY DUEL (Per-episode seed sync) ===
+  [easy] Identical swapped pairs=10/10 | Rec  40.0% | Draw  20.0% | Orig  40.0% | S_B(Rec) 0.5000
+  [hard] Identical swapped pairs=10/10 | Rec  50.0% | Draw   0.0% | Orig  50.0% | S_B(Rec) 0.5000
+
+=== 3. DETERMINISTIC (argmax) MIRROR DUEL ===
+  [easy argmax] Identical swapped pairs=10/10 | Rec  50.0% | Draw   0.0% | Orig  50.0% | S_B(Rec) 0.5000
+  [hard argmax] Identical swapped pairs=10/10 | Rec  45.0% | Draw  10.0% | Orig  45.0% | S_B(Rec) 0.5000
+
+=== 4. BENCHMARK VS RANDOM & BASE POLICY ===
+  vs random     : [easy] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death   0.0% | K/D 1620.00 | len 47 | S_B 1.000
+  vs base_policy: [easy] win 100.0% | draw   0.0% | loss   0.0% | kill  99.9% | death  56.1% | K/D 1.78 | len 71 | S_B 0.944
+  vs random     : [hard] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death   0.0% | K/D 1620.00 | len 67 | S_B 1.000
+  vs base_policy: [hard] win 100.0% | draw   0.0% | loss   0.0% | kill 100.0% | death  58.5% | K/D 1.71 | len 48 | S_B 0.941
+
+Saved results: /kaggle/working/heuristic_reconstruction_results.json
+[heuristic_reconstructed] replay easy: Reconstructed vs original_heuristic | red_alive=5, blue_alive=3, red_kills=78, red_deaths=76, blue_kills=76, blue_deaths=78, n_red=81, n_blue=81, frames=500, winner=red
+Saved replay GIF: /kaggle/working/heuristic_reconstructed_easy_vs_original_heuristic.gif
+[heuristic_reconstructed] replay hard: Reconstructed vs original_heuristic | red_alive=0, blue_alive=10, red_kills=71, red_deaths=81, blue_kills=81, blue_deaths=71, n_red=81, n_blue=81, frames=38, winner=blue
+Saved replay GIF: /kaggle/working/heuristic_reconstructed_hard_vs_original_heuristic.gif
+[heuristic_reconstructed] replay hard: Reconstructed vs base_policy | red_alive=33, blue_alive=0, red_kills=81, red_deaths=48, blue_kills=48, blue_deaths=81, n_red=81, n_blue=81, frames=48, winner=red
+Saved replay GIF: /kaggle/working/heuristic_reconstructed_hard_vs_base.gif
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 239531 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 518808 bytes to __results__.html

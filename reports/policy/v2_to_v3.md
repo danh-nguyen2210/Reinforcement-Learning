@@ -133,6 +133,12 @@ Nhóm chạy phép thử chẩn đoán trên chính checkpoint `mappo_v2_hard.pt
 
 - Xem đủ cả 6 file GIF trong [runs/policy_v3/](../../runs/policy_v3/): [E→E vs Random](../../runs/policy_v3/mappo_v3_replay_easy_to_easy_vs_random.gif) · [H→H vs Random](../../runs/policy_v3/mappo_v3_replay_hard_to_hard_vs_random.gif) · [E→H vs Random](../../runs/policy_v3/mappo_v3_replay_easy_to_hard_vs_random.gif).
 
+- **Replay kiểm định ngoài phân phối với `heuristic_policy` & Đối đầu `MAPPO v2` ([eval-policy-v3-vs-heuristic](https://www.kaggle.com/code/minhviettran/eval-policy-v3-vs-heuristic) · [JSON](../../runs/policy_v3/eval_v3_vs_heuristic.json) · [Log](../../runs/policy_v3/eval_v3_vs_heuristic.log)):**
+
+| `mappo_v3_easy` vs `heuristic_v1` (`easy`, `0–43`, `40` lượt) | `mappo_v3_hard` vs `heuristic_v1` (`hard`, `0–59`, `44` lượt — ép tường trái) | `mappo_v3_hard` vs `mappo_v2_hard` (`hard`, `0–35`, `143` lượt) |
+| :---: | :---: | :---: |
+| ![v3 Easy vs Heuristic](../../runs/policy_v3/replay_mappo_v3_easy_vs_heuristic.gif) | ![v3 Hard vs Heuristic](../../runs/policy_v3/replay_mappo_v3_hard_vs_heuristic.gif) | ![v3 Hard vs v2 Hard](../../runs/policy_v3/replay_mappo_v3_hard_vs_v2_hard.gif) |
+
 ## 6. Đối chiếu dự đoán & Chốt quyết định (`REVERT`)
 
 - **Kết quả so với dự đoán Phần A:**

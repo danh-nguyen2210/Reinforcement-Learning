@@ -1,0 +1,41 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+battle_zones 1.0.0 | torch 2.11.0+cpu | device cpu
+Found: {'v4_easy': '/kaggle/input/notebooks/minhviettran/a-policy-based-v4/mappo_v4_easy.pt', 'v4_hard': '/kaggle/input/notebooks/minhviettran/a-policy-based-v4/mappo_v4_hard.pt', 'v2_easy': '/kaggle/input/notebooks/minhviettran/a-policy-based-v2/mappo_v2_easy.pt', 'v2_hard': '/kaggle/input/notebooks/minhviettran/a-policy-based-v2/mappo_v2_hard.pt', 'heur_v1': '/kaggle/input/datasets/minhviettran/friend-heuristic-policy/heuristic_policy.pt', 'heur_v2': '/kaggle/input/notebooks/minhviettran/heuristic-policy-v2-duel/heuristic_policy_v2.pt'}
+v4_easy_vs_heur_v1_easy        [easy] win=  0.0% draw= 0.0% kill= 67.5% death= 92.7% K/D=0.73 len=500.0 S_B=0.075 | ent=1.523 adj=10.45% wasted_adj= 0.09% miss= 0.00% wall= 0.00%
+v4_hard_vs_heur_v1_hard        [hard] win=  2.0% draw= 2.0% kill= 77.8% death= 95.7% K/D=0.81 len=355.5 S_B=0.106 | ent=1.524 adj=13.47% wasted_adj= 0.02% miss= 0.00% wall= 0.00%
+v4_easy_vs_heur_v1_hard        [hard] win=  0.0% draw= 0.0% kill= 65.1% death= 91.7% K/D=0.71 len=500.0 S_B=0.073 | ent=1.577 adj= 9.35% wasted_adj= 0.01% miss= 0.00% wall= 0.00%
+heur_v1_vs_v4_hard_swapped     [hard] win=100.0% draw= 0.0% kill= 94.1% death= 79.7% K/D=1.18 len=438.0 S_B=0.914 | ent=0.020 adj= 6.12% wasted_adj= 0.00% miss= 0.00% wall= 0.00%
+v4_easy_vs_heur_v2_easy        [easy] win=  0.0% draw= 0.0% kill= 69.6% death= 91.9% K/D=0.76 len=500.0 S_B=0.078 | ent=1.567 adj= 9.78% wasted_adj= 0.06% miss= 0.00% wall= 0.00%
+v4_hard_vs_heur_v2_hard        [hard] win=  4.0% draw= 4.0% kill= 78.4% death= 94.2% K/D=0.83 len=406.6 S_B=0.132 | ent=1.599 adj=11.93% wasted_adj= 0.05% miss= 0.00% wall= 0.00%
+v4_easy_vs_heur_v2_hard        [hard] win=  0.0% draw= 0.0% kill= 68.4% death= 91.0% K/D=0.75 len=500.0 S_B=0.077 | ent=1.596 adj= 8.97% wasted_adj= 0.07% miss= 0.00% wall= 0.00%
+heur_v2_vs_v4_hard_swapped     [hard] win=100.0% draw= 0.0% kill= 94.8% death= 79.8% K/D=1.19 len=371.7 S_B=0.915 | ent=0.016 adj= 7.05% wasted_adj= 0.00% miss= 0.00% wall= 0.00%
+v2_easy_vs_heur_v2_easy_ref    [easy] win=  0.0% draw= 0.0% kill= 47.7% death= 97.3% K/D=0.49 len=386.4 S_B=0.050 | ent=1.394 adj=15.49% wasted_adj=17.31% miss= 3.97% wall= 0.37%
+v2_hard_vs_heur_v2_hard_ref    [hard] win=  0.0% draw= 0.0% kill= 57.1% death= 93.5% K/D=0.61 len=499.5 S_B=0.064 | ent=1.326 adj=10.05% wasted_adj=11.98% miss= 8.55% wall= 1.69%
+v4_hard_vs_v2_hard             [hard] win= 90.0% draw= 5.0% kill= 87.3% death= 69.0% K/D=1.27 len=486.6 S_B=0.858 | ent=1.949 adj= 3.63% wasted_adj= 0.30% miss= 0.00% wall= 0.00%
+v2_hard_vs_v4_hard             [hard] win=  5.0% draw= 5.0% kill= 70.4% death= 86.7% K/D=0.81 len=480.5 S_B=0.144 | ent=1.511 adj= 5.44% wasted_adj= 6.84% miss=18.75% wall= 1.96%
+v4_easy_vs_v2_easy             [easy] win=100.0% draw= 0.0% kill= 99.8% death= 55.8% K/D=1.79 len=168.9 S_B=0.944 | ent=1.401 adj= 6.71% wasted_adj= 0.01% miss= 0.00% wall= 0.00%
+v2_easy_vs_v4_easy             [easy] win=  0.0% draw= 0.0% kill= 52.1% death=100.0% K/D=0.52 len=114.9 S_B=0.052 | ent=1.199 adj= 8.31% wasted_adj= 7.32% miss= 4.55% wall= 0.66%
+Saved /kaggle/working/eval_v4_vs_heuristics.json
+replay v4_hard_vs_heur_v1: {'red_alive': 2, 'blue_alive': 7, 'red_kills': 74, 'red_deaths': 79, 'blue_kills': 79, 'blue_deaths': 74, 'n_red': 81, 'n_blue': 81, 'frames': 500, 'winner': 'blue'}
+Saved /kaggle/working/replay_mappo_v4_hard_vs_heur_v1.gif
+replay v4_hard_vs_heur_v2: {'red_alive': 0, 'blue_alive': 16, 'red_kills': 65, 'red_deaths': 81, 'blue_kills': 81, 'blue_deaths': 65, 'n_red': 81, 'n_blue': 81, 'frames': 475, 'winner': 'blue'}
+Saved /kaggle/working/replay_mappo_v4_hard_vs_heur_v2.gif
+replay v4_easy_vs_heur_v1: {'red_alive': 7, 'blue_alive': 25, 'red_kills': 56, 'red_deaths': 74, 'blue_kills': 74, 'blue_deaths': 56, 'n_red': 81, 'n_blue': 81, 'frames': 500, 'winner': 'blue'}
+Saved /kaggle/working/replay_mappo_v4_easy_vs_heur_v1.gif
+replay v4_easy_vs_heur_v2: {'red_alive': 7, 'blue_alive': 26, 'red_kills': 55, 'red_deaths': 74, 'blue_kills': 74, 'blue_deaths': 55, 'n_red': 81, 'n_blue': 81, 'frames': 500, 'winner': 'blue'}
+Saved /kaggle/working/replay_mappo_v4_easy_vs_heur_v2.gif
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 20671 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 349683 bytes to __results__.html
