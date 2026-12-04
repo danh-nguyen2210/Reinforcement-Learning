@@ -40,6 +40,9 @@ Verify all 4 gates before editing code:
 3. **Subtask A & B alignment + hard rules:** Never use `base_policy_hard.pt` or external `.pt` weights during training or checkpoint selection; preserve the <= 56-minute total budget (`EASY + HARD`); keep the TorchScript `load_policy()` inference contract `(N, 13, 13, 7) -> (N, 21)` using local obs only.
 4. **Falsifiable prediction:** State upfront which metric `X` must move in direction `Y` to mark `KEEP`, otherwise mark `REVERT`.
 
+### Step 3.5: Mandatory Pre-Train Theoretical Self-Audit
+Before touching any `.ipynb` file or launching Kaggle, load and execute [pre-train-theoretical-audit](../pre-train-theoretical-audit/SKILL.md) across all 5 Kill-Gates (C++ engine physics & action dominance, individual Nash reward-farming check, `90:7:3` gradient flow & gauge redundancy, `win20` Binomial variance / `tau=1.0` eval alignment, and baseline non-regression). Any candidate failing a gate MUST be **KILLED on paper** and documented in Part A's Step 3.5 audit table so zero GPU hours are wasted testing theoretically flawed changes.
+
 ### Step 4: Write Part A Report, Edit Notebook, and Export Clean Diff
 1. **Report Part A:** Copy [TEMPLATE.md](../../../reports/TEMPLATE.md) -> `reports/<branch>/v{k}_to_v{k+1}.md` and complete **PHẦN A** completely before running Kaggle.
 2. **Kaggle notebook:** `notebooks/<branch>/A_<branch>_based_v{k+1}.ipynb` derived directly from `v_k` (and remind the user to title it `a-<branch>-based-v{k+1}` on Kaggle).

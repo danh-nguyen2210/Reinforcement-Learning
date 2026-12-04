@@ -46,6 +46,13 @@
   - [ ] Chỉ sửa đúng 1 trục duy nhất, giữ nguyên 22 cells và contract TorchScript `load_policy()`.
   - [ ] Không dùng `base_policy_hard.pt` hay checkpoint ngoài lúc train; tổng thời gian ≤ 56 phút.
   - [ ] Giải quyết đồng thời yêu cầu trên Subtask A và Subtask B.
+- **Tự rà soát & Các phương án đã bác bỏ ngay trên lý thuyết (Bước 3.5 — xem [pre-train-theoretical-audit](../../.agents/skills/pre-train-theoretical-audit/SKILL.md)):**
+
+  | Ý tưởng nháp | Kill-Gate vi phạm | Bằng chứng lý thuyết / tính toán (`[G]`/`[M]`) | Quyết định |
+  | :--- | :--- | :--- | :--- |
+  | *(Phương án bị loại)* | Gate ... | ... | **KILLED** |
+  | *(Đòn bẩy cuối cùng)* | Đạt Gates 1–5 | ... | **KEPT** |
+
 - **Dự đoán kiểm chứng được (Falsifiable):**
   - *Tiêu chí `KEEP`:* ...
   - *Tiêu chí `REVERT`:* ...

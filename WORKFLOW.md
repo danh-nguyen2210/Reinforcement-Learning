@@ -53,6 +53,18 @@ Trước khi sửa code, giải pháp bắt buộc vượt qua **Cổng duyệt 
 
 ---
 
+### Bước 3.5 — Cổng Tự Rà Soát & Bác Bỏ Lý Thuyết Trước Khi Train (Chống Train Thừa)
+Trước khi mở notebook hay bấm Run Kaggle, bắt buộc chạy [pre-train-theoretical-audit](.agents/skills/pre-train-theoretical-audit/SKILL.md) qua đủ **5 Kill-Gates** để lọc bỏ ngay trên giấy mọi ý tưởng sai về bản chất:
+1. **C++ Engine Physics & Action Dominance:** Kiểm thứ tự thực thi (`GridWorld.cc` attack → starve → move, `is_blank_area`, `hp < 0.0`) và trace động TorchScript `(N, 13, 13, 7) -> (N, 21)`. Loại bỏ hoàn toàn hành động thừa bằng mask chuẩn xác thay vì hy vọng RL tự học.
+2. **Individual Nash & Reward-Farming Check:** Tính kỳ vọng thưởng cá nhân dưới thông số thưởng/phạt C++ thật; bác bỏ ngay mọi hệ số shaping tạo động cơ tự sát/farm lén.
+3. **Regime-Weighted Gradient Flow (`90:7:3`) & Degeneracy:** Kiểm tỷ lệ gradient đè lên layer dùng chung, tham số dư thừa triệt tiêu nhau qua `softmax` (như scalar `atk_base` khi move và attack đã tách tập), và chi phí compute thực.
+4. **Optimization Variance & Eval Alignment (`tau = 1.0`):** Kiểm độ khớp với lấy mẫu eval `Categorical(tau=1.0)` và sai số thống kê của checkpoint metric (vd `max(win20)` trong self-play 50% có Binomial 95% CI `±22%` — tự động bốc gai nhiễu).
+5. **Baseline Non-Regression Proof:** Chứng minh giữ nguyên các module đã kiểm chứng đạt chuẩn và cô lập đúng 1 delta tối thiểu.
+
+> **Bất kỳ ý tưởng nháp nào gãy ở Gate 1–5 phải bị `KILL` ngay trên giấy và ghi rõ vào bảng Bước 3.5 trong Phần A Report — tuyệt đối không train thử để "xem thử ra sao".**
+
+---
+
 ### Bước 4 — Viết Phần A Report, Code `v_{k+1}` & Xuất Diff trước khi chạy
 Mỗi lần chốt xong Bước 3, tạo đồng bộ **3 file** (chia rõ báo cáo vào `reports/policy/` hoặc `reports/value/`):
 1. **Điền xong PHẦN A của báo cáo:** Dùng [reports/TEMPLATE.md](reports/TEMPLATE.md) tạo `reports/<branch>/v{k}_to_v{k+1}.md` (ghi rõ hiện trạng `v_k`, phân tích lỗi `v_k` tìm $P^*$, kế hoạch 1 đòn bẩy và dự đoán trước khi chạy).
@@ -77,10 +89,11 @@ Mỗi lần chốt xong Bước 3, tạo đồng bộ **3 file** (chia rõ báo 
 
 ---
 
-## 3 Đèn Đỏ Phải Dừng Lại Ngay
+## 4 Đèn Đỏ Phải Dừng Lại Ngay
 1. **Chưa viết xong phân tích lỗi `v_k` & kế hoạch 1 đòn bẩy (Phần A)** mà đã sửa code bấm chạy `v_{k+1}` → Dấu hiệu làm mò, dễ gộp nhiều thứ.
 2. **Diff quá cồng kềnh (> 40–60 dòng code logic)** mà không phải là thay 1 module kiến trúc đơn nhất → Dấu hiệu đang nhồi ≥ 2 thay đổi cùng lúc.
 3. **Định thêm metric mới** chỉ để "vẽ cho đẹp" trong khi các metric sẵn có đã đủ kết luận nguyên nhân gốc.
+4. **Chưa qua 5 Kill-Gates ở Bước 3.5 hoặc có ý định "cứ train thử xem sao"** dù toán, C++ engine, tỷ lệ gradient hoặc phương sai thống kê đã chỉ ra lỗi → Dấu hiệu đốt GPU vô ích; phải `KILL` ngay trên lý thuyết trước khi tạo notebook.
 
 ---
 
