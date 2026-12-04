@@ -1,6 +1,6 @@
 # Báo cáo Lesson Learned: `MAPPO v2 → MAPPO v3 (Sửa dead_penalty: -1.0 → -4.0)`
 
-> **Trình tự 2 pha theo [WORKFLOW.md](../../WORKFLOW.md):** **Phần A** được viết hoàn chỉnh trước khi chạy `MAPPO v3` — tổng hợp hiện trạng `v2`, kết quả phép kiểm chứng phân tách hai giả thuyết trên checkpoint đóng băng, suy luận DFS tìm nút thắt gốc $P_2^*$ và chốt đúng **1 đòn bẩy duy nhất**. **Phần B** để trống chờ kết quả chạy thực tế từ Kaggle `a-policy-based-v3`.
+> **Trình tự 2 pha theo [WORKFLOW.md](../../WORKFLOW.md):** **Phần A** được viết hoàn chỉnh trước khi chạy `MAPPO v3` — tổng hợp hiện trạng `v2`, kết quả phép kiểm chứng phân tách hai giả thuyết trên checkpoint đóng băng, suy luận DFS tìm nút thắt gốc $P_2^*$ và chốt đúng **1 đòn bẩy duy nhất**. **Phần B** ghi nhận kết quả thực tế từ Kaggle `a-policy-based-v3` + kèo kiểm định `eval-policy-v3-vs-heuristic`, chốt **`REVERT`** (quay về nền `MAPPO v2`) và mổ xẻ nguyên nhân từ mã nguồn C++ `GridWorld.cc` / `Map.cc`.
 
 ---
 
@@ -11,7 +11,7 @@
 - **Phiên bản:** `MAPPO v2` (`mappo_v2`) → `MAPPO v3` (`mappo_v3`)
 - **1 Đòn bẩy duy nhất ở `v3`:** **Trục (A) Hàm thưởng** — đổi `dead_penalty = -1.0 → -4.0` *(giữ nguyên 100% kiến trúc mạng nhẹ, đối thủ Self-Play PFSP-Lite, tỷ lệ ngân sách 15p/40p và siêu tham số PPO của `v2`)*.
 - **Kaggle Notebook `v3`:** [A_policy_based_v3.ipynb](../../notebooks/policy/A_policy_based_v3.ipynb) · [minhviettran/a-policy-based-v3](https://www.kaggle.com/code/minhviettran/a-policy-based-v3) *(GPU T4)*
-- **Trạng thái:** `Đang chạy Kaggle`
+- **Trạng thái:** `Đã xong (REVERT — giữ MAPPO v2 làm nền cho v4)`
 
 ## 2. Hiện trạng của `MAPPO v2` *(từ độ đo sẵn có + bài chấm ngoài phân phối)*
 
@@ -88,24 +88,79 @@ Nhóm chạy phép thử chẩn đoán trên chính checkpoint `mappo_v2_hard.pt
 
 # PHẦN B — SAU KHI CHẠY XONG `MAPPO v3`: So sánh với `MAPPO v2` & Bài học
 
-*(Đang chạy `a-policy-based-v3` trên Kaggle GPU T4. Sau khi chạy xong mới kéo kết quả vào `runs/policy_v3/` và chấm kiểm định lại với `heuristic_policy.pt` rồi điền Phần B.)*
+*(Đã kéo toàn bộ kết quả thực tế từ [minhviettran/a-policy-based-v3](https://www.kaggle.com/code/minhviettran/a-policy-based-v3) vào [runs/policy_v3/](../../runs/policy_v3/) và chấm đối đầu ngoài phân phối tại [minhviettran/eval-policy-v3-vs-heuristic](https://www.kaggle.com/code/minhviettran/eval-policy-v3-vs-heuristic).)*
 
 ## 5. So sánh thực tế `MAPPO v3` vs `MAPPO v2`
 
+### 5.1. Hiệu suất & Động lực huấn luyện (~55 phút: `3305.6s` vs `3304.3s`)
+
+| Chỉ số huấn luyện | `MAPPO v2` (`dead_penalty = -1.0`) | `MAPPO v3` (`dead_penalty = -4.0`) | Chênh lệch |
+| :--- | :--- | :--- | :---: |
+| `Easy` (`15` phút) | `162,304 steps` (`181 steps/s`, `586` ván) | `135,680 steps` (`151 steps/s`, `433` ván) | `-16.4% steps`, ván kéo dài hơn |
+| `Hard` (`40` phút) | `430,336 steps` (`179 steps/s`, `2,013` ván) | `352,256 steps` (`147 steps/s`, `1,284` ván) | `-18.1% steps`, ít hơn `729` ván |
+| Nhịp giao tranh trên `Hard` | Duy trì `kill 81%–97%`, `ent` cuối `1.527` | Giữa & cuối pha sụt `kill20 = 19.4%–30.4%`, `len → 464`, `ent` bật ngược lên **`2.17–2.39`** | Dao động né giao tranh |
+
+### 5.2. Đánh giá chính thức Subtask A (`EVAL_SEED = 2026_12_16`, 240 ván) & Quy đổi $S_B$
+
 | Bài kiểm tra | Đối thủ | `MAPPO v2` *(Win / Kill / Death / K/D / Len / $S_B$)* | `MAPPO v3` *(Win / Kill / Death / K/D / Len / $S_B$)* | Chênh lệch |
 | :--- | :--- | :---: | :---: | :---: |
-| `easy_to_easy` | `random` | `100.0% / 100.0% / 0.1% / 1620.00 / 90.8 / 1.000` | | |
-| `easy_to_easy` | `base_policy` | `100.0% / 99.8% / 33.5% / 2.98 / 173.6 / 0.966` | | |
-| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.0% / 4050.00 / 58.3 / 1.000` | | |
-| `hard_to_hard` | `base_policy` | `100.0% / 94.0% / 48.8% / 1.92 / 391.1 / 0.945` | | |
-| `easy_to_hard` | `random` | `100.0% / 100.0% / 0.1% / 1012.50 / 100.8 / 1.000` | | |
-| `easy_to_hard` | `base_policy` | `94.0% / 98.6% / 38.0% / 2.60 / 177.4 / 0.921` | | |
-| `hard_to_hard` *(eval ngoài)* | `heuristic_policy` | `0.0% / 52.4% / 92.7% / 0.57 / 497.1 / 0.060` | | |
+| `easy_to_easy` | `random` | `100.0% / 100.0% / 0.1% / 1620.00 / 90.8 / 1.000` | `100.0% / 100.0% / 0.0% / 1620.00 / 67.7 / 1.000` | Giữ `100%` |
+| `easy_to_easy` | `base_policy` | **`100.0% / 99.8% / 33.5% / 2.98 / 173.6 / 0.966`** | `0.0% / 70.5% / 96.5% / 0.73 / 414.5 / 0.074` | **-100.0% Win, -0.892 $S_B$** |
+| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.0% / 4050.00 / 58.3 / 1.000` | `100.0% / 99.4% / 0.0% / 4027.00 / 270.7 / 0.999` | Chậm hơn `4.6×` (`271` lượt) |
+| `hard_to_hard` | `base_policy` | **`100.0% / 94.0% / 48.8% / 1.92 / 391.1 / 0.945`** | `34.0% / 72.6% / 81.9% / 0.89 / 372.7 / 0.363` | **-66.0% Win, -0.582 $S_B$** |
+| `easy_to_hard` | `random` | `100.0% / 100.0% / 0.1% / 1012.50 / 100.8 / 1.000` | `100.0% / 100.0% / 0.0% / 4049.00 / 69.2 / 1.000` | Giữ `100%` |
+| `easy_to_hard` | `base_policy` | **`94.0% / 98.6% / 38.0% / 2.60 / 177.4 / 0.921`** | `4.0% / 73.4% / 97.0% / 0.76 / 346.6 / 0.108` | **-90.0% Win, -0.813 $S_B$** |
 
-## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP` / `REVERT`)
-- **Kết quả so với dự đoán Phần A:** *(Chưa có — điền sau khi Kaggle chạy xong)*
-- **Chốt:** *(Chưa có — `KEEP` hoặc `REVERT`)*
+### 5.3. Kiểm định ngoài phân phối với `heuristic_policy.pt` & Đối đầu trực tiếp `v3` vs `v2`
 
-## 7. Vấn đề mới lộ ra ở `MAPPO v3` & Bài học gửi thầy
-- **Nút thắt tiếp theo ($P_3^*$) lộ ra từ `v3` *(đầu vào cho `v3 → v4`)*:** *(Điền sau khi có kết quả thực tế)*
-- **Bài học rút ra cho báo cáo IEEE:** *(Điền sau khi có kết quả thực tế)*
+| Kèo đấu (`Red` vs `Blue`, `EVAL_SEED = 2026_12_16`) | Map | Ván | Red Win % | Kill % | Death % | K/D | Mean Len | $S_B$ (Red) | `wasted_adj` (Red) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `mappo_v3_easy` vs `heuristic_policy` *(so `v2`: K/D `0.48`)* | `easy` | 20 | `0.0%` | `40.5%` | `100.0%` | `0.40` | `41.0` | `0.040` | `8.79%` |
+| `mappo_v3_hard` vs `heuristic_policy` *(so `v2`: K/D `0.57`)* | `hard` | 50 | `0.0%` | `30.5%` | `100.0%` | **`0.30`** | `48.2` | `0.030` | **`26.58%`** |
+| `mappo_v3_easy` vs `heuristic_policy` *(so `v2`: K/D `0.50`)* | `hard` | 50 | `0.0%` | `37.9%` | `100.0%` | `0.38` | `40.8` | `0.038` | `8.61%` |
+| `heuristic_policy` vs `mappo_v3_hard` *(đảo phe)* | `hard` | 20 | `100.0%` | `100.0%` | `32.5%` | `3.07` | `45.5` | `0.967` | `0.00%` |
+| `mappo_v3_hard` vs `mappo_v2_hard` *(trực tiếp)* | `hard` | 20 | `15.0%` | `65.6%` | `97.3%` | `0.67` | `220.9` | `0.188` | `10.09%` |
+| `mappo_v2_hard` vs `mappo_v3_hard` *(đảo phe, `5%` hòa)* | `hard` | 20 | **`80.0%`** | `97.7%` | `72.7%` | **`1.34`** | `256.1` | **`0.785`** | `5.63%` |
+| `mappo_v3_easy` vs `mappo_v2_easy` *(câu giờ `10%` hòa)* | `easy` | 20 | `65.0%` | `86.5%` | `80.2%` | `1.08` | `479.9` | `0.666` | `1.70%` |
+
+![Đường cong huấn luyện MAPPO v3](../../runs/policy_v3/mappo_v3_training_curves.png)
+
+### 5.4. Replay GIF trực quan (`EVAL_SEED = 2026_12_16`, xem đủ 6 trận trong `runs/policy_v3/`)
+
+| `easy_to_easy` vs `base_policy` (`1–24`, `500` lượt) | `hard_to_hard` vs `base_policy` (`0–30`, dồn ép sát tường trái) | `easy_to_hard` vs `base_policy` (`4–21`, `500` lượt) |
+| :---: | :---: | :---: |
+| ![E2E vs Base](../../runs/policy_v3/mappo_v3_replay_easy_to_easy_vs_base.gif) | ![H2H vs Base](../../runs/policy_v3/mappo_v3_replay_hard_to_hard_vs_base.gif) | ![E2H vs Base](../../runs/policy_v3/mappo_v3_replay_easy_to_hard_vs_base.gif) |
+
+- Xem đủ cả 6 file GIF trong [runs/policy_v3/](../../runs/policy_v3/): [E→E vs Random](../../runs/policy_v3/mappo_v3_replay_easy_to_easy_vs_random.gif) · [H→H vs Random](../../runs/policy_v3/mappo_v3_replay_hard_to_hard_vs_random.gif) · [E→H vs Random](../../runs/policy_v3/mappo_v3_replay_easy_to_hard_vs_random.gif).
+
+## 6. Đối chiếu dự đoán & Chốt quyết định (`REVERT`)
+
+- **Kết quả so với dự đoán Phần A:**
+  1. *Trước `base_policy`:* Trái ngược kỳ vọng giảm `death%`, tỷ lệ thắng sụt mạnh từ `100.0% / 100.0% / 94.0%` (`v2`) xuống **`0.0% / 34.0% / 4.0%`**, `death%` vọt lên `96.5% / 81.9% / 97.0%`, và `mean_len` trên `Easy` vọt từ `173.6 → 414.5` lượt do các quân sống sót chạy trốn ra góc phải trên câu giờ tới lượt `500`.
+  2. *Trước `heuristic_policy.pt` (eval-only):* `K/D` không tăng qua `0.59` mà **tụt gần một nửa trên `Hard` (`0.57 → 0.30`)** và giảm trên `Easy` (`0.48 → 0.40`), bị quét sạch `100.0%` chỉ trong `41–48` lượt.
+  3. *Đối đầu trực tiếp với `MAPPO v2`:* `mappo_v3_hard` thua áp đảo `mappo_v2_hard` ở cả hai chiều sân (`15.0%` thắng khi cầm Đỏ, `15.0%` thắng khi cầm Xanh).
+- **Chốt:** **`REVERT`** — bác bỏ đòn bẩy `dead_penalty = -4.0`, giữ **`MAPPO v2` (`dead_penalty = -1.0`)** làm nhánh chuẩn để phát triển **`MAPPO v4`** (đúng kỷ luật [WORKFLOW.md](../../WORKFLOW.md): không chồng thêm patch lên bản suy giảm).
+
+## 7. Giải phẫu nguyên nhân `v3` thất bại & Hướng đi tiếp theo từ nền `MAPPO v2` ($P_3^*$)
+
+### 7.1. Tại sao phép tính `+5.88 - 4.0 = +1.88 > 0` ở Phần A sai trên thực tế? *(Chuỗi DFS từ mã C++ Engine)*
+1. **Bằng chứng hành vi trên GIF & độ đo hành động:** Trên mọi GIF đối đầu (`base_policy`, `heuristic_policy`, `mappo_v2_hard`), ngay khi chạm mặt địch ở trung lộ, quân `MAPPO v3` **quay đầu rút chạy lùi thẳng về sát tường biên trái (`x = 1`)** hoặc dạt lên góc bản đồ. Đặc biệt trên `Hard` gặp `heuristic_policy`, tỷ lệ **`wasted_adj` vọt gấp đôi từ `13.64%` (`v2`) lên `26.58%` (`v3`)** — hơn `1/4` số lượt đang đứng sát cạnh địch, lính `v3` không dám đánh mà chọn bước lùi bỏ chạy. Do `GridWorld.cc` (`dòng 482–513`) xử lý **toàn bộ đòn đánh trước bước di chuyển**, quân chọn chạy khi đang kề địch vẫn lãnh đủ `-2.0 HP` sát thương mà mất trắng đòn đánh trả (`0` sát thương), dẫn tới cảnh bị truy sát ép chết sạch bên vách tường trong `48` lượt.
+2. **Cơ chế gốc trong mã C++ (`Map.cc:284`) & vòng lặp PPO (`r_step = rew_r.copy()`):**
+   Phép cộng `+5.88 - 4.0 = +1.88 > 0` ở Phần A là **kế toán theo tổng cả đội**, nhưng trong `Map.cc:284` và Cell 13 của notebook, phần thưởng đưa vào GAE là **thưởng cá nhân tách rời 100%** (không chia sẻ đồng đội):
+   - Cú đánh thứ `1..4` chỉ nhận `+0.18`, còn phần thưởng kết liễu **`+5.0` chỉ trao độc quyền cho đúng 1 lính tung đòn thứ 5 cuối cùng** (`OP_KILL`); ngược lại mức phạt **`-4.0` giáng trọn vẹn vào cá nhân người lính tiên phong hy sinh** (`OP_DIE`).
+   - Khi hai hàng quân giáp lá cà, người lính bước lên hàng đầu tiên hứng hỏa lực tập trung nên xác suất chết nhận `-4.0` rất cao, trong khi phần thưởng `+5.0` chủ yếu rơi vào đồng đội đứng hàng hai bắn bồi. Khi nâng `dead_penalty` lên `-4.0`, kỳ vọng lợi tức **cá nhân** của người bước lên tuyến đầu bị âm ($\mathbb{E}[G_i \mid \text{tiến lên}] < 0$), còn chạy trốn ra góc trống có lợi tức bằng `0.0` (`step_reward = 0.0`).
+   - Vì cả `81` quân dùng chung một mạng `MAPPOActor`, các trạng thái đứng đầu chiến tuyến bị cập nhật gradient rút lui (**Thế tiến thoái lưỡng nan của lính tiên phong**). Trong Self-Play trên `Hard`, cả hai phe cùng ngại lao vào (`kill20` sụt còn `19.4%–30.4%`, `mean_len → 464`), làm cạn tín hiệu thưởng khiến thành phần `+0.01 * entropy` đẩy `entropy` phình ngược lên `2.17–2.39` ngay đúng lúc xuất checkpoint cuối.
+
+### 7.2. Loại trừ các hướng vá sai & Chốt nút thắt $P_3^*$ cho `MAPPO v2 → MAPPO v4`
+Từ kết quả thực nghiệm của cả `v2` lẫn `v3`, ta loại trừ ngay hai lối mòn dễ sập bẫy trước khi sang `v4`:
+- *Loại trừ việc hạ nhẹ `dead_penalty` về `-2.5` / `-3.0`:* Chừng nào `+5.0` vẫn là thưởng last-hit cá nhân (`Map.cc:284`), mọi mức tăng phạt chết cá nhân đều đánh thuế trực tiếp lên lính mở giao tranh mà không dạy được kỹ năng chọn mục tiêu thấp máu hay giữ khối đội hình.
+- *Loại trừ việc trộn thưởng trung bình toàn đội (`team_spirit` chia 81 quân):* Với `81` quân và tầm nhìn cục bộ `13×13` không có tọa độ toàn cục, cộng thưởng trung bình toàn đội vừa làm nhiễu phương sai `1/81`, vừa thưởng dương oan cho nhóm ~`20` lính đi lạc lên góc phải trên (`x = 43, y = 3`) vì chúng sống lâu không chết và hưởng ké điểm hạ gục của đồng đội ở trung tâm.
+
+**$\rightarrow$ Nút thắt gốc kế tiếp ($P_3^*$) cần mở trên nền `MAPPO v2` cho `MAPPO v4` (Trục C — Kiến trúc đầu ra Actor): Khóa hành động bất khả thi theo vật lý (`Invalid-Action Masking`) trực tiếp trong `MAPPOActor.forward(obs)`.**
+- Số đo hành động chỉ ra `mappo_v2_hard` có `adj_opp = 5.57%` — tức trên **`94.43%` tổng số lượt**, toàn bộ `8/21` hành động tấn công đều nhắm vào ô trống không có địch. Do chưa khóa các logit bất khả thi này trong lúc học, `entropy_coef = 0.01` liên tục bơm xác suất vào `8` ô đánh khí (`miss_rate` của `v2` lên tới `8.59%–22.02%`), khiến lính đang hành quân tự khựng lại chém gió làm rách đội hình thành nhiều lớp rời rạc, đồng thời làm loãng gradient học dồn sát thương vào địch thấp máu khi cận chiến (so với `miss_rate = 0.00%`, `wall_bump = 0.00%` của `heuristic_policy.pt`).
+- Đưa mặt nạ hợp lệ tính trực tiếp từ kênh tường `obs[..., 0]` và kênh địch kề cạnh `obs[..., 3]` vào thẳng `MAPPOActor.forward(obs)` (trên nền `MAPPO v2`, giữ nguyên `dead_penalty = -1.0` và Self-Play PFSP-Lite) chỉ tốn ~15 dòng trong 1 class, giữ tốc độ `~180 steps/s`, tự đóng gói gọn vào `.pt` TorchScript và đảm bảo `0.00%` đánh trượt / đâm tường ngay cả khi trình chấm của thầy lấy mẫu `Categorical(logits).sample()`.
+
+### Ba bài học cốt lõi cho báo cáo IEEE & Vấn đáp
+1. **Khác biệt sống còn giữa Hàm thưởng Đội và Động cơ Cá nhân trong MARL dùng chung tham số:** Một tỷ lệ thưởng–phạt hợp lý ở cấp toàn đội (`+5.88` giết vs `-4.0` chết `> 0`) vẫn tạo ra cân bằng rút lui thụ động ở cấp cá nhân khi phần thưởng kết liễu chỉ trao cho người tung đòn cuối còn hình phạt chết dồn hết cho lính tiên phong.
+2. **Giá trị của kỷ luật Single-Delta + `REVERT`:** Nhờ chỉ đổi đúng 1 số (`dead_penalty: -1.0 → -4.0`) trên nền `v2`, nhóm lập tức cô lập được nguyên nhân suy giảm (`100% → 0%/34%/4%`), chứng minh thực nghiệm giả thuyết sai chỉ sau 1 lần chạy và quay về nền `MAPPO v2` sạch sẽ thay vì mò mẫm sửa chồng nhiều thứ.
+3. **Kết hợp độ đo vĩ mô + giải phẫu hành động vi mô (`wasted_adj`, `miss_rate`):** Nhìn riêng `win%` chỉ biết `v3` yếu hơn `v2`, nhưng đo tỷ lệ bỏ lỡ đòn đánh khi đứng sát địch (`13.64% → 26.58%`) kết hợp thứ tự ưu tiên đánh trước – đi sau của engine C++ đã giải thích trọn vẹn hiện tượng quân `v3` tự lùi về tường chịu trận và chỉ thẳng sang đòn bẩy `Invalid-Action Masking` cho `v4`.

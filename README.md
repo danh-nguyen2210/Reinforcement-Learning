@@ -4,15 +4,15 @@ Repo này để cả team xem nhanh code hiện tại, phần sửa giữa các 
 
 ## Hiện tại đang ở đâu & cần làm gì?
 
-- **Nhánh Policy-Based (MAPPO):** đã xong **`policy-v2`** (`100.0% / 100.0% / 94.0%` vs `base_policy`), nhưng phép kiểm định ngoài phân phối với `heuristic_policy.pt` (eval-only) + phép thử phân tách cho thấy lỗi gốc là lệch thưởng `6:1` (`dead_penalty=-1.0`). Đã đẩy **`policy-v3`** (chỉ đổi đúng 1 dòng `dead_penalty=-4.0`) lên Kaggle GPU T4 — đợi chạy xong để điền Phần B cho [reports/policy/v2_to_v3.md](reports/policy/v2_to_v3.md).
+- **Nhánh Policy-Based (MAPPO):** đã xong **`policy-v3` (`REVERT`)** — việc tăng `dead_penalty=-1.0 → -4.0` trên thưởng cá nhân last-hit làm lính tiên phong sợ chết rút lùi về sát tường (`wasted_adj` vọt `13.6% → 26.6%`), khiến kết quả vs `base_policy` sụt từ `100.0% / 100.0% / 94.0%` (`v2`) xuống `0.0% / 34.0% / 4.0%` và vs `heuristic_policy` tụt `K/D` từ `0.57 → 0.30` ([reports/policy/v2_to_v3.md](reports/policy/v2_to_v3.md)). Nhóm chốt giữ **`policy-v2` (`KEEP`)** làm nền để lên **`policy-v4`** (dự kiến chỉ thêm khóa hành động bất khả thi trực tiếp trong `MAPPOActor` để triệt tiêu `8.6%–22.0%` đòn đánh trượt và giữ khối hành quân).
 - **Nhánh Value-Based (VDN → QMIX):** đã xong **`value-v3` (`KEEP`)** — thắng `base_policy` **`86.0%`** ở `H→H` (`K/D 1.44`, $S_B = 0.817$) và **`40.0%`** ở `E→H` (`E→E` `0.0%`, kill `32.2%`), xóa sạch cảnh hậu tuyến `Hard` đứng im (`H→H` vs `Random` chỉ `68.4` lượt). Đối chứng với `MAPPO v2` chỉ ra nút thắt tiếp theo cho **`value-v4`** là nâng **`VDN → QMIX`** (chỉ thay bộ trộn đọc trạng thái toàn cục thu gọn `(9, 9, 7)` giữ nguyên tốc độ cao).
-- **Đang chạy/chờ trên Kaggle:** `policy-v3` ([minhviettran/a-policy-based-v3](https://www.kaggle.com/code/minhviettran/a-policy-based-v3) · [Diff v2→v3](diffs/policy_v2_to_v3.diff.md) · [Report Phần A](reports/policy/v2_to_v3.md)).
+- **Đang chạy/chờ trên Kaggle:** hiện không có bản nào đang treo — cả hai nhánh đều đang chốt thiết kế 1 đòn bẩy cho `v4`.
 
 ## Vào repo này thì dùng sao?
 
 - **Xem code hiện tại:** bấm chữ `Code` ở bảng dưới (file nằm trong `notebooks/policy/` và `notebooks/value/`).
 - **Xem bản mới sửa gì so với bản cũ:** bấm chữ `Diff` để đọc gọn trong lúc chờ Kaggle chạy 60 phút.
-- **Xem lý do sửa và bài học gửi thầy:** chia làm 2 thư mục `reports/policy/` và `reports/value/` (đã có [Baseline → MAPPO v1](reports/policy/baseline_to_v1.md), [MAPPO v1 → v2](reports/policy/v1_to_v2.md), Phần A của [MAPPO v2 → v3](reports/policy/v2_to_v3.md), [Baseline → VDN v1](reports/value/baseline_to_v1.md), [VDN v1 → v2](reports/value/v1_to_v2.md) và [VDN v2 → v3](reports/value/v2_to_v3.md); từ nay bản nào cũng viết phần phân tích lỗi trước khi chạy rồi mới so sánh kết quả).
+- **Xem lý do sửa và bài học gửi thầy:** chia làm 2 thư mục `reports/policy/` và `reports/value/` (đã có [Baseline → MAPPO v1](reports/policy/baseline_to_v1.md), [MAPPO v1 → v2](reports/policy/v1_to_v2.md), [MAPPO v2 → v3](reports/policy/v2_to_v3.md), [Baseline → VDN v1](reports/value/baseline_to_v1.md), [VDN v1 → v2](reports/value/v1_to_v2.md) và [VDN v2 → v3](reports/value/v2_to_v3.md); từ nay bản nào cũng viết phần phân tích lỗi trước khi chạy rồi mới so sánh kết quả).
 - **Quy tắc chung khi chạy bản mới:** trước khi bấm `Save & Run All`, đặt đúng tên notebook `a-policy-based-v{k}` hoặc `a-value-based-v{k}` (đừng để tên mặc định kiểu `notebookff4c6cad9b`); không đẩy `.pt` hay `.zip` lên GitHub (cứ giữ ở Kaggle Output rồi gắn link; chỉ đẩy các GIF replay nhẹ trong `runs/` để cả team xem); và **mỗi bản chỉ sửa đúng 1 thứ** (chi tiết xem [WORKFLOW.md](WORKFLOW.md)).
 
 ## Bảng theo dõi các bản
@@ -23,7 +23,8 @@ Repo này để cả team xem nhanh code hiện tại, phần sửa giữa các 
 | :--- | :---: | :--- | :--- | :--- |
 | **policy-v1** | Đã xong | Khung MAPPO CNN cơ bản, train với `random`, `dead=-1.0` | `0.0%` / `14.0%` / `0.0%` | [Code](notebooks/policy/A_policy_based_v1.ipynb) · [Diff gốc→v1](diffs/policy_baseline_to_v1.diff.md) · [Report](reports/policy/baseline_to_v1.md) · [Log](runs/policy_v1/run.log) · [Curves](runs/policy_v1/mappo_v1_training_curves.png) · [6 GIFs](runs/policy_v1/) · `a-policy-based-ver1-1` *(dán link)* |
 | **policy-v2** | Đã xong (`KEEP`) | Chỉ đổi đối thủ sang Self-Play PFSP-Lite *(giữ nguyên mạng & thưởng v1)* | **`100.0%`** *(K/D 2.98)* / **`100.0%`** *(K/D 1.92)* / **`94.0%`** *(K/D 2.60)* | [Code](notebooks/policy/A_policy_based_v2.ipynb) · [Diff v1→v2](diffs/policy_v1_to_v2.diff.md) · [Report](reports/policy/v1_to_v2.md) · [Log](runs/policy_v2/run.log) · [Curves](runs/policy_v2/mappo_v2_training_curves.png) · [6 GIFs](runs/policy_v2/) · [Kaggle T4](https://www.kaggle.com/code/minhviettran/a-policy-based-v2) |
-| **policy-v3** | Đang chạy Kaggle | Chỉ đổi `dead_penalty=-1.0 → -4.0` *(giữ nguyên mạng & Self-Play v2)* | *(đang chạy...)* | [Code](notebooks/policy/A_policy_based_v3.ipynb) · [Diff v2→v3](diffs/policy_v2_to_v3.diff.md) · [Report Phần A](reports/policy/v2_to_v3.md) · [Kaggle T4](https://www.kaggle.com/code/minhviettran/a-policy-based-v3) |
+| **policy-v3** | Đã xong (`REVERT`) | Chỉ đổi `dead_penalty=-1.0 → -4.0` *(giữ nguyên mạng & Self-Play v2)* | `0.0%` *(K/D 0.73)* / `34.0%` *(K/D 0.89)* / `4.0%` *(K/D 0.76)* | [Code](notebooks/policy/A_policy_based_v3.ipynb) · [Diff v2→v3](diffs/policy_v2_to_v3.diff.md) · [Report](reports/policy/v2_to_v3.md) · [Log](runs/policy_v3/run.log) · [Curves](runs/policy_v3/mappo_v3_training_curves.png) · [6 GIFs](runs/policy_v3/) · [Kaggle T4](https://www.kaggle.com/code/minhviettran/a-policy-based-v3) · [Eval Heuristic](https://www.kaggle.com/code/minhviettran/eval-policy-v3-vs-heuristic) |
+| **policy-v4** | Sắp làm | Dự kiến: từ nền `policy-v2`, chỉ thêm `Invalid-Action Masking` trong `MAPPOActor` *(chờ chốt)* | *(chưa chạy)* | `a-policy-based-v4` |
 
 ### Value-Based (`VDN → QMIX`)
 
@@ -34,7 +35,7 @@ Repo này để cả team xem nhanh code hiện tại, phần sửa giữa các 
 | **value-v3** | Đã xong (`KEEP`) | Chỉ đổi đối thủ sang Self-Play PFSP-Lite *(giữ nguyên mạng, VDN+Aux-IQL & thưởng v2)* | `0.0%` *(kill 32.2%)* / **`86.0%`** *(K/D 1.44)* / **`40.0%`** *(K/D 0.74)* | [Code](notebooks/value/A_value_based_v3.ipynb) · [Diff v2→v3](diffs/value_v2_to_v3.diff.md) · [Report](reports/value/v2_to_v3.md) · [Log](runs/value_v3/run.log) · [Curves](runs/value_v3/vdn_v3_training_curves.png) · [6 GIFs](runs/value_v3/) · [Kaggle T4](https://www.kaggle.com/code/minhviettran/a-value-based-v3) |
 | **value-v4** | Sắp làm | Dự kiến: chỉ nâng bộ trộn `VDN → QMIX` đọc trạng thái toàn cục `(9,9,7)` *(chờ chốt)* | *(chưa chạy)* | `a-value-based-v4` |
 
-*(Ghi chú: các bản đã chạy (`policy-v1`, `policy-v2`, `value-v1`, `value-v2`, `value-v3`) đều thắng `random` 100% ở cả 3 bài `E→E`, `H→H`, `E→H`; số chi tiết hơn xem trong `results_A.json` của từng thư mục trong `runs/`.)*
+*(Ghi chú: tất cả các bản đã chạy (`policy-v1..v3`, `value-v1..v3`) đều thắng `random` 100% ở cả 3 bài `E→E`, `H→H`, `E→H`; số chi tiết hơn xem trong `results_A.json` của từng thư mục trong `runs/`.)*
 
 ## Lệnh cập nhật khi có bản mới
 
