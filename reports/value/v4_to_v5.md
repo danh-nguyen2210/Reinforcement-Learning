@@ -11,7 +11,7 @@
 - **Phiên bản:** `QMIX v4` (`qmix_v4`) → `QMIX v5` (`qmix_v5`)
 - **1 Đòn bẩy duy nhất ở `v5`:** **Trục (D) Tối ưu hóa / Chân trời mục tiêu TD** — mở chân trời hoàn trả từ **`n_step = 1` sang `n_step = 3`** trong `Uint8RingBuffer.sample_nstep` *(giữ nguyên 100% mạng `AgentQ`, mạng trộn `QMIXMixer` đọc trạng thái toàn cục `(9, 9, 7)`, hệ số `aux_iql_coef = 0.2`, đối thủ `Self-Play PFSP-Lite`, tham số thưởng `dead=-1.0` và mọi siêu tham số khác của `v4`)*.
 - **Kaggle Notebook `v5`:** [A_value_based_v5.ipynb](../../notebooks/value/A_value_based_v5.ipynb) · [minhviettran/a-value-based-v5](https://www.kaggle.com/code/minhviettran/a-value-based-v5) *(GPU T4)*
-- **Trạng thái:** `Đang chạy Kaggle`
+- **Trạng thái:** `REVERT` *(bác bỏ `n_step = 3`, giữ nền chuẩn `QMIX v4` (`KEEP`) để nhánh sang `QMIX v6`)*
 
 ## 2. Hiện trạng của `QMIX v4` *(từ độ đo sẵn có — không thêm metric mới)*
 
@@ -67,25 +67,68 @@
 
 ---
 
-# PHẦN B — SAU KHI CHẠY XONG `QMIX v5`: So sánh với `QMIX v4` & Bài học
+# PHẦN B — SAU KHI CHẠY XONG `QMIX v5`: So sánh với `QMIX v4` & Bài học từ kết quả `REVERT`
 
-*(Đang chờ chạy `a-value-based-v5` trên Kaggle. Sau khi có kết quả mới lưu log nhẹ vào `runs/value_v5/` và điền Phần B.)*
+*(Đã kéo toàn bộ kết quả thực tế từ [minhviettran/a-value-based-v5](https://www.kaggle.com/code/minhviettran/a-value-based-v5) vào [runs/value_v5/](../../runs/value_v5/).)*
 
-## 5. So sánh thực tế `QMIX v5` vs `QMIX v4`
+## 5. So sánh thực tế `QMIX v5` (`n_step = 3`) vs `QMIX v4` (`n_step = 1`, `KEEP`)
+
+### 5.1. Hiệu suất huấn luyện trong ngân sách ~55 phút (`3303.1s` vs `3301.7s`)
+
+| Chỉ số huấn luyện | `QMIX v4` (`n_step = 1`, `KEEP`) | `QMIX v5` (`n_step = 3`, `REVERT`) | Chênh lệch |
+| :--- | :--- | :--- | :---: |
+| `Easy` (`15` phút) | `121,488 steps` (`135 sps`, `463` ván, `loss` cuối `0.0106`) | `125,960 steps` (`140 sps`, `586` ván, **`loss` cuối `0.0427`**) | Loss cuối cao gấp **`4.0×`**, trôi Q |
+| `Hard` (`40` phút) | `315,920 steps` (`132 sps`, `1,477` ván, `loss` cuối `0.0200`) | `329,024 steps` (`137 sps`, `1,370` ván, **`loss` cuối `0.0435–0.070`**) | Loss cuối phình gấp **`2.2×–3.5×`** |
+| Hành vi cận chiến (`ADJ_ENEMY`) trên `Hard` | `hit = 43.3%`, `retreatW = 22.3%`, `AIR_ATK = 1.7%` | **`hit = 75.2%` (`+31.9%`), `retreatW = 9.2%`, `AIR_ATK = 5.0%`** | Xóa nhát đòn nhưng nổ đánh gió `3×` |
+| Trung bình 3 bài vs `base_policy` | **Mean Win `78.0%`** · **Mean $S_B = 0.754$** | `Mean Win 22.3%` · `Mean` $S_B = 0.263$ | **Tụt `-55.7%` Win $\rightarrow$ `REVERT`** |
+
+### 5.2. Đánh giá chính thức Subtask A (`EVAL_SEED = 2026_12_16`, 240 ván) & Quy đổi $S_B$
 
 | Bài kiểm tra | Đối thủ | `QMIX v4` *(Win / Kill / Death / K/D / Len / $S_B$)* | `QMIX v5` *(Win / Kill / Death / K/D / Len / $S_B$)* | Chênh lệch |
 | :--- | :--- | :---: | :---: | :---: |
-| `easy_to_easy` | `random` | `100.0% / 99.6% / 0.0% / 1613.00 / 312.5 / 1.000` | | |
-| `easy_to_easy` | `base_policy` | `100.0% / 98.6% / 47.8% / 2.06 / 178.2 / 0.951` | | |
-| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.1% / 810.00 / 56.0 / 1.000` | | |
-| `hard_to_hard` | `base_policy` | `46.0% / 68.6% / 69.6% / 0.99 / 428.6 / 0.467` | | |
-| `easy_to_hard` | `random` | `100.0% / 98.9% / 0.0% / 4007.00 / 325.9 / 0.999` | | |
-| `easy_to_hard` | `base_policy` | `88.0% / 92.8% / 51.9% / 1.79 / 323.3 / 0.845` | | |
+| `easy_to_easy` | `random` | `100.0% / 99.6% / 0.0% / 1613.00 / 312.5 / 1.000` | `100.0% / 100.0% / 0.1% / 810.00 / 105.1 / 1.000` | Nhanh hơn `3.0×` trước `Random` |
+| `easy_to_easy` | `base_policy` | **`100.0% / 98.6% / 47.8% / 2.06 / 178.2 / 0.951`** | `5.0% / 61.7% / 95.6% / 0.65 / 450.4 / 0.106` | **Sập `-95.0%` Win trên `Easy`** |
+| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.1% / 810.00 / 56.0 / 1.000` | `100.0% / 100.0% / 0.0% / 4050.00 / 47.8 / 1.000` | Dọn `Random` kỷ lục `47.8` lượt |
+| `hard_to_hard` | `base_policy` | `46.0% / 68.6% / 69.6% / 0.99 / 428.6 / 0.467` | `46.0% (2% hòa) /` **`87.1%`** `/ 83.8% / 1.04 / 328.9 / 0.479` | **Kill `+18.5%`**, nhưng chết cũng tăng `+14.2%` |
+| `easy_to_hard` | `random` | `100.0% / 98.9% / 0.0% / 4007.00 / 325.9 / 0.999` | `100.0% / 99.7% / 0.1% / 1009.75 / 190.6 / 1.000` | Giữ `100.0%` thắng |
+| `easy_to_hard` | `base_policy` | **`88.0% / 92.8% / 51.9% / 1.79 / 323.3 / 0.845`** | `16.0% / 62.7% / 88.6% / 0.71 / 458.0 / 0.202` | **Sập `-72.0%` Win zero-shot** |
 
-## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP` / `REVERT`)
-- **Kết quả so với dự đoán Phần A:** *(Chưa có — điền sau khi Kaggle chạy xong)*
-- **Chốt:** *(Chưa có — `KEEP` hoặc `REVERT`)*
+![Đường cong huấn luyện QMIX v5](../../runs/value_v5/qmix_v5_training_curves.png)
 
-## 7. Vấn đề mới lộ ra ở `QMIX v5` & Bài học gửi thầy
-- **Nút thắt tiếp theo ($P_5^*$) lộ ra từ `v5` *(đầu vào cho `v5 → v6` nếu cần)*:** *(Điền sau khi đọc log & `results_A.json` của `v5`)*
-- **Bài học cốt lõi cho báo cáo IEEE:** *(Điền sau khi có kết quả thực tế)*
+### 5.3. Replay GIF trực quan (`EVAL_SEED = 2026_12_16`, xem đủ 6 trận trong `runs/value_v5/`)
+
+| `easy_to_easy` vs `base_policy` (`39–79`, lượt `500`) | `hard_to_hard` vs `base_policy` (`62–81`, lượt `358`) | `easy_to_hard` vs `base_policy` (`57–74`, lượt `500`) |
+| :---: | :---: | :---: |
+| ![E2E vs Base](../../runs/value_v5/qmix_v5_replay_easy_to_easy_vs_base.gif) | ![H2H vs Base](../../runs/value_v5/qmix_v5_replay_hard_to_hard_vs_base.gif) | ![E2H vs Base](../../runs/value_v5/qmix_v5_replay_easy_to_hard_vs_base.gif) |
+
+- Xem đủ cả 6 file GIF trong [runs/value_v5/](../../runs/value_v5/): [E→E vs Random](../../runs/value_v5/qmix_v5_replay_easy_to_easy_vs_random.gif) · [H→H vs Random](../../runs/value_v5/qmix_v5_replay_hard_to_hard_vs_random.gif) · [E→H vs Random](../../runs/value_v5/qmix_v5_replay_easy_to_hard_vs_random.gif).
+
+## 6. Đối chiếu dự đoán & Chốt quyết định (`REVERT`)
+
+- **Kết quả so với dự đoán Phần A:**
+  1. *Về vi mô cận chiến (đúng nửa đầu giả thuyết):* Chạy trực tiếp trọng số `qmix_v5_hard_state.pt` xác nhận `n_step = 3` **đã triệt tiêu đúng bệnh nhát đòn nhảy lùi** — tỷ lệ chém trúng khi đứng sát địch (`ADJ_ENEMY`) vọt từ `43.3% → 75.2%` (`retreatW` giảm mạnh từ `22.3% → 9.2%`), kéo sát thương `kill_pct` trên `hard_to_hard` từ **`68.6% → 87.1%`** (`+18.5%`) và rút ngắn trận đấu `100` lượt (`428.6 → 328.9`).
+  2. *Về vĩ mô & tác dụng phụ off-policy (chạm đúng tiêu chí `REVERT` đã tiên lượng ở Phần A):* Đúng như rủi ro đã rào trước ở mục 4 (`E→E < 80%` hoặc `Mean S_B ≤ 0.754`), phương sai hoàn trả 3 bước không hiệu chỉnh off-policy làm `Optimization loss` cuối pha `eps = 0.05` phình ngược gấp `3–4×` (`0.0106 → 0.0427` trên `Easy`; `0.0200 → 0.070` trên `Hard`), kéo sập `easy_to_easy` từ `100.0% → 5.0%` và giữ `hard_to_hard` dậm chân ở `46.0%`.
+- **Chốt:** **`REVERT` dứt khoát về nền chuẩn `QMIX v4` (`KEEP`, `100.0% / 46.0% / 88.0%`, `n_step = 1`)** — giữ nguyên nhật ký `v5` làm bằng chứng thực nghiệm đối chứng âm (negative ablation) cho báo cáo IEEE.
+
+## 7. Giải phẫu nguyên nhân `v5` thất bại & Nút thắt gốc thật sự ($P_5^*$) trên nền `QMIX v4` để lên `QMIX v6`
+
+Kết hợp hai lát cắt thực nghiệm của `QMIX v4` và `QMIX v5` (đo trực tiếp trên trọng số `.pt` và đối chứng sang bước nhảy `MAPPO v2 → MAPPO v4` đạt `100% / 100% / 100%`) bóc trần nguyên nhân thật sự theo một mạch cực kỳ sáng rõ:
+
+1. **Tại sao `n_step = 3` (`v5`) lại làm hỏng `Easy` và bơm lỗi đánh gió tăng vọt `3×–21×`?**
+   - Đo trực tiếp trên trọng số `qmix_v5`: ngay khi đứng sát địch (`ADJ_ENEMY`), tỷ lệ **chém nhầm vào ô trống bên cạnh (`AIR_ATK`)** tăng gấp **`21×`** trên `Easy` (`0.4% → 8.4%`) và **`3×`** trên `Hard` (`1.7% → 5.0%`); lúc đang tiến quân (`VIEW_NO_ADJ`), `AIR_ATK` vẫn chiếm tới **`16.5%`**.
+   - Lý do rất đời thường: khi gộp tổng thưởng 3 lượt liên tiếp `r_t + r_{t+1} + r_{t+2}` trên bộ nhớ Replay off-policy, nếu ở lượt 1 lính **lỡ tay chém gió vào không khí** hoặc **bước bừa vào ô `red_zone`**, nhưng ở lượt 2–3 đồng đội bên cạnh (hoặc chính nó) ăn được mạng **`+5.0`**, thì công thức 3 bước **thưởng oan luôn cục `+5.0` đó cho cả cú chém gió ở lượt 1**! Với `81` quân cùng khám phá $\epsilon$-greedy ($(0.95)^{162} = 0.025\%$ xác suất cả đội không nhiễu trong 2 bước trung gian), tín hiệu bị nhòe làm lính vừa hay chém trượt vừa lao thẳng xuyên qua `red_zone` trung tâm trên `Easy` (`100% → 5%`).
+
+2. **Quay về nền sạch `QMIX v4` (`n_step = 1`): Điều gì thực sự đã làm `qmix_v4_hard` bị xé lẻ đội hình và định giá ảo bước nhảy lùi `MOVE(-2, 0)`?**
+   Nhìn lại số đo vi mô của chính `QMIX v4` (chưa khóa các nút hành động bất khả thi trong `AgentQ`):
+   - **Thứ nhất — Xé nát đội hình từ lúc hành quân:** Ngay ở `lượt 0` xuất phát của `qmix_v4_hard`, có **`9/81` lính (`11.1%`) đứng khựng tại chỗ vung kiếm đánh không khí `ATK(1,1)`**, và suốt quá trình tiếp cận địch ở cự ly `2..6` ô (`72.1%` thời lượng giao tranh), **`11.7%` lính `qmix_v4_hard` (và `23.2%` lính `qmix_v4_easy`) đứng khựng đánh vào ô trống mỗi lượt**! Chính vì hơn 1/10 quân bị khựng lại dọc đường nên hàng đầu của `qmix_v4_hard` lao vào tâm địch lẻ tẻ, bị lấy đông hiếp ít trước khi hàng sau kịp tới.
+   - **Thứ hai — Điểm mù "Q ảo của đòn đánh gió" bơm phồng giá trị bước nhảy lùi (`Double-Q Phantom Bootstrap`):** Khi lính tiền tuyến ở cự ly `1` nhảy lùi 2 ô `MOVE(-2, 0)`, sang lượt kế tiếp nó rơi vào cự ly `2..3` ô (`không có địch sát cạnh`, cả 8 nút đánh `13..20` đều vô hiệu). Thế nhưng vì `AgentQ` chưa khóa 8 nút đánh vô hiệu đó, phép lấy cực đại `next_a = online(next_obs).argmax(-1)` trong mục tiêu TD 1 bước lại **chọn trúng nút đánh gió vô hiệu trên `11.7%–23.2%` trạng thái tiếp cận** (ví dụ `Q_atk = +4.14 > Q_moveE = +3.66` ở cự ly 2 ô) — trực tiếp **thổi phồng điểm an toàn ảo của trạng thái sau khi nhảy lùi**!
+   - **Thứ ba — Nhiễu khám phá `38%` & đối thủ tự đấu yếu:** Suốt `60%` thời gian train đầu (`eps: 1.0 → 0.05`), hơn `94%` số bước quanh lính không có địch sát cạnh nhưng bộ chọn ngẫu nhiên vẫn bốc vào `8/21` (`38.1%`) nút đánh không khí, đồng thời các bản sao đối thủ trong `pool` cũng tự khựng `11–23%` dọc đường thay vì giữ khối đặc như `base_policy`.
+
+3. **Định hướng 1 đòn bẩy duy nhất cho `QMIX v6` (nhánh trực tiếp từ nền chuẩn `QMIX v4` `KEEP`, giữ `n_step = 1`):**
+   - **Trục (C) Kiến trúc đầu ra `AgentQ`:** Tích hợp **`Invalid-Action Masking`** trực tiếp trong `AgentQ` (khóa các bước đâm tường và khóa 8 nút đánh `13..20` khi ô kề cạnh không có địch `obs[..., 3] <= 0.5`, đồng thời chỉ lấy mẫu khám phá $\epsilon$-greedy trên các hành động hợp lệ để `chosen` không bao giờ bốc phải ô bị khóa).
+   - *Đối chứng chéo trực tiếp với nhánh Policy:* Chính đòn bẩy duy nhất này khi gắn lên `MAPPO v2` đã tạo ra **`MAPPO v4` (`100.0% / 100.0% / 100.0%` trước `base_policy`)** nhờ đồng thời xóa `100%` nhịp khựng dọc đường, xóa `100%` Q ảo của nút đánh gió trong `argmax` mục tiêu `n_step = 1`, và biến toàn bộ kho đối thủ Self-Play thành đội hình đặc không đánh trượt.
+
+### Ba bài học cốt lõi cho báo cáo IEEE & Vấn đáp
+1. **Trong MARL 81 tác tử off-policy, `n_step = 3` không có hiệu chỉnh tầm quan trọng gây hiện tượng *gán công trạng nhầm xuyên bước* (False Multi-Step Credit):** Dù `n_step = 3` kéo sát thương cận chiến trên `Hard` tăng `+18.5%` (`68.6% → 87.1%`), việc cộng dồn thưởng `+5.0` của đồng đội ở bước sau cho hành động đánh gió hoặc dẫm `red_zone` ở bước trước làm nổ `loss` gấp `3–4×` và sập chính sách trên `Easy`.
+2. **Kỷ luật `REVERT` giữ nguyên tính đơn điệu của chuỗi cải tiến:** Nhờ đối chiếu nghiêm ngặt với tiêu chí bác bỏ đã viết trước ở Phần A, ta không chồng sửa chữa lên nền nhiễu `v5` mà quay về đúng nền sạch `QMIX v4` (`Mean Win 78.0%`, `n_step = 1`).
+3. **Các hành động bất khả thi vật lý gây hại kép trong Value-Based Q-learning:** Khác với Policy Gradient (chỉ làm loãng xác suất lấy mẫu), trong QMIX/DQN các nút đánh không khí không bị khóa còn được chọn nhầm bởi toán tử `max` ở trạng thái kế tiếp (`Double-Q target`), trực tiếp làm sai lệch giá trị bootstrap của các bước di chuyển lùi.
