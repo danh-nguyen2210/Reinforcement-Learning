@@ -8,7 +8,7 @@
 
 | Cell | Loại | Thêm / Xóa | Dòng mở đầu |
 | :---: | :---: | :---: | :--- |
-| `Cell 11` | `code` | `+20 / -2` | `ALG_NAME='mappo_v4'; ALG_FAMILY='policy-based'` |
+| `Cell 11` | `code` | `+20 / -2` | `from battle_zones.env import VIEW_RADIUS, MOVE_OFFSETS, ATTACK_OFFSETS` |
 | `Cell 13` | `code` | `+2 / -2` | `import multiprocessing as mp` |
 
 ## Cell 11 (`code`) — `+20 / -2`
@@ -16,27 +16,27 @@
 ```diff
 --- old/cell_11
 +++ new/cell_11
-@@ -1,4 +1,4 @@
+@@ -1,4 +1,5 @@
 -ALG_NAME='mappo_v2'; ALG_FAMILY='policy-based'
++from battle_zones.env import VIEW_RADIUS, MOVE_OFFSETS, ATTACK_OFFSETS
 +ALG_NAME='mappo_v4'; ALG_FAMILY='policy-based'
  
  class MAPPOActor(nn.Module):
      def __init__(self, hidden=256):
-@@ -9,9 +9,27 @@
+@@ -9,9 +10,26 @@
          self.logits = nn.Linear(hidden, bz.N_ACTIONS)
          nn.init.orthogonal_(self.logits.weight, 0.01)
          nn.init.zeros_(self.logits.bias)
-+        r = bz.VIEW_RADIUS
-+        w = 2 * r + 1
++        r, w = VIEW_RADIUS, 2 * VIEW_RADIUS + 1
 +        self.register_buffer('move_idx', torch.tensor(
-+            [(r + dy) * w + (r + dx) for dx, dy in bz.MOVE_OFFSETS], dtype=torch.long))
++            [(r + dy) * w + (r + dx) for dx, dy in MOVE_OFFSETS], dtype=torch.long))
 +        self.register_buffer('move_mid_idx', torch.tensor(
 +            [(r + (dy // 2 if abs(dy) == 2 else dy)) * w + (r + (dx // 2 if abs(dx) == 2 else dx))
-+             for dx, dy in bz.MOVE_OFFSETS], dtype=torch.long))
++             for dx, dy in MOVE_OFFSETS], dtype=torch.long))
 +        self.register_buffer('stay_mask', torch.tensor(
-+            [dx == 0 and dy == 0 for dx, dy in bz.MOVE_OFFSETS], dtype=torch.bool))
++            [[dx == 0 and dy == 0 for dx, dy in MOVE_OFFSETS]], dtype=torch.bool))
 +        self.register_buffer('atk_idx', torch.tensor(
-+            [(r + dy) * w + (r + dx) for dx, dy in bz.ATTACK_OFFSETS], dtype=torch.long))
++            [(r + dy) * w + (r + dx) for dx, dy in ATTACK_OFFSETS], dtype=torch.long))
  
      def forward(self, obs):
 -        return self.logits(self.features(obs.permute(0, 3, 1, 2).contiguous()))
