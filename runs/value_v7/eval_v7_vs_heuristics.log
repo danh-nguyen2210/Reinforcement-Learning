@@ -1,0 +1,54 @@
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+battle_zones 1.0.0 | torch 2.11.0+cpu | device cpu 
+Found: {'v7_easy': '/kaggle/input/notebooks/minhviettran/a-value-based-v7/qmix_v7_easy.pt', 'v7_hard': '/kaggle/input/notebooks/minhviettran/a-value-based-v7/qmix_v7_hard.pt', 'v4_easy': '/kaggle/input/notebooks/minhviettran/a-value-based-v4/qmix_v4_easy.pt', 'v4_hard': '/kaggle/input/notebooks/minhviettran/a-value-based-v4/qmix_v4_hard.pt', 'heur_v1': '/kaggle/input/datasets/minhviettran/friend-heuristic-policy/heuristic_policy.pt', 'heur_v2': '/kaggle/input/notebooks/minhviettran/heuristic-policy-v2-duel/heuristic_policy_v2.pt', 'base': '/kaggle/input/models/kimanh2002/base-policy/pytorch/state3/1/base_policy_hard.pt'}
+
+=== SECTION A: PER-SEED FORENSICS (v7_easy_to_hard vs base_policy, 50 eps) ===
+v7_easy_vs_base_hard             [hard] win= 88.0% draw= 2.0% kill= 93.7% death= 50.7% K/D=1.85 len=481.6 S_B=0.855 | ystd12=6.97(6.98) a20=78.4/79.4 rz=17.2%(10.0%) focus= 54.0%( 67.7%) wasted=32.34% miss=0.00% wall=0.00% allycol=30.61%
+  E2H WINS  (n=44): len=484.8 a20=79.0/79.5 a44=70.6/64.9 ystd12=7.00 rz=16.5%(9.6%) gz=2.8% wasted=31.49% focus=53.9% stay=6.70% allycol=30.69%
+  E2H LOSS  (n=6): len=458.0 a20=74.2/78.3 a44=57.3/66.2 ystd12=6.78 rz=22.5%(13.0%) gz=2.0% wasted=39.04% focus=54.8% stay=6.14% allycol=29.20%
+    LOST k= 9 seed=20261225: R/B=9/57 len=500 a20=76/81 a44=50/75 rz=9.1% wasted=63.76% zones=[{'kind': 'red', 'x': 1, 'y': 36, 'size': 8}, {'kind': 'red', 'x': 36, 'y': 36, 'size': 8}, {'kind': 'red', 'x': 19, 'y': 20, 'size': 7}, {'kind': 'red', 'x': 1, 'y': 4, 'size': 7}, {'kind': 'red', 'x': 37, 'y': 4, 'size': 7}, {'kind': 'green', 'x': 11, 'y': 29, 'size': 9}, {'kind': 'green', 'x': 25, 'y': 29, 'size': 9}, {'kind': 'green', 'x': 6, 'y': 23, 'size': 6}, {'kind': 'green', 'x': 33, 'y': 23, 'size': 6}, {'kind': 'green', 'x': 2, 'y': 27, 'size': 3}, {'kind': 'green', 'x': 40, 'y': 27, 'size': 3}]
+    LOST k=12 seed=20261228: R/B=16/18 len=500 a20=71/78 a44=62/73 rz=30.0% wasted=31.32% zones=[{'kind': 'red', 'x': 14, 'y': 27, 'size': 9}, {'kind': 'red', 'x': 22, 'y': 27, 'size': 9}, {'kind': 'red', 'x': 20, 'y': 20, 'size': 5}, {'kind': 'red', 'x': 3, 'y': 5, 'size': 9}, {'kind': 'red', 'x': 33, 'y': 5, 'size': 9}, {'kind': 'green', 'x': 5, 'y': 26, 'size': 7}, {'kind': 'green', 'x': 33, 'y': 26, 'size': 7}, {'kind': 'green', 'x': 13, 'y': 14, 'size': 9}, {'kind': 'green', 'x': 23, 'y': 14, 'size': 9}]
+    LOST k=16 seed=20261232: R/B=1/4 len=500 a20=81/79 a44=74/72 rz=42.4% wasted=30.26% zones=[{'kind': 'red', 'x': 12, 'y': 3, 'size': 6}, {'kind': 'red', 'x': 27, 'y': 3, 'size': 6}, {'kind': 'red', 'x': 1, 'y': 15, 'size': 7}, {'kind': 'red', 'x': 37, 'y': 15, 'size': 7}, {'kind': 'red', 'x': 19, 'y': 20, 'size': 6}, {'kind': 'red', 'x': 20, 'y': 20, 'size': 6}, {'kind': 'green', 'x': 16, 'y': 1, 'size': 7}, {'kind': 'green', 'x': 22, 'y': 1, 'size': 7}, {'kind': 'green', 'x': 4, 'y': 31, 'size': 8}, {'kind': 'green', 'x': 33, 'y': 31, 'size': 8}, {'kind': 'green', 'x': 12, 'y': 13, 'size': 8}, {'kind': 'green', 'x': 25, 'y': 13, 'size': 8}]
+    LOST k=22 seed=20261238: R/B=17/26 len=500 a20=70/76 a44=41/54 rz=9.3% wasted=40.79% zones=[{'kind': 'red', 'x': 15, 'y': 23, 'size': 9}, {'kind': 'red', 'x': 21, 'y': 23, 'size': 9}, {'kind': 'red', 'x': 18, 'y': 35, 'size': 4}, {'kind': 'red', 'x': 23, 'y': 35, 'size': 4}, {'kind': 'red', 'x': 22, 'y': 24, 'size': 3}, {'kind': 'red', 'x': 20, 'y': 24, 'size': 3}, {'kind': 'green', 'x': 12, 'y': 25, 'size': 9}, {'kind': 'green', 'x': 24, 'y': 25, 'size': 9}]
+    LOST k=24 seed=20261240: R/B=0/23 len=248 a20=79/81 a44=76/77 rz=9.7% wasted=35.47% zones=[{'kind': 'red', 'x': 18, 'y': 9, 'size': 7}, {'kind': 'red', 'x': 20, 'y': 9, 'size': 7}, {'kind': 'green', 'x': 12, 'y': 8, 'size': 3}, {'kind': 'green', 'x': 30, 'y': 8, 'size': 3}, {'kind': 'green', 'x': 7, 'y': 15, 'size': 9}, {'kind': 'green', 'x': 29, 'y': 15, 'size': 9}]
+    LOST k=36 seed=20261252: R/B=2/2 len=500 a20=68/75 a44=41/46 rz=34.5% wasted=35.01% zones=[{'kind': 'red', 'x': 21, 'y': 22, 'size': 8}, {'kind': 'red', 'x': 16, 'y': 22, 'size': 8}, {'kind': 'red', 'x': 3, 'y': 11, 'size': 9}, {'kind': 'red', 'x': 33, 'y': 11, 'size': 9}, {'kind': 'green', 'x': 10, 'y': 31, 'size': 4}, {'kind': 'green', 'x': 31, 'y': 31, 'size': 4}]
+Saved worst E2H lost GIF (k=9, seed=20261225, R/B=0/25): /kaggle/working/replay_qmix_v7_e2h_lost_seed.gif
+
+=== SECTION B: HEURISTIC & CROSS-VERSION BENCHMARK MATRIX ===
+v7_easy_vs_base_easy             [easy] win=100.0% draw= 0.0% kill= 98.5% death= 31.5% K/D=3.12 len=482.0 S_B=0.967 | ystd12=7.55(7.13) a20=79.2/78.9 rz=10.3%(5.8%) focus= 54.2%( 69.7%) wasted=22.12% miss=0.00% wall=0.00% allycol=27.34%
+v7_hard_vs_base_hard             [hard] win= 96.0% draw= 0.0% kill= 97.3% death= 40.8% K/D=2.38 len=175.3 S_B=0.924 | ystd12=6.21(6.43) a20=73.6/76.7 rz=12.9%(11.0%) focus= 51.7%( 54.4%) wasted=34.36% miss=0.00% wall=0.00% allycol=16.20%
+v7_easy_vs_heur_v1_easy          [easy] win=  0.0% draw= 0.0% kill= 33.6% death=100.0% K/D=0.34 len= 70.0 S_B=0.034 | ystd12=9.04(6.61) a20=56.4/73.2 rz=2.6%(6.7%) focus= 61.7%( 77.1%) wasted=46.02% miss=0.00% wall=0.00% allycol=19.32%
+v7_hard_vs_heur_v1_hard          [hard] win=  0.0% draw= 0.0% kill= 20.4% death=100.0% K/D=0.20 len=226.9 S_B=0.020 | ystd12=8.02(6.47) a20=62.1/78.6 rz=9.4%(5.6%) focus= 56.3%( 75.0%) wasted=72.42% miss=0.00% wall=0.00% allycol=12.69%
+v7_easy_vs_heur_v1_hard          [hard] win=  0.0% draw= 0.0% kill= 32.7% death=100.0% K/D=0.33 len= 64.5 S_B=0.033 | ystd12=8.43(6.75) a20=58.6/76.0 rz=14.0%(11.5%) focus= 57.0%( 74.9%) wasted=45.60% miss=0.00% wall=0.00% allycol=23.61%
+heur_v1_vs_v7_hard_swapped       [hard] win=100.0% draw= 0.0% kill=100.0% death= 21.1% K/D=4.74 len=225.2 S_B=0.979 | ystd12=6.38(7.95) a20=78.0/61.7 rz=6.8%(9.4%) focus= 77.0%( 62.1%) wasted=0.00% miss=0.00% wall=0.00% allycol=1.87%
+v7_easy_vs_heur_v2_easy          [easy] win=  0.0% draw= 0.0% kill= 36.7% death= 99.9% K/D=0.37 len=101.8 S_B=0.037 | ystd12=8.92(6.60) a20=56.6/72.5 rz=2.3%(5.9%) focus= 55.8%( 79.8%) wasted=43.38% miss=0.00% wall=0.00% allycol=19.78%
+v7_hard_vs_heur_v2_hard          [hard] win=  0.0% draw= 0.0% kill= 21.8% death=100.0% K/D=0.22 len=244.7 S_B=0.022 | ystd12=8.03(6.63) a20=64.1/78.0 rz=9.0%(5.5%) focus= 59.1%( 76.5%) wasted=71.54% miss=0.00% wall=0.00% allycol=13.15%
+v7_easy_vs_heur_v2_hard          [hard] win=  0.0% draw= 0.0% kill= 33.9% death=100.0% K/D=0.34 len= 73.5 S_B=0.034 | ystd12=8.53(6.76) a20=60.0/75.7 rz=14.3%(11.5%) focus= 55.4%( 76.7%) wasted=45.18% miss=0.00% wall=0.00% allycol=24.26%
+heur_v2_vs_v7_hard_swapped       [hard] win=100.0% draw= 0.0% kill=100.0% death= 21.8% K/D=4.59 len=229.7 S_B=0.978 | ystd12=6.72(8.22) a20=77.5/64.3 rz=6.9%(9.7%) focus= 76.9%( 55.5%) wasted=0.00% miss=0.00% wall=0.00% allycol=1.45%
+v4_easy_vs_heur_v2_easy          [easy] win=  0.0% draw= 0.0% kill= 19.6% death= 99.3% K/D=0.20 len=136.1 S_B=0.020 | ystd12=7.17(6.31) a20=56.7/74.8 rz=1.4%(3.5%) focus= 72.0%( 73.4%) wasted=59.40% miss=40.33% wall=1.75% allycol=14.08%
+v4_hard_vs_heur_v2_hard          [hard] win=  0.0% draw= 0.0% kill= 39.9% death= 96.7% K/D=0.41 len=346.6 S_B=0.043 | ystd12=6.31(6.02) a20=49.8/65.7 rz=9.1%(5.8%) focus= 62.7%( 79.2%) wasted=51.73% miss=52.53% wall=1.11% allycol=8.37%
+v7_easy_vs_v4_easy               [easy] win=  0.0% draw= 0.0% kill= 51.0% death= 98.5% K/D=0.52 len=393.1 S_B=0.053 | ystd12=8.36(7.88) a20=79.0/77.0 rz=17.0%(5.6%) focus= 58.0%( 64.4%) wasted=34.03% miss=0.00% wall=0.00% allycol=36.22%
+v4_easy_vs_v7_easy               [easy] win=100.0% draw= 0.0% kill= 99.0% death= 49.7% K/D=1.99 len=383.0 S_B=0.949 | ystd12=7.88(8.36) a20=77.0/79.0 rz=6.1%(17.0%) focus= 65.6%( 58.3%) wasted=14.02% miss=82.70% wall=0.26% allycol=19.70%
+v7_hard_vs_v4_hard               [hard] win=  0.0% draw= 0.0% kill= 13.9% death=100.0% K/D=0.14 len=157.3 S_B=0.014 | ystd12=7.40(6.14) a20=74.3/79.3 rz=12.1%(10.4%) focus= 44.5%( 61.5%) wasted=71.69% miss=0.00% wall=0.00% allycol=17.86%
+v4_hard_vs_v7_hard               [hard] win=100.0% draw= 0.0% kill=100.0% death= 13.0% K/D=7.71 len=144.1 S_B=0.987 | ystd12=6.11(7.42) a20=80.1/73.9 rz=10.3%(11.6%) focus= 61.8%( 47.8%) wasted=13.04% miss=58.81% wall=1.57% allycol=9.90%
+
+=== SECTION C: RECORDING HEURISTIC REPLAY GIFS ===
+replay v7_easy vs heur_v1 (easy): {'red_alive': 0, 'blue_alive': 53, 'red_kills': 28, 'red_deaths': 81, 'blue_kills': 81, 'blue_deaths': 28, 'n_red': 81, 'n_blue': 81, 'frames': 68, 'winner': 'blue'} -> /kaggle/working/replay_qmix_v7_easy_vs_heur_v1.gif
+replay v7_easy vs heur_v2 (easy): {'red_alive': 0, 'blue_alive': 50, 'red_kills': 31, 'red_deaths': 81, 'blue_kills': 81, 'blue_deaths': 31, 'n_red': 81, 'n_blue': 81, 'frames': 51, 'winner': 'blue'} -> /kaggle/working/replay_qmix_v7_easy_vs_heur_v2.gif
+replay v7_hard vs heur_v1 (hard): {'red_alive': 0, 'blue_alive': 64, 'red_kills': 17, 'red_deaths': 81, 'blue_kills': 81, 'blue_deaths': 17, 'n_red': 81, 'n_blue': 81, 'frames': 194, 'winner': 'blue'} -> /kaggle/working/replay_qmix_v7_hard_vs_heur_v1.gif
+replay v7_hard vs heur_v2 (hard): {'red_alive': 0, 'blue_alive': 64, 'red_kills': 17, 'red_deaths': 81, 'blue_kills': 81, 'blue_deaths': 17, 'n_red': 81, 'n_blue': 81, 'frames': 228, 'winner': 'blue'} -> /kaggle/working/replay_qmix_v7_hard_vs_heur_v2.gif
+Saved /kaggle/working/eval_v7_vs_heuristics.json
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 36303 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 403627 bytes to __results__.html
