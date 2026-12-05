@@ -1,6 +1,6 @@
 # Báo cáo Lesson Learned: `MAPPO v4 (sau v5 REVERT) → MAPPO v6 (Hierarchical Combat Mask & Entropy/LR Cooling)`
 
-> **Trình tự 2 pha & Quy tắc kế thừa theo [WORKFLOW.md](../../WORKFLOW.md):** Do `MAPPO v5` (xem [v4_to_v5.md](v4_to_v5.md)) đã chốt **`REVERT`**, phiên bản **`MAPPO v6` nhánh trực tiếp từ nền chuẩn `MAPPO v4` (`KEEP`, [A_policy_based_v4.ipynb](../../notebooks/policy/A_policy_based_v4.ipynb))** đồng thời giữ lại nhánh `Target-Shared 3×3 Scorer` (`5×5` local crop) đã chứng minh đạt `200/200 (100.0%)` chọn mục tiêu máu thấp ở `v5`. **Phần A** được hoàn thành đầy đủ (kèm bảng tự rà soát lý thuyết 5 Kill-Gates ở Bước 3.5) trước khi đẩy Kaggle; **Phần B** để trống chờ kết quả thực tế từ `a-policy-based-v6`.
+> **Trình tự 2 pha & Quy tắc kế thừa theo [WORKFLOW.md](../../WORKFLOW.md):** Do `MAPPO v5` (xem [v4_to_v5.md](v4_to_v5.md)) đã chốt **`REVERT`**, phiên bản **`MAPPO v6` nhánh trực tiếp từ nền chuẩn `MAPPO v4` (`KEEP`, [A_policy_based_v4.ipynb](../../notebooks/policy/A_policy_based_v4.ipynb))** đồng thời giữ lại nhánh `Target-Shared 3×3 Scorer` (`5×5` local crop) đã chứng minh đạt `200/200 (100.0%)` chọn mục tiêu máu thấp ở `v5`. **Phần A** được hoàn thành đầy đủ (kèm bảng tự rà soát lý thuyết 5 Kill-Gates ở Bước 3.5) trước khi đẩy Kaggle; **Phần B** ghi nhận kết quả thực tế từ [minhviettran/a-policy-based-v6](https://www.kaggle.com/code/minhviettran/a-policy-based-v6) và `17` kèo (`460` ván) tại [minhviettran/eval-policy-v6-vs-heuristics](https://www.kaggle.com/code/minhviettran/eval-policy-v6-vs-heuristics), chốt **`REVERT`** checkpoint về nền `MAPPO v4` do đánh mất độ ổn định thắng trên `base_policy` (`easy_to_hard 82.0%`), đồng thời bảo lưu kiến trúc `Hierarchical Combat Mask + 5×5 atk_scorer (không atk_base)` sau khi xóa sạch `wasted_adj = 0.00%` và lập kỷ lục mới trước Heuristic (`K/D = 0.86` ở `tau = 1.0`, `0.92` ở `tau = 0.25`).
 
 ---
 
@@ -11,7 +11,7 @@
 - **Phiên bản kế thừa thực tế:** `MAPPO v4` (`mappo_v4`, `KEEP`) → `MAPPO v6` (`mappo_v6`) *(sau khi `v5` `REVERT`)*
 - **Đòn bẩy chính thức của `v6`:** Khóa mặt nạ chiến đấu phân cấp cứng (`move_ok & (~has_adj)` + lọc ô di chuyển có địch, loại bỏ hoàn toàn vô hướng `atk_base`) ghép cùng nhánh `Target-Shared 3×3 Scorer` (`5×5` crop trung tâm) của `v5` trong `MAPPOActor` (Cell 11), kết hợp lịch hạ nhiệt pha cuối (`entropy_coef: 0.01 → 0.001` theo `rho ∈ [0.25, 1.00]` và `lr_end_frac: 0.15 → 0.05`) trong `MAPPO_CFG` / `train_one_setting` (Cell 13) *(giữ nguyên 100% thân CNN `13×13` của `v4`, hàm thưởng `dead_penalty = -1.0`, `CentralCritic`, `PFSP-Lite` và ngân sách `15p + 40p = 55p`)*.
 - **Kaggle Notebook `v6`:** [A_policy_based_v6.ipynb](../../notebooks/policy/A_policy_based_v6.ipynb) · [minhviettran/a-policy-based-v6](https://www.kaggle.com/code/minhviettran/a-policy-based-v6) *(GPU T4)*
-- **Trạng thái:** `Running` *(sau khi chạy xong đổi thành `KEEP` hoặc `REVERT`)*
+- **Trạng thái:** `Đã xong (REVERT về nền chuẩn MAPPO v4 — Xóa sạch wasted_adj = 0.00%, lập kỷ lục mới trước Heuristic K/D = 0.86 ở tau=1.0 & 0.92 ở tau=0.25, nhưng hạ entropy quá sâu 0.01→0.001 gây thế thủ bị động trước base_policy khiến E→H tụt về 82.0%)`
 
 ## 2. Hiện trạng của nền `MAPPO v4` (`KEEP`) & đối chứng từ `MAPPO v5` (`REVERT`)
 
@@ -80,20 +80,87 @@
 
 # PHẦN B — SAU KHI CHẠY XONG `MAPPO v6`: So sánh với `MAPPO v4` & Bài học
 
-*(Chỉ điền phần này sau khi Kaggle `minhviettran/a-policy-based-v6` chạy xong và đã trích xuất kết quả nhẹ vào `runs/policy_v6/`.)*
+*(Đã kéo toàn bộ kết quả thực tế từ [minhviettran/a-policy-based-v6](https://www.kaggle.com/code/minhviettran/a-policy-based-v6) vào [runs/policy_v6/](../../runs/policy_v6/) và chạy bộ `17` kèo `460` ván trên GPU T4 tại [minhviettran/eval-policy-v6-vs-heuristics](https://www.kaggle.com/code/minhviettran/eval-policy-v6-vs-heuristics) đối đầu cả `heuristic_v1`, `heuristic_v2`, `MAPPO v4` và quét nhiệt độ `tau = 0.25 / argmax`.)*
 
 ## 5. So sánh thực tế `MAPPO v6` vs `MAPPO v4` (`KEEP`)
 
+### 5.1. Hiệu suất huấn luyện (`3303.5s`) & Kiểm chứng trọng số `.pt` (`200` cặp ngẫu nhiên)
+
+| Chỉ số | `MAPPO v4` *(nền `KEEP`)* | `MAPPO v6` *(`5×5 atk_scorer` không `atk_base` + mask phân cấp + cooling)* | Nhận xét |
+| :--- | :--- | :--- | :--- |
+| `Easy` (`15` phút) | `134,144 steps` (`149 steps/s`, `405` ván) · `Q5`: `win 72.4%, death 33.4%, ent 1.834` | `145,152 steps` (`161.5 steps/s`, `406` ván) · `Q1 → Q5`: `win 78.4% → 40.4%`, `kill 92.5% → 77.1%`, `death 48.2% → 73.8%`, `ent 2.141 → 1.550` | Đạt ngưỡng tốc độ; hạ entropy quá sớm từ `rho = 0.25` làm bản `Easy` trôi về thế thủ lùi |
+| `Hard` (`40` phút) | `414,464 steps` (`173 steps/s`, `1,101` ván) · `Q2`: `win 64.8%, death 38.1%` → `Q5`: `win 50.7%, death 72.7%, ent 1.692` | `366,336 steps` (`152.7 steps/s`, `980` ván) · `Q1 → Q5`: `win 68.0% → 54.8%` (`Q2 death 22.1%`, `Q3 win 68.3%`), `kill 70.6% → 88.9%`, `death 43.6% → 81.5%`, `ent 1.933 → 0.991` | Entropy cuối giờ giảm xuống `0.991` (gần gấp đôi độ sắc nét so với `1.692` của `v4`) |
+| Kiểm tra `.pt` (`200` cặp ngẫu nhiên) | `v4_hard`: `95/200` (`47.5%`) ở `0.2 vs 1.0 HP` · `52.5%` ở `0.6 vs 1.0 HP` | **`v6_easy`: `200/200` (`100.0%`, `gap +4.22`)** ở `0.2 vs 1.0` & **`200/200` (`100.0%`, `gap +2.00`)** ở `0.6 vs 1.0` · **`v6_hard`: `200/200` (`100.0%`, `gap +7.16`)** ở `0.2 vs 1.0` & **`200/200` (`100.0%`, `gap +2.55`)** ở `0.6 vs 1.0` | Khóa sạch *Shortcut Collapse* trên cả 2 cặp máu; thậm chí vượt mức `98.0%` (`0.6 vs 1.0`) của `v5` |
+| Lỗi hành vi vi mô (`17` kèo) | `miss = 0.00%`, `wall = 0.00%`, `wasted_adj = 0.01%–0.71%` | **`wasted_adj = 0.00%`, `miss = 0.00%`, `wall = 0.00%`** trên **toàn bộ `17` kèo** (cả `Easy` lẫn `Hard`) | Khắc phục dứt điểm 100% lỗi rò rỉ bỏ đánh (`3.88%–16.60%`) của `v5_easy` |
+
+### 5.2. Đánh giá chính thức Subtask A (`EVAL_SEED = 2026_12_16`, `240` ván, `tau = 1.0`)
+
 | Bài kiểm tra | Đối thủ | `MAPPO v4` *(Win / Kill / Death / K/D / Len / $S_B$)* | `MAPPO v6` *(Win / Kill / Death / K/D / Len / $S_B$)* | Chênh lệch |
-| :--- | :--- | :---: | :---: | :---: |
-| `easy_to_easy` | `base_policy` | `100.0% / 100.0% / 19.9% / 5.03 / 96.8 / 0.980` | | |
-| `hard_to_hard` | `base_policy` | `100.0% / 97.0% / 57.2% / 1.70 / 333.9 / 0.940` | | |
-| `easy_to_hard` | `base_policy` | `100.0% / 100.0% / 18.9% / 5.30 / 95.9 / 0.981` | | |
+| :--- | :--- | :---: | :---: | :--- |
+| `easy_to_easy` | `random` | `100.0% / 100.0% / 0.0% / 1620.00 / 85.1 / 1.000` | `100.0% / 100.0% / 0.0% / 1620.00 / 77.5 / 1.000` | Giữ tuyệt đối `100.0%` |
+| `easy_to_easy` | `base_policy` | **`100.0% / 100.0% / 19.9% / 5.03 / 96.8 / 0.980`** | `95.0% / 84.4% / 50.1% / 1.69 / 461.0 / 0.894` | Thua `1/20` ván (`-5.0%` Win), kéo dài gấp `4.8×` |
+| `hard_to_hard` | `random` | `100.0% / 100.0% / 0.0% / 4049.00 / 76.8 / 1.000` | `100.0% / 99.2% / 0.0% / 4016.00 / 326.4 / 0.999` | Dài gấp `4.2×` (`326.4` vs `76.8`) dù vẫn thắng `100%` |
+| `hard_to_hard` | `base_policy` | **`100.0% / 97.0% / 57.2% / 1.70 / 333.9 / 0.940`** | `98.0%` *(2% hòa, 0% thua)* `/ 19.0% / 5.9% / 3.21 / 491.8 / 0.905` | `K/D` vọt `3.21` nhưng đứng né giao tranh (`kill` chỉ `19.0%`, `len 491.8`) khiến $S_B -0.035$ |
+| `easy_to_hard` | `random` | `100.0% / 99.9% / 0.0% / 4047.00 / 94.2 / 1.000` | `100.0% / 99.9% / 0.0% / 4047.00 / 106.9 / 1.000` | Giữ tuyệt đối `100.0%` |
+| `easy_to_hard` | `base_policy` | **`100.0% / 100.0% / 18.9% / 5.30 / 95.9 / 0.981`** | `82.0%` *(2% hòa, 16% thua)* `/ 79.7% / 59.7% / 1.33 / 474.8 / 0.784` | **Tụt mạnh `-18.0%` Win**, `-0.197` $S_B$ (`len 474.8` vs `95.9`) |
 
-## 6. Đối chiếu dự đoán & Chốt quyết định (`KEEP` / `REVERT`)
-- **Kết quả so với dự đoán Phần A:** *(chờ kết quả Kaggle)*
-- **Chốt:** *(chờ kết quả Kaggle)*
+### 5.3. Bảng đủ `17` kèo (`460` ván) từ `eval-policy-v6-vs-heuristics`
 
-## 7. Vấn đề mới lộ ra ở `MAPPO v6` & Bài học gửi thầy
-- **Nút thắt tiếp theo ($P_6^*$):** *(chờ kết quả Kaggle)*
-- **Bài học cốt lõi cho báo cáo IEEE:** *(chờ kết quả Kaggle)*
+| Kèo kiểm định (`EVAL_SEED = 2026_12_16`) | Map | Ván | Win / Draw | Kill % / Death % | K/D *(so với v4 / v5)* | Len / $S_B$ | `focus_lowHP` *(Ta vs Địch)* | `wasted` / `y_std@12` / `alive@20` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`v6_easy` vs `heuristic_v1`** | `easy` | 20 | `0.0% / 0.0%` | `79.1% / 96.7%` | **`0.82`** *(v4 `0.73` / v5 `0.67`)* | `432.7 / 0.082` | **`85.7%`** vs `76.0%` | `0.00%` / `6.83(5.88)` / `37.4/43.5` |
+| **`v6_hard` vs `heuristic_v1`** | `hard` | 50 | `0.0% / 0.0%` | `82.4% / 96.0%` | **`0.86`** *(v4 `0.81` / v5 `0.76`)* | `380.8 / 0.086` | **`91.6%`** vs `74.0%` | `0.00%` / `5.67(5.79)` / `37.8/41.6` |
+| `v6_easy` vs `heuristic_v1` | `hard` | 50 | `2.0% / 0.0%` | `75.4% / 98.4%` | `0.77` *(v4 `0.71` / v5 `0.71`)* | `238.7 / 0.093` | **`84.9%`** vs `74.9%` | `0.00%` / `6.27(5.82)` / `38.0/45.6` |
+| `heuristic_v1` (Đỏ) vs `v6_hard` | `hard` | 20 | `100.0% / 0.0%` | `93.9% / 83.1%` | `1.13` *(v4 `1.18` / v5 `1.32`)* | `430.9 / 0.911` | `74.0%` vs **`92.0%`** | `0.00%` / `5.77(5.70)` / `41.2/38.7` |
+| **`v6_easy` vs `heuristic_v2`** | `easy` | 20 | `0.0% / 0.0%` | `77.8% / 96.4%` | **`0.81`** *(v4 `0.76` / v5 `0.69`)* | `364.4 / 0.081` | **`86.0%`** vs `76.6%` | `0.00%` / `6.82(6.01)` / `40.0/45.3` |
+| **`v6_hard` vs `heuristic_v2`** | `hard` | 50 | `2.0% / 2.0%` | `82.6% / 95.9%` | **`0.86`** *(v4 `0.83` / v5 `0.76`)* | `334.6 / 0.111` | **`91.7%`** vs `74.7%` | `0.00%` / `5.73(5.93)` / `39.5/42.0` |
+| `v6_easy` vs `heuristic_v2` | `hard` | 50 | `2.0% / 0.0%` | `74.8% / 98.5%` | `0.76` *(v4 `0.75` / v5 `0.69`)* | `214.9 / 0.092` | **`85.7%`** vs `75.1%` | `0.00%` / `6.34(5.92)` / `40.3/46.9` |
+| `heuristic_v2` (Đỏ) vs `v6_hard` | `hard` | 20 | `90.0% / 5.0%` | `94.7% / 83.1%` | `1.14` *(v4 `1.19` / v5 `1.29`)* | `363.2 / 0.852` | `75.6%` vs **`91.7%`** | `0.00%` / `5.92(5.72)` / `41.8/40.1` |
+| **Đối đầu `v6_hard` vs `v4_hard`** | `hard` | 20 | `45.0% / 10.0%` | `65.7% / 65.0%` | **`1.01`** *(v5 `0.91`)* | `500.0 / 0.501` | **`93.4%`** vs `51.3%` | `0.00%` / `6.98(8.87)` / `77.8/77.8` |
+| **Đối đầu `v4_hard` vs `v6_hard`** | `hard` | 20 | `50.0% / 10.0%` | `64.3% / 64.6%` | `1.00` *(cân bằng so với v4 `85%` vs v5)* | `500.0 / 0.540` | `53.0%` vs **`93.0%`** | `0.02%` / `8.83(6.94)` / `77.8/78.5` |
+| **Đối đầu `v6_easy` vs `v4_easy`** | `easy` | 20 | `0.0% / 0.0%` | `58.0% / 69.8%` | `0.83` *(v5 `0.35`)* | `500.0 / 0.088` | **`84.6%`** vs `54.2%` | `0.00%` / `7.93(9.28)` / `70.8/73.6` |
+| **Đối đầu `v4_easy` vs `v6_easy`** | `easy` | 20 | `85.0% / 0.0%` | `68.6% / 57.8%` | `1.19` *(v5 đối thủ `2.89`)* | `500.0 / 0.791` | `53.7%` vs **`84.6%`** | `0.71%` / `9.29(7.79)` / `74.0/71.0` |
+| **`v6_hard (tau=0.25)` vs `heur_v2`** | `hard` | 20 | **`5.0% / 0.0%`** | `83.1% / 90.8%` | **`0.92`** *(kỷ lục mới, v5 `0.87`)* | `500.0 / 0.132` | **`95.2%`** vs `76.2%` | `0.00%` / `ent 0.245` / **`41.1/41.2`** |
+| **`v6_hard (argmax)` vs `heur_v2`** | `hard` | 20 | `0.0% / 5.0%` | `82.2% / 90.4%` | **`0.91`** *(v5 `0.87` / v4 `0.81`)* | `500.0 / 0.112` | **`95.8%`** vs `75.7%` | `0.00%` / `6.30(5.88)` / `40.3/41.8` |
+| `v6_easy (argmax)` vs `heur_v2` | `hard` | 20 | `0.0% / 0.0%` | `67.4% / 98.3%` | `0.69` *(v5 `0.78` / v4 `0.73`)* | `228.5 / 0.069` | **`96.1%`** vs `73.0%` | `0.00%` / `6.15(5.80)` / `40.5/50.9` |
+| **`v6_hard (argmax)` vs `heur_v1`** | `hard` | 20 | **`5.0% / 0.0%`** | `81.1% / 89.9%` | **`0.90`** *(v5 `0.84` / v4 `0.77`)* | `500.0 / 0.131` | **`96.0%`** vs `73.9%` | `0.00%` / `6.27(5.69)` / `40.1/41.4` |
+| `v6_hard (argmax)` vs `base_hard` | `hard` | 20 | **`100.0% / 0.0%`** | **`10.2% / 3.1%`** | **`3.24`** | **`500.0`** `/ 0.907` | **`93.2%`** vs `88.4%` | Đứng né nhau cả `500` lượt (`kill` chỉ `10.2%`) |
+
+![Đường cong huấn luyện MAPPO v6](../../runs/policy_v6/mappo_v6_training_curves.png)
+
+### 5.4. Replay GIF trực quan (đủ `10` GIF trong `runs/policy_v6/`, `EVAL_SEED = 2026_12_16`)
+
+| `easy_to_easy` vs `base_policy` (`38–21`, `500` lượt) | `hard_to_hard` vs `base_policy` (`72–61`, `500` lượt) | `easy_to_hard` vs `base_policy` (`44–14`, `500` lượt) |
+| :---: | :---: | :---: |
+| ![E2E vs Base](../../runs/policy_v6/mappo_v6_replay_easy_to_easy_vs_base.gif) | ![H2H vs Base](../../runs/policy_v6/mappo_v6_replay_hard_to_hard_vs_base.gif) | ![E2H vs Base](../../runs/policy_v6/mappo_v6_replay_easy_to_hard_vs_base.gif) |
+
+- Xem đủ cả 6 file GIF chính thức trong [runs/policy_v6/](../../runs/policy_v6/): [E→E vs Random](../../runs/policy_v6/mappo_v6_replay_easy_to_easy_vs_random.gif) · [H→H vs Random](../../runs/policy_v6/mappo_v6_replay_hard_to_hard_vs_random.gif) · [E→H vs Random](../../runs/policy_v6/mappo_v6_replay_easy_to_hard_vs_random.gif).
+
+- **Replay kiểm định với cả 2 bản Heuristic (`heuristic_v1` cũ & `heuristic_v2` mới, `EVAL_SEED = 2026_12_16`, [eval-policy-v6-vs-heuristics](https://www.kaggle.com/code/minhviettran/eval-policy-v6-vs-heuristics) · [JSON](../../runs/policy_v6/eval_v6_vs_heuristics.json) · [Log](../../runs/policy_v6/eval_v6_vs_heuristics.log)):**
+
+| `mappo_v6_easy` vs `heuristic_v1` (`easy`, `0–16`, `161` lượt) | `mappo_v6_easy` vs `heuristic_v2` (`easy`, `0–17`, `44` lượt) |
+| :---: | :---: |
+| ![v6 Easy vs Heur v1](../../runs/policy_v6/replay_mappo_v6_easy_vs_heur_v1.gif) | ![v6 Easy vs Heur v2](../../runs/policy_v6/replay_mappo_v6_easy_vs_heur_v2.gif) |
+| `mappo_v6_hard` vs `heuristic_v1` (`hard`, `3–12`, `500` lượt) | `mappo_v6_hard` vs `heuristic_v2` (`hard`, `0–10`, `43` lượt) |
+| ![v6 Hard vs Heur v1](../../runs/policy_v6/replay_mappo_v6_hard_vs_heur_v1.gif) | ![v6 Hard vs Heur v2](../../runs/policy_v6/replay_mappo_v6_hard_vs_heur_v2.gif) |
+
+## 6. Đối chiếu dự đoán & Chốt quyết định (`REVERT` về nền chuẩn `v4`)
+
+- **Kiểm tra từng điều kiện trong tiêu chí Phần A:**
+  1. **Đạt `4/5` điều kiện về kiến trúc chiến đấu & đối đầu Heuristic:** Tốc độ đạt chuẩn (`161.5 / 152.7 ≥ 140 steps/s`); **`wasted_adj = 0.00%`** tuyệt đối ở mọi kèo (`miss = 0.00%, wall = 0.00%`); **`focus_lowHP = 91.6%–93.4%`** trên `Hard` (`84.9%–86.0%` trên `Easy`, `200/200` trên cả `0.2 vs 1.0` lẫn `0.6 vs 1.0 HP`); và **`K/D` chính thức (`tau = 1.0`) trên `Hard` trước cả `heuristic_v1` lẫn `heuristic_v2` đạt kỷ lục mới `0.86`** (`≥ 0.85`, vượt `v4` `0.81 / 0.83` và `v5` `0.76`; ở `tau = 0.25` chạm **`0.92`** với `alive@20 = 41.1 / 41.2`; đối đầu trực tiếp `v4_hard` cân bằng `45% / 50%`, `K/D 1.01 / 1.00`).
+  2. **Trượt `1/5` điều kiện khóa nền Subtask A:** Trước `base_policy`, `easy_to_easy` tụt về `95.0%` (`< 96%`) và `easy_to_hard` tụt xuống **`82.0%`** (`-18.0%`, `S_B = 0.784` vs `0.981` của `v4`); đồng thời `hard_to_hard` chỉ giết được **`19.0%`** địch suốt `491.8` lượt (`S_B` giảm `0.940 → 0.905`).
+- **Chốt:** **`REVERT`** checkpoint chính thức về nền chuẩn **`MAPPO v4`** theo đúng kỷ luật Phần A; đồng thời **bảo lưu vĩnh viễn** thiết kế kiến trúc **`Hierarchical Combat Mask + 5×5 atk_scorer (không atk_base)`** làm chuẩn cho vòng kế tiếp vì nó đã loại bỏ hoàn toàn `wasted_adj` và chứng minh năng lực cận chiến vượt trội `v4` lẫn `v5` trước Heuristic.
+
+## 7. Giải phẫu nhân quả 1 mạch (DFS) & Bài học cho `v7` / IEEE
+
+1. **Đo trực tiếp bên trong trọng số `.pt` (`mappo_v6_easy.pt` & `mappo_v6_hard.pt`):**
+   - **`mappo_v6_hard.pt` (Cân bằng trượt tường dọc né giao tranh):** Khi gặp đúng `1` địch lẻ ở `(+2,0) / (+3,0)`, mạng tiến vào chém bình thường (`fwd = 81.7%–84.2%`). Nhưng ngay khi gặp hàng `5` địch ở `dx = +2, +3, +4` (có đồng đội phía sau), mạng **khóa cứng `99.6%–100.0%` chạy dọc xuống ô `(0, +2)` (`ent = 0.004–0.215`, `fwd = 0.0%`)**, đến sát tường dưới (`y+2=wall`) lại bẻ **lùi `89.7%` (`(-1,-1) = 88.0%`)**! Khi gặp Heuristic chủ động lao lên (`334–381` lượt), lính `v6_hard` đón lõng rất bén (`y_std@12 = 5.67`, `K/D = 0.86–0.92`); nhưng gặp `base_policy` cũng đứng giữ thế thủ, cả hai đội **né nhau suốt `492` lượt** (`kill` chỉ `19.0% / death 5.9%`; ở `argmax` `len = 500`, `kill = 10.2%`).
+   - **`mappo_v6_easy.pt` (Phản xạ lùi toàn diện vì hạ nhiệt entropy từ `rho = 0.25`):** Vì vòng `Easy` chỉ có `15` phút (`567` iters), việc kéo `entropy_coef` giảm sớm từ phút `3.75` (`rho = 0.25`) đã đóng băng chiến thuật lùi: trước hàng địch `dist=+2` lùi **`96.1%`**; gặp `1` địch lẻ ở `(+3,0)/(+4,0)` vẫn lùi **`50.5%–51.5%`**; ngay cả ngoài đồng trống `0` địch vẫn lùi **`34.5%`** / đi dọc `55.2%` / chỉ tiến **`7.7%`**! Hệ quả là `v6_easy` câu giờ cực đại trước `base_policy` (`len 461–475`, rơi còn `95%` / `82%` Win) và thua `0–20` trước `v4_easy` (`len = 500.0`) khi mất nhịp áp đảo bản đồ.
+2. **Nút thắt gốc mới lộ ra ($P_6^*$ — *Low-Entropy Passive Second-Mover Equilibrium* + *Overkill Bias `+7.23 → +10.57`*):**
+   - **(a) Nguyên nhân thế thủ bị động trên `v6`:** Dưới `step_reward = 0.0` và `dead_penalty = -1.0`, đội nào bước xông lên trước luôn chịu rủi ro *first-mover* ăn sát thương trước. Ở `v4`/`v5` (`entropy_coef = 0.01` cố định), độ nhiễu giữ lính còn chủ động bước lên ép giao tranh (`kill 97%–100%` trước `base_policy`); khi `v6` hạ `entropy_coef` `10×` về `0.001` kết hợp `lr_end_frac = 0.05` từ sớm (`rho = 0.25`), hai bản sao Self-Play đồng loạt rơi vào cân bằng Nash phòng thủ "đợi địch tới trước" — `Easy` khóa lùi, `Hard` khóa chạy dọc mép `(0, +2)`.
+   - **(b) Trần cận chiến tiếp theo (`0.92 → >1.00`) trước Heuristic:** Khi cả 2 đội thực sự giáp lá cà (`v6_hard tau=0.25` vs `heur_v2`: quân số ở lượt `20` đã cân tuyệt đối **`alive@20 = 41.1 vs 41.2`**), phép đo `overkill` trên `mappo_v6_hard.pt` cho thấy mức ưu tiên con `0.2 HP` vọt từ **`+7.23` (`0` đồng minh) lên `+10.57` (`2` đồng minh)** — khiến nhiều lính cùng bổ dồn trùng lặp vào 1 xác sắp chết (`focus_lowHP = 91.6%–96.0%` so với `74.0%–76.6%` của Heuristic) để tranh thưởng last-hit `+5.0` (`Map.cc:284`).
+3. **Định hướng vòng `v7` & Ba bài học cốt lõi cho báo cáo IEEE:**
+   - **Định hướng `v7`:** Giữ nguyên kiến trúc `MAPPOActor` của `v6` (`Hierarchical Combat Mask + 5×5 atk_scorer` không `atk_base`), bỏ cơ chế hạ entropy quá sâu/sớm (`entropy_coef` ôn hòa hơn hoặc bắt đầu hạ muộn ở `rho ≥ 0.60` với sàn `0.004–0.005`) kèm đối xứng trục dọc (vertical-flip) để triệt tiêu hẳn thế trượt tường `(0, +2)` và phản xạ lùi trên `Easy` trước khi xử lý bẫy *Overkill* `Map.cc:284`.
+   - **Bài học 1:** Mặt nạ phân cấp vật lý (`move_ok & (~has_adj)`) + `5×5 atk_scorer` không `atk_base` giải quyết dứt điểm cả *Shortcut Collapse* (`200/200`) lẫn lỗi bỏ đánh `wasted_adj` (`0.00%`), nâng `K/D` cận chiến trước Heuristic lên đỉnh `0.86 (tau=1.0) / 0.92 (tau=0.25)`.
+   - **Bài học 2:** Trong trò chơi có lợi thế người đi sau (*second-mover advantage*, `step_reward = 0`), việc giảm `entropy_coef` xuống quá thấp (`0.001`) tạo ra cân bằng Nash né giao tranh (*passive standoff*): không thua (`0%` loss trên `H→H`), nhưng đánh mất khả năng kết liễu chủ động (`19%` kill `H→H`, `82%` win `E→H`).
+   - **Bài học 3:** `17` kèo Heuristic + `.pt` probe chứng minh ngay cả khi giữ được thế ngang quân `alive@20 = 41.1 vs 41.2`, trần `K/D` vẫn dừng ở `0.92` nếu chưa giải phóng bẫy tranh KS Last-Hit `+5.0` (`overkill +7.23 → +10.57`).
